@@ -6,15 +6,15 @@
   <title>ВСЁ ПРО СЮЖЕТ И РОЛЕВОЙ ПРОЦЕСС</title>
   <style>
     :root {
-      --bg: #06110a;
-      --bg2: #0b1b12;
-      --card: rgba(14, 36, 23, 0.92);
-      --card2: rgba(20, 50, 32, 0.95);
-      --accent: #86df9d;
-      --accent2: #59b874;
-      --text: #eefbf1;
-      --muted: #b5d9bf;
-      --line: rgba(134, 223, 157, 0.18);
+      --bg: #070709;
+      --bg2: #111114;
+      --card: rgba(16, 16, 19, 0.92);
+      --card2: rgba(23, 23, 27, 0.95);
+      --accent: #d8d2c8;
+      --accent2: #aaa49a;
+      --text: #f0eeea;
+      --muted: #b8b5b1;
+      --line: rgba(218, 214, 207, 0.18);
       --shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
       --radius: 22px;
     }
@@ -30,7 +30,7 @@
       min-height: 100vh;
       position: relative;
       background:
-        radial-gradient(circle at top, rgba(134, 223, 157, 0.12), transparent 34%);
+        radial-gradient(circle at top, rgba(218, 214, 207, 0.12), transparent 34%);
     }
 
     body::before {
@@ -46,8 +46,8 @@
       position: fixed;
       inset: 0;
       background:
-        linear-gradient(180deg, rgba(6, 17, 10, 0.18), rgba(6, 17, 10, 0.44)),
-        linear-gradient(180deg, rgba(6, 17, 10, 0.18), rgba(6, 17, 10, 0.2));
+        linear-gradient(180deg, rgba(5, 5, 7, 0.18), rgba(5, 5, 7, 0.44)),
+        linear-gradient(180deg, rgba(5, 5, 7, 0.18), rgba(5, 5, 7, 0.2));
       z-index: -2;
       pointer-events: none;
     }
@@ -77,7 +77,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(6,17,10,0.2), rgba(6,17,10,0.96));
+      background: linear-gradient(180deg, rgba(5, 5, 7,0.2), rgba(5, 5, 7,0.96));
     }
 
     .hero-inner {
@@ -92,8 +92,8 @@
     }
 
     .title-box {
-      background: rgba(9, 24, 15, 0.62);
-      border: 1px solid rgba(134, 223, 157, 0.16);
+      background: rgba(11, 11, 14, 0.62);
+      border: 1px solid rgba(218, 214, 207, 0.16);
       box-shadow: var(--shadow);
       backdrop-filter: blur(10px);
       border-radius: 28px;
@@ -104,8 +104,8 @@
       display: inline-block;
       padding: 8px 14px;
       border-radius: 999px;
-      background: rgba(134, 223, 157, 0.12);
-      border: 1px solid rgba(134, 223, 157, 0.24);
+      background: rgba(218, 214, 207, 0.12);
+      border: 1px solid rgba(218, 214, 207, 0.24);
       color: var(--accent);
       font-weight: 700;
       font-size: 14px;
@@ -130,8 +130,8 @@
     }
 
     .hero-card {
-      background: linear-gradient(180deg, rgba(14, 36, 23, 0.88), rgba(9, 24, 15, 0.94));
-      border: 1px solid rgba(134, 223, 157, 0.16);
+      background: linear-gradient(180deg, rgba(16, 16, 19, 0.88), rgba(11, 11, 14, 0.94));
+      border: 1px solid rgba(218, 214, 207, 0.16);
       border-radius: 26px;
       overflow: hidden;
       box-shadow: var(--shadow);
@@ -142,7 +142,7 @@
       height: 340px;
       object-fit: cover;
       display: block;
-      border-bottom: 1px solid rgba(134, 223, 157, 0.12);
+      border-bottom: 1px solid rgba(218, 214, 207, 0.12);
       opacity: 0.9;
     }
 
@@ -174,8 +174,8 @@
       display: flex;
       flex-wrap: wrap;
       gap: 12px;
-      background: rgba(8, 22, 14, 0.66);
-      border: 1px solid rgba(134, 223, 157, 0.15);
+      background: rgba(9, 9, 12, 0.66);
+      border: 1px solid rgba(218, 214, 207, 0.15);
       border-radius: 22px;
       padding: 14px;
       box-shadow: var(--shadow);
@@ -185,8 +185,8 @@
     .nav-link {
       padding: 12px 16px;
       border-radius: 14px;
-      background: rgba(134, 223, 157, 0.08);
-      border: 1px solid rgba(134, 223, 157, 0.12);
+      background: rgba(218, 214, 207, 0.08);
+      border: 1px solid rgba(218, 214, 207, 0.12);
       color: var(--text);
       font-weight: 600;
       transition: 0.2s ease;
@@ -194,8 +194,8 @@
 
     .nav-link:hover {
       transform: translateY(-2px);
-      background: rgba(134, 223, 157, 0.16);
-      border-color: rgba(134, 223, 157, 0.28);
+      background: rgba(218, 214, 207, 0.16);
+      border-color: rgba(218, 214, 207, 0.28);
     }
 
     .main-shell {
@@ -210,7 +210,7 @@
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(180deg, rgba(6,17,10,0.68), rgba(6,17,10,0.92)),
+        linear-gradient(180deg, rgba(5, 5, 7,0.68), rgba(5, 5, 7,0.92)),
         url("/static/images/greenlost.jpg") center/cover no-repeat;
       opacity: 0.72;
       transform: scale(1.02);
@@ -242,7 +242,7 @@
       justify-content: space-between;
       gap: 18px;
       padding: 24px 24px;
-      background: linear-gradient(90deg, rgba(134, 223, 157, 0.14), rgba(134, 223, 157, 0.03));
+      background: linear-gradient(90deg, rgba(218, 214, 207, 0.14), rgba(218, 214, 207, 0.03));
       border-bottom: 1px solid var(--line);
       isolation: isolate;
     }
@@ -261,7 +261,7 @@
       content: "";
       position: absolute;
       inset: 0;
-      background: linear-gradient(90deg, rgba(6, 17, 10, 0.72), rgba(6, 17, 10, 0.28));
+      background: linear-gradient(90deg, rgba(5, 5, 7, 0.72), rgba(5, 5, 7, 0.28));
       z-index: -1;
     }
 
@@ -292,8 +292,8 @@
       justify-content: center;
       padding: 10px 14px;
       border-radius: 999px;
-      background: rgba(134, 223, 157, 0.10);
-      border: 1px solid rgba(134, 223, 157, 0.22);
+      background: rgba(218, 214, 207, 0.10);
+      border: 1px solid rgba(218, 214, 207, 0.22);
       color: var(--text);
       font-size: 12px;
       font-weight: 700;
@@ -305,12 +305,12 @@
 
     .back-chip:hover {
       transform: translateY(-2px);
-      background: rgba(134, 223, 157, 0.16);
-      border-color: rgba(134, 223, 157, 0.34);
+      background: rgba(218, 214, 207, 0.16);
+      border-color: rgba(218, 214, 207, 0.34);
     }
 
     .sss-head { --banner-image: url('/static/images/kotee.jpg'); }
-    .roles-head { --banner-image: url('/static/images/koto.jpg'); }
+    .roles-head { --banner-image: url('/static/images/kotojpg.jpg'); }
     .brief-head { --banner-image: url('/static/images/kot1.jpg'); }
     .plot-head { --banner-image: url('/static/images/kot2.jpg'); }
     .rules-head { --banner-image: url('/static/images/kot3.jpg'); }
@@ -328,7 +328,7 @@
     .role-card {
       grid-column: span 6;
       background: var(--card2);
-      border: 1px solid rgba(134, 223, 157, 0.14);
+      border: 1px solid rgba(218, 214, 207, 0.14);
       border-radius: 20px;
       overflow: hidden;
       transition: 0.2s ease;
@@ -336,7 +336,7 @@
 
     .role-card:hover {
       transform: translateY(-3px);
-      border-color: rgba(134, 223, 157, 0.28);
+      border-color: rgba(218, 214, 207, 0.28);
     }
 
     .role-card img {
@@ -345,7 +345,7 @@
       object-fit: cover;
       display: block;
       background: rgba(255,255,255,0.04);
-      border-bottom: 1px solid rgba(134, 223, 157, 0.1);
+      border-bottom: 1px solid rgba(218, 214, 207, 0.1);
       opacity: 0.95;
     }
 
@@ -359,10 +359,10 @@
     }
 
     .placeholder {
-      border: 1.5px dashed rgba(134, 223, 157, 0.34);
+      border: 1.5px dashed rgba(218, 214, 207, 0.34);
       border-radius: 18px;
       padding: 18px;
-      background: rgba(134, 223, 157, 0.04);
+      background: rgba(218, 214, 207, 0.04);
       color: var(--muted);
       line-height: 1.8;
       min-height: 150px;
@@ -371,7 +371,7 @@
 
     .story-box {
       background: var(--card2);
-      border: 1px solid rgba(134, 223, 157, 0.14);
+      border: 1px solid rgba(218, 214, 207, 0.14);
       border-radius: 20px;
       padding: 20px;
     }
@@ -396,8 +396,8 @@
     }
 
     .sss-box {
-      background: linear-gradient(180deg, rgba(20, 50, 32, 0.98), rgba(14, 36, 23, 0.98));
-      border: 1px solid rgba(134, 223, 157, 0.18);
+      background: linear-gradient(180deg, rgba(23, 23, 27, 0.98), rgba(16, 16, 19, 0.98));
+      border: 1px solid rgba(218, 214, 207, 0.18);
       border-radius: 24px;
       padding: 24px;
       box-shadow: var(--shadow);
@@ -423,7 +423,7 @@
     .sss-divider {
       margin: 22px 0 18px;
       height: 1px;
-      background: rgba(134, 223, 157, 0.18);
+      background: rgba(218, 214, 207, 0.18);
     }
 
     .sss-title {
@@ -438,8 +438,8 @@
       margin: 0 0 18px;
       padding: 18px 20px;
       border-radius: 18px;
-      border: 1px solid rgba(134, 223, 157, 0.18);
-      background: rgba(134, 223, 157, 0.06);
+      border: 1px solid rgba(218, 214, 207, 0.18);
+      background: rgba(218, 214, 207, 0.06);
       color: var(--text);
       font-size: 17px;
       line-height: 1.7;
@@ -455,8 +455,8 @@
 
     .rule-card {
       grid-column: span 6;
-      background: linear-gradient(180deg, rgba(20, 50, 32, 0.98), rgba(14, 36, 23, 0.98));
-      border: 1px solid rgba(134, 223, 157, 0.14);
+      background: linear-gradient(180deg, rgba(23, 23, 27, 0.98), rgba(16, 16, 19, 0.98));
+      border: 1px solid rgba(218, 214, 207, 0.14);
       border-radius: 22px;
       padding: 20px;
       box-shadow: var(--shadow);
@@ -479,8 +479,8 @@
       border-radius: 14px;
       display: grid;
       place-items: center;
-      background: rgba(134, 223, 157, 0.12);
-      border: 1px solid rgba(134, 223, 157, 0.18);
+      background: rgba(218, 214, 207, 0.12);
+      border: 1px solid rgba(218, 214, 207, 0.18);
       font-size: 20px;
       flex: 0 0 auto;
     }
@@ -512,8 +512,8 @@
       margin-top: 10px;
       padding: 12px 14px;
       border-radius: 14px;
-      background: rgba(134, 223, 157, 0.06);
-      border: 1px solid rgba(134, 223, 157, 0.14);
+      background: rgba(218, 214, 207, 0.06);
+      border: 1px solid rgba(218, 214, 207, 0.14);
       color: var(--text);
       line-height: 1.7;
     }
@@ -523,15 +523,15 @@
       margin-top: 10px;
       padding: 10px 14px;
       border-radius: 999px;
-      background: rgba(134, 223, 157, 0.1);
-      border: 1px solid rgba(134, 223, 157, 0.18);
+      background: rgba(218, 214, 207, 0.1);
+      border: 1px solid rgba(218, 214, 207, 0.18);
       color: var(--text);
       font-weight: 600;
       transition: 0.2s ease;
     }
 
     .link-chip:hover {
-      background: rgba(134, 223, 157, 0.16);
+      background: rgba(218, 214, 207, 0.16);
       transform: translateY(-1px);
     }
 
@@ -553,8 +553,8 @@
     .rule-card,
     .story-box,
     .sss-box {
-      background: linear-gradient(180deg, rgba(16, 40, 26, 0.96), rgba(11, 28, 18, 0.96));
-      border: 1px solid rgba(134, 223, 157, 0.14);
+      background: linear-gradient(180deg, rgba(18, 18, 22, 0.96), rgba(11, 11, 14, 0.96));
+      border: 1px solid rgba(218, 214, 207, 0.14);
       border-radius: 24px;
       box-shadow: var(--shadow);
       backdrop-filter: blur(10px);
@@ -577,7 +577,7 @@
     }
 
     .nav-group {
-      background: rgba(134, 223, 157, 0.04);
+      background: rgba(218, 214, 207, 0.04);
       border-radius: 18px;
     }
 
@@ -607,8 +607,8 @@
     .story-box .placeholder {
       min-height: 320px;
       border-radius: 18px;
-      background: rgba(134, 223, 157, 0.04);
-      border: 1px solid rgba(134, 223, 157, 0.14);
+      background: rgba(218, 214, 207, 0.04);
+      border: 1px solid rgba(218, 214, 207, 0.14);
     }
 
     .role-card {
@@ -625,8 +625,8 @@
 
     .role-body .placeholder {
       min-height: 150px;
-      background: rgba(134, 223, 157, 0.04);
-      border: 1px solid rgba(134, 223, 157, 0.14);
+      background: rgba(218, 214, 207, 0.04);
+      border: 1px solid rgba(218, 214, 207, 0.14);
     }
 
     .rule-card {
@@ -649,8 +649,8 @@
     }
 
     .nav-group {
-      background: rgba(134, 223, 157, 0.05);
-      border: 1px solid rgba(134, 223, 157, 0.12);
+      background: rgba(218, 214, 207, 0.05);
+      border: 1px solid rgba(218, 214, 207, 0.12);
       border-radius: 18px;
       padding: 14px;
       display: flex;
@@ -684,8 +684,8 @@
 
     .concept-card {
       grid-column: span 6;
-      background: linear-gradient(180deg, rgba(20, 50, 32, 0.98), rgba(14, 36, 23, 0.98));
-      border: 1px solid rgba(134, 223, 157, 0.14);
+      background: linear-gradient(180deg, rgba(23, 23, 27, 0.98), rgba(16, 16, 19, 0.98));
+      border: 1px solid rgba(218, 214, 207, 0.14);
       border-radius: 24px;
       padding: 24px;
       box-shadow: var(--shadow);
@@ -729,8 +729,8 @@
       margin-bottom: 12px;
       padding: 8px 12px;
       border-radius: 999px;
-      background: rgba(134, 223, 157, 0.08);
-      border: 1px solid rgba(134, 223, 157, 0.14);
+      background: rgba(218, 214, 207, 0.08);
+      border: 1px solid rgba(218, 214, 207, 0.14);
       color: var(--accent);
       font-size: 12px;
       font-weight: 700;
@@ -774,9 +774,9 @@
     font-size:13px;
     line-height:1.6;
     letter-spacing:.4px;
-    color:#d7f6de;
-    background:rgba(14,36,23,.88);
-    border:1px solid rgba(134,223,157,.18);
+    color:#ded9d0;
+    background:rgba(16, 16, 19,.88);
+    border:1px solid rgba(218, 214, 207,.18);
     border-radius:999px;
     backdrop-filter:blur(12px);
     box-shadow:0 12px 35px rgba(0,0,0,.35);
@@ -790,11 +790,403 @@ border-radius:18px;
 }
 }
 
-</style>
-</head>
-<body>
+
+
+    /* BLACK & SILVER PHOTO-ARCHIVE THEME */
+    body {
+      background-color: #070709;
+      background-image: radial-gradient(ellipse at 50% 0%, rgba(210, 205, 196, .075), transparent 42%);
+    }
+
+    body::before {
+      filter: grayscale(100%) brightness(.38) contrast(1.08);
+    }
+
+    body::after {
+      background: linear-gradient(180deg, rgba(4, 4, 6, .48), rgba(4, 4, 6, .86));
+    }
+
+    .hero::before,
+    .main-shell::before,
+    .section-head::before {
+      filter: grayscale(100%) brightness(.55) contrast(1.08);
+    }
+
+    .hero-card img,
+    .role-card img {
+      filter: grayscale(100%) brightness(.82) contrast(1.08);
+    }
+
+    .hero-kicker {
+      color: #ded9d0;
+      background: rgba(15, 15, 18, .92);
+      border-color: rgba(218, 214, 207, .2);
+    }
+
+    .film-navigation {
+      position: relative;
+      z-index: 120;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      gap: clamp(14px, 4vw, 48px);
+      width: 100%;
+      min-height: 122px;
+      padding: 0 16px 12px;
+      margin: 0 auto;
+      isolation: isolate;
+    }
+
+    .film-hanger {
+      position: relative;
+      z-index: 1;
+      flex: 0 1 152px;
+      width: min(152px, 27vw);
+      min-width: 104px;
+      margin-top: 37px;
+      color: #242321;
+      background-color: #e7e0d4;
+      background-image:
+        radial-gradient(circle, #242321 0 2.7px, transparent 3.2px) 7px 8px / 12px 18px repeat-y,
+        radial-gradient(circle, #242321 0 2.7px, transparent 3.2px) calc(100% - 7px) 8px / 12px 18px repeat-y,
+        linear-gradient(90deg, #c9c1b4 0 7px, #e7e0d4 7px calc(100% - 7px), #c9c1b4 calc(100% - 7px));
+      border: 1px solid rgba(22, 21, 20, .58);
+      box-shadow: 0 12px 22px rgba(0, 0, 0, .38), inset 0 0 0 1px rgba(255,255,255,.28);
+      transform-origin: top center;
+      transition: box-shadow .35s ease, filter .35s ease;
+    }
+
+    .film-hanger::before {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: 100%;
+      width: 1px;
+      height: 27px;
+      background: linear-gradient(180deg, rgba(220, 216, 207, .45), #c9c1b4);
+      box-shadow: 0 0 3px rgba(255,255,255,.18);
+    }
+
+    .film-hanger::after {
+      content: "";
+      position: absolute;
+      left: calc(50% - 3px);
+      bottom: calc(100% + 24px);
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #d7d0c4;
+      border: 1px solid #625d55;
+      box-shadow: 0 0 0 2px rgba(0,0,0,.26);
+    }
+
+    .film-strip {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 76px;
+      padding: 12px 22px 10px;
+      list-style: none;
+      cursor: pointer;
+      text-align: center;
+      user-select: none;
+      outline-offset: -5px;
+    }
+
+    .film-strip::-webkit-details-marker { display: none; }
+    .film-strip::marker { content: ""; }
+
+    .film-caption {
+      display: block;
+      margin-bottom: 5px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 8px;
+      letter-spacing: .18em;
+      color: #6f685e;
+    }
+
+    .film-strip::before,
+    .film-strip::after {
+      content: "";
+      position: absolute;
+      top: 8px;
+      bottom: 8px;
+      width: 7px;
+      pointer-events: none;
+      background: radial-gradient(circle, #282622 0 2.3px, transparent 2.7px) center top / 7px 14px repeat-y;
+      opacity: .9;
+    }
+
+    .film-strip::before { left: 8px; }
+    .film-strip::after { right: 8px; }
+
+    .film-strip strong {
+      display: block;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 14px;
+      line-height: 1.15;
+      letter-spacing: .08em;
+      color: #201e1c;
+      text-shadow: 0 1px rgba(255,255,255,.55);
+    }
+
+    .film-subtitle {
+      display: block;
+      margin-top: 5px;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 9px;
+      font-style: italic;
+      color: #6c665e;
+    }
+
+    .film-drop {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      max-height: 0;
+      padding: 0 18px;
+      overflow: hidden;
+      opacity: 0;
+      transform: translateY(-9px);
+      border-top: 1px solid rgba(44, 41, 36, .12);
+      transition: max-height .65s cubic-bezier(.2,.72,.24,1), opacity .35s ease,
+                  transform .55s cubic-bezier(.2,.72,.24,1), padding .55s ease;
+    }
+
+    .film-drop a {
+      display: block;
+      padding: 8px 1px;
+      color: #302d29;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 12px;
+      line-height: 1.3;
+      text-align: center;
+      border-bottom: 1px solid rgba(44, 41, 36, .13);
+      transition: color .2s ease, letter-spacing .2s ease;
+    }
+
+    .film-drop a:last-child { border-bottom: 0; }
+    .film-drop a:hover { color: #000; letter-spacing: .035em; }
+
+    .film-hanger:hover,
+    .film-hanger:has(.film-strip:focus-visible),
+    .film-hanger[open] {
+      z-index: 5;
+      box-shadow: 0 18px 30px rgba(0,0,0,.48), inset 0 0 0 1px rgba(255,255,255,.35);
+      filter: brightness(1.035);
+      animation: film-sway 3.4s ease-in-out infinite;
+    }
+
+    .film-hanger:hover .film-drop,
+    .film-hanger:has(.film-strip:focus-visible) .film-drop,
+    .film-hanger[open] .film-drop {
+      max-height: 190px;
+      padding-top: 5px;
+      padding-bottom: 12px;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @keyframes film-sway {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(.8deg); }
+      70% { transform: rotate(-.65deg); }
+    }
+
+    .snowfall {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      opacity: .78;
+    }
+
+    /* Keep the dark surfaces consistent across every existing component. */
+    .title-box,
+    .hero-card,
+    .nav-panel,
+    .nav-group,
+    .concept-card,
+    .role-card,
+    .rule-card,
+    .story-box,
+    .sss-box {
+      background: linear-gradient(160deg, rgba(25,25,29,.97), rgba(10,10,13,.97));
+      border-color: rgba(218,214,207,.14);
+      box-shadow: 0 18px 42px rgba(0,0,0,.5);
+    }
+
+    .section-head {
+      background: linear-gradient(100deg, rgba(218,214,207,.1), rgba(218,214,207,.025));
+      border-color: rgba(218,214,207,.15);
+    }
+
+    .nav-link,
+    .back-chip,
+    .link-chip,
+    .section-label {
+      background: rgba(218,214,207,.07);
+      border-color: rgba(218,214,207,.17);
+    }
+
+    .nav-link:hover,
+    .back-chip:hover,
+    .link-chip:hover {
+      background: rgba(218,214,207,.15);
+      border-color: rgba(218,214,207,.34);
+    }
+
+    .nav-group h3,
+    .concept-card h3,
+    .sss-box h3,
+    .sss-title,
+    .nav-title,
+    .kicker,
+    .section-label {
+      color: #ded9d0;
+    }
+
+    .placeholder,
+    .story-box .placeholder,
+    .role-body .placeholder,
+    .mini-note,
+    .roles-quote {
+      background: rgba(218,214,207,.035);
+      border-color: rgba(218,214,207,.16);
+    }
+
+    @media (max-width: 700px) {
+      .film-navigation {
+        gap: 10px;
+        min-height: 112px;
+        padding-inline: 8px;
+      }
+
+      .film-hanger {
+        margin-top: 34px;
+        flex-basis: 31%;
+        width: 31%;
+        min-width: 0;
+      }
+
+      .film-strip { min-height: 70px; padding-inline: 19px; }
+      .film-strip strong { font-size: 11px; }
+      .film-caption { font-size: 7px; }
+      .film-subtitle { font-size: 8px; }
+      .film-drop { padding-inline: 15px; }
+      .film-drop a { font-size: 11px; }
+
+      .hero { padding-top: 46px; }
+    }
+
+    @media (max-width: 390px) {
+      .film-navigation { gap: 7px; }
+      .film-strip { padding-inline: 16px; }
+      .film-strip strong { font-size: 10px; }
+      .film-drop { padding-inline: 11px; }
+      .film-drop a { font-size: 10px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .film-hanger,
+      .film-drop,
+      .film-drop a { animation: none !important; transition-duration: .01ms !important; }
+    }
 
   
+
+    .film-strip {
+      width: 100%;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      color: inherit;
+      font: inherit;
+    }
+
+    .film-hanger:hover .film-drop,
+    .film-hanger:has(.film-strip:focus-visible) .film-drop,
+    .film-hanger.is-open .film-drop {
+      max-height: 190px;
+      padding-top: 5px;
+      padding-bottom: 12px;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .film-hanger:hover,
+    .film-hanger:has(.film-strip:focus-visible),
+    .film-hanger.is-open {
+      z-index: 5;
+      box-shadow: 0 18px 30px rgba(0,0,0,.48), inset 0 0 0 1px rgba(255,255,255,.35);
+      filter: brightness(1.035);
+      animation: film-sway 3.4s ease-in-out infinite;
+    }
+
+    .hero-kicker {
+      margin-top: 12px;
+      margin-bottom: 0;
+    }
+
+    .hero {
+      padding-top: 30px;
+    }
+
+    @media (max-width: 700px) {
+      .hero { padding-top: 24px; }
+    }
+
+  </style>
+</head>
+<body>
+<canvas id="snowfall" class="snowfall" aria-hidden="true"></canvas>
+
+  
+<nav class="film-navigation" id="nav" aria-label="Основная навигация">
+      <div class="film-hanger film-hanger--story">
+        <button type="button" class="film-strip" aria-expanded="false">
+          <span class="film-caption">АРХИВ • 01</span>
+          <strong>СЮЖЕТ</strong>
+          <span class="film-subtitle">навигация</span>
+        </button>
+        <div class="film-drop">
+          <a href="#roles">Роли</a>
+          <a href="#brief-plot">Краткий сюжет</a>
+          <a href="#plot">Полный сюжет</a>
+        </div>
+      </div>
+
+      <div class="film-hanger film-hanger--lore">
+        <button type="button" class="film-strip" aria-expanded="false">
+          <span class="film-caption">АРХИВ • 02</span>
+          <strong>ПОНЯТИЯ</strong>
+          <span class="film-subtitle">устройство мира</span>
+        </button>
+        <div class="film-drop">
+          <a href="#sss">S.S.S.</a>
+          <a href="#internat">Интернат</a>
+        </div>
+      </div>
+
+      <div class="film-hanger film-hanger--rules">
+        <button type="button" class="film-strip" aria-expanded="false">
+          <span class="film-caption">АРХИВ • 03</span>
+          <strong>ПРАВИЛА</strong>
+          <span class="film-subtitle">перед входом</span>
+        </button>
+        <div class="film-drop">
+          <a href="#role-etiquette">Ролевой этикет</a>
+          <a href="#dni">DNI</a>
+          <a href="#rules">Правила ролевой</a>
+        </div>
+      </div>
+    </nav>
+
 <div class="hero-kicker">
 ✦ by America, 𝒜𝓁𝒶𝓈𝓀𝒶, ᛖᛜᚺᛜᚳᛋᛠ and thScrr • ❗️ПРИНАДЛЕЖИТ РОЛЕВОЙ «БАСТИОН»❗️ • @Moonolit • @iloveuoy111 • @Aas2y4 • @am3r1ca_usa
 </div>
@@ -817,37 +1209,8 @@ border-radius:18px;
       </div>
     </div>
 
-    <div class="nav-wrap" id="nav">
-      <h2 class="nav-title">НАВИГАЦИЯ</h2>
+    
 
-      <div class="nav-panel nav-groups">
-        <div class="nav-group">
-          <h3>Про сюжет</h3>
-          <div class="nav-group-links">
-            <a class="nav-link" href="#roles">Роли</a>
-            <a class="nav-link" href="#brief-plot">Краткий сюжет</a>
-            <a class="nav-link" href="#plot">Сюжет</a>
-          </div>
-        </div>
-
-        <div class="nav-group">
-          <h3>Ключевые понятия</h3>
-          <div class="nav-group-links">
-            <a class="nav-link" href="#sss">S.S.S.</a>
-            <a class="nav-link" href="#internat">Интернат</a>
-          </div>
-        </div>
-
-        <div class="nav-group">
-          <h3>Правила</h3>
-          <div class="nav-group-links">
-            <a class="nav-link" href="#role-etiquette">Ролевой этикет</a>
-            <a class="nav-link" href="#dni">DNI</a>
-            <a class="nav-link" href="#rules">Правила ролевой</a>
-          </div>
-        </div>
-      </div>
-    </div>
   </header>
 
   <div class="main-shell">
@@ -1363,6 +1726,126 @@ border-radius:18px;
       </div>
     </main>
   </div>
+
+
+<script>
+(() => {
+  const filmButtons = document.querySelectorAll('.film-hanger .film-strip');
+  filmButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const hanger = button.closest('.film-hanger');
+      const willOpen = !hanger.classList.contains('is-open');
+      document.querySelectorAll('.film-hanger.is-open').forEach((item) => {
+        item.classList.remove('is-open');
+        item.querySelector('.film-strip')?.setAttribute('aria-expanded', 'false');
+      });
+      if (willOpen) {
+        hanger.classList.add('is-open');
+        button.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+
+  document.querySelectorAll('.film-drop a').forEach((link) => {
+    link.addEventListener('click', () => {
+      const hanger = link.closest('.film-hanger');
+      hanger?.classList.remove('is-open');
+      hanger?.querySelector('.film-strip')?.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  document.addEventListener('click', (event) => {
+    if (event.target.closest('.film-hanger')) return;
+    document.querySelectorAll('.film-hanger.is-open').forEach((item) => {
+      item.classList.remove('is-open');
+      item.querySelector('.film-strip')?.setAttribute('aria-expanded', 'false');
+    });
+  });
+
+  let width = 0;
+  let height = 0;
+  let flakes = [];
+  let animationId = 0;
+  let lastFrame = 0;
+  const frameInterval = 1000 / 45;
+
+
+  const canvas = document.getElementById('snowfall');
+  if (!canvas) return;
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion) return;
+
+  const ctx = canvas.getContext('2d', { alpha: true });
+  if (!ctx) return;
+
+  const random = (min, max) => Math.random() * (max - min) + min;
+
+  function createFlake(fromTop = false) {
+    return {
+      x: random(0, width || window.innerWidth),
+      y: fromTop ? random(-height * .15, 0) : random(-height, height),
+      radius: random(.55, 1.65),
+      speed: random(.35, 1.15),
+      drift: random(.12, .5),
+      phase: random(0, Math.PI * 2),
+      opacity: random(.28, .76)
+    };
+  }
+
+  function resize() {
+    const dpr = Math.min(window.devicePixelRatio || 1, 1.6);
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = Math.round(width * dpr);
+    canvas.height = Math.round(height * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.max(38, Math.min(105, Math.round(width / 13)));
+    flakes = Array.from({ length: count }, () => createFlake());
+  }
+
+  function draw(timestamp) {
+    if (timestamp - lastFrame < frameInterval) {
+      animationId = requestAnimationFrame(draw);
+      return;
+    }
+    lastFrame = timestamp;
+    ctx.clearRect(0, 0, width, height);
+
+    for (const flake of flakes) {
+      flake.phase += .008;
+      flake.x += Math.sin(flake.phase) * flake.drift;
+      flake.y += flake.speed;
+
+      if (flake.y > height + 5) {
+        flake.y = random(-35, -5);
+        flake.x = random(0, width);
+      }
+      if (flake.x < -5) flake.x = width + 5;
+      if (flake.x > width + 5) flake.x = -5;
+
+      ctx.beginPath();
+      ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(245, 245, 248, ${flake.opacity})`;
+      ctx.fill();
+    }
+
+    animationId = requestAnimationFrame(draw);
+  }
+
+  resize();
+  animationId = requestAnimationFrame(draw);
+  window.addEventListener('resize', resize, { passive: true });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      cancelAnimationFrame(animationId);
+    } else {
+      lastFrame = 0;
+      animationId = requestAnimationFrame(draw);
+    }
+  });
+})();
+</script>
 
 </body>
 </html>
