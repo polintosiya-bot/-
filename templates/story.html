@@ -1,1851 +1,351 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ВСЁ ПРО СЮЖЕТ И РОЛЕВОЙ ПРОЦЕСС</title>
-  <style>
-    :root {
-      --bg: #070709;
-      --bg2: #111114;
-      --card: rgba(16, 16, 19, 0.92);
-      --card2: rgba(23, 23, 27, 0.95);
-      --accent: #d8d2c8;
-      --accent2: #aaa49a;
-      --text: #f0eeea;
-      --muted: #b8b5b1;
-      --line: rgba(218, 214, 207, 0.18);
-      --shadow: 0 14px 35px rgba(0, 0, 0, 0.45);
-      --radius: 22px;
-    }
-
-    * { box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      margin: 0;
-      font-family: "Segoe UI", Arial, sans-serif;
-      color: var(--text);
-      min-height: 100vh;
-      position: relative;
-      background:
-        radial-gradient(circle at top, rgba(218, 214, 207, 0.12), transparent 34%);
-    }
-
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background: url("/static/images/phoone.jpg") center/cover no-repeat;
-      z-index: -3;
-    }
-
-    body::after {
-      content: "";
-      position: fixed;
-      inset: 0;
-      background:
-        linear-gradient(180deg, rgba(5, 5, 7, 0.18), rgba(5, 5, 7, 0.44)),
-        linear-gradient(180deg, rgba(5, 5, 7, 0.18), rgba(5, 5, 7, 0.2));
-      z-index: -2;
-      pointer-events: none;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
-    }
-
-    .hero {
-      position: relative;
-      padding: 72px 20px 28px;
-      overflow: hidden;
-      border-bottom: 1px solid var(--line);
-    }
-
-    .hero::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: url("/static/images/forest.jpg") center/cover no-repeat;
-      opacity: 0.22;
-      transform: scale(1.04);
-    }
-
-    .hero::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(180deg, rgba(5, 5, 7,0.2), rgba(5, 5, 7,0.96));
-    }
-
-    .hero-inner {
-      position: relative;
-      z-index: 1;
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 24px;
-      align-items: center;
-    }
-
-    .title-box {
-      background: rgba(11, 11, 14, 0.62);
-      border: 1px solid rgba(218, 214, 207, 0.16);
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(10px);
-      border-radius: 28px;
-      padding: 30px;
-    }
-
-    .kicker {
-      display: inline-block;
-      padding: 8px 14px;
-      border-radius: 999px;
-      background: rgba(218, 214, 207, 0.12);
-      border: 1px solid rgba(218, 214, 207, 0.24);
-      color: var(--accent);
-      font-weight: 700;
-      font-size: 14px;
-      margin-bottom: 16px;
-      letter-spacing: 0.4px;
-    }
-
-    h1 {
-      margin: 0 0 14px;
-      font-size: clamp(30px, 5vw, 58px);
-      line-height: 1.02;
-      text-transform: uppercase;
-      letter-spacing: 1px;
-    }
-
-    .subtitle {
-      margin: 0;
-      color: var(--muted);
-      font-size: 17px;
-      line-height: 1.7;
-      max-width: 700px;
-    }
-
-    .hero-card {
-      background: linear-gradient(180deg, rgba(16, 16, 19, 0.88), rgba(11, 11, 14, 0.94));
-      border: 1px solid rgba(218, 214, 207, 0.16);
-      border-radius: 26px;
-      overflow: hidden;
-      box-shadow: var(--shadow);
-    }
-
-    .hero-card img {
-      width: 100%;
-      height: 340px;
-      object-fit: cover;
-      display: block;
-      border-bottom: 1px solid rgba(218, 214, 207, 0.12);
-      opacity: 0.9;
-    }
-
-    .hero-card .caption {
-      padding: 16px 18px 18px;
-      color: var(--muted);
-      font-size: 14px;
-      line-height: 1.6;
-    }
-
-    .nav-wrap {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 22px 20px 0;
-      position: relative;
-      z-index: 1;
-    }
-
-    .nav-title {
-      margin: 0 0 12px;
-      font-size: 20px;
-      letter-spacing: 1.2px;
-      text-transform: uppercase;
-      color: var(--accent);
-      text-align: left;
-    }
-
-    .nav-panel {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      background: rgba(9, 9, 12, 0.66);
-      border: 1px solid rgba(218, 214, 207, 0.15);
-      border-radius: 22px;
-      padding: 14px;
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(10px);
-    }
-
-    .nav-link {
-      padding: 12px 16px;
-      border-radius: 14px;
-      background: rgba(218, 214, 207, 0.08);
-      border: 1px solid rgba(218, 214, 207, 0.12);
-      color: var(--text);
-      font-weight: 600;
-      transition: 0.2s ease;
-    }
-
-    .nav-link:hover {
-      transform: translateY(-2px);
-      background: rgba(218, 214, 207, 0.16);
-      border-color: rgba(218, 214, 207, 0.28);
-    }
-
-    .main-shell {
-      position: relative;
-      margin-top: 18px;
-      padding: 24px 0 80px;
-      overflow: hidden;
-    }
-
-    .main-shell::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background:
-        linear-gradient(180deg, rgba(5, 5, 7,0.68), rgba(5, 5, 7,0.92)),
-        url("/static/images/greenlost.jpg") center/cover no-repeat;
-      opacity: 0.72;
-      transform: scale(1.02);
-      z-index: 0;
-    }
-
-    .container {
-      position: relative;
-      z-index: 1;
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    .section {
-      margin-top: 30px;
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      box-shadow: var(--shadow);
-      overflow: hidden;
-    }
-
-    .section-head {
-      position: relative;
-      overflow: hidden;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 18px;
-      padding: 24px 24px;
-      background: linear-gradient(90deg, rgba(218, 214, 207, 0.14), rgba(218, 214, 207, 0.03));
-      border-bottom: 1px solid var(--line);
-      isolation: isolate;
-    }
-
-    .section-head::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: var(--banner-image) center/cover no-repeat;
-      opacity: 0.23;
-      z-index: -2;
-      transform: scale(1.04);
-    }
-
-    .section-head::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, rgba(5, 5, 7, 0.72), rgba(5, 5, 7, 0.28));
-      z-index: -1;
-    }
-
-    .head-copy {
-      max-width: 860px;
-    }
-
-    .section-head h2 {
-      margin: 0;
-      font-size: clamp(24px, 3vw, 38px);
-      letter-spacing: 0.4px;
-      line-height: 1.1;
-      text-shadow: 0 6px 18px rgba(0,0,0,0.25);
-    }
-
-    .section-head p {
-      margin: 10px 0 0;
-      color: rgba(238, 251, 241, 0.88);
-      line-height: 1.7;
-      max-width: 780px;
-    }
-
-    .back-chip {
-      flex: 0 0 auto;
-      align-self: center;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px 14px;
-      border-radius: 999px;
-      background: rgba(218, 214, 207, 0.10);
-      border: 1px solid rgba(218, 214, 207, 0.22);
-      color: var(--text);
-      font-size: 12px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      white-space: nowrap;
-      transition: 0.2s ease;
-    }
-
-    .back-chip:hover {
-      transform: translateY(-2px);
-      background: rgba(218, 214, 207, 0.16);
-      border-color: rgba(218, 214, 207, 0.34);
-    }
-
-    .sss-head { --banner-image: url('/static/images/kotee.jpg'); }
-    .roles-head { --banner-image: url('/static/images/kotojpg.jpg'); }
-    .brief-head { --banner-image: url('/static/images/kot1.jpg'); }
-    .plot-head { --banner-image: url('/static/images/kot2.jpg'); }
-    .rules-head { --banner-image: url('/static/images/kot3.jpg'); }
-
-    .content {
-      padding: 24px;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 18px;
-    }
-
-    .role-card {
-      grid-column: span 6;
-      background: var(--card2);
-      border: 1px solid rgba(218, 214, 207, 0.14);
-      border-radius: 20px;
-      overflow: hidden;
-      transition: 0.2s ease;
-    }
-
-    .role-card:hover {
-      transform: translateY(-3px);
-      border-color: rgba(218, 214, 207, 0.28);
-    }
-
-    .role-card img {
-      width: 100%;
-      height: 230px;
-      object-fit: cover;
-      display: block;
-      background: rgba(255,255,255,0.04);
-      border-bottom: 1px solid rgba(218, 214, 207, 0.1);
-      opacity: 0.95;
-    }
-
-    .role-body {
-      padding: 18px;
-    }
-
-    .role-body h3 {
-      margin: 0 0 10px;
-      font-size: 21px;
-    }
-
-    .placeholder {
-      border: 1.5px dashed rgba(218, 214, 207, 0.34);
-      border-radius: 18px;
-      padding: 18px;
-      background: rgba(218, 214, 207, 0.04);
-      color: var(--muted);
-      line-height: 1.8;
-      min-height: 150px;
-      white-space: pre-wrap;
-    }
-
-    .story-box {
-      background: var(--card2);
-      border: 1px solid rgba(218, 214, 207, 0.14);
-      border-radius: 20px;
-      padding: 20px;
-    }
-
-    .story-box h3 {
-      margin: 0 0 12px;
-      font-size: 21px;
-    }
-
-    .story-box .placeholder {
-      min-height: 260px;
-    }
-
-    .full { grid-column: span 12; }
-
-    .footer-note {
-      margin-top: 26px;
-      text-align: center;
-      color: var(--muted);
-      font-size: 14px;
-      opacity: 0.9;
-    }
-
-    .sss-box {
-      background: linear-gradient(180deg, rgba(23, 23, 27, 0.98), rgba(16, 16, 19, 0.98));
-      border: 1px solid rgba(218, 214, 207, 0.18);
-      border-radius: 24px;
-      padding: 24px;
-      box-shadow: var(--shadow);
-    }
-
-    .sss-box h3 {
-      margin: 0 0 14px;
-      font-size: 24px;
-      color: var(--accent);
-      letter-spacing: 0.3px;
-    }
-
-    .sss-box p {
-      margin: 0 0 14px;
-      line-height: 1.8;
-      color: var(--text);
-    }
-
-    .sss-box .muted {
-      color: var(--muted);
-    }
-
-    .sss-divider {
-      margin: 22px 0 18px;
-      height: 1px;
-      background: rgba(218, 214, 207, 0.18);
-    }
-
-    .sss-title {
-      margin: 0 0 12px;
-      font-size: 22px;
-      color: var(--accent);
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-    }
-
-    .roles-quote {
-      margin: 0 0 18px;
-      padding: 18px 20px;
-      border-radius: 18px;
-      border: 1px solid rgba(218, 214, 207, 0.18);
-      background: rgba(218, 214, 207, 0.06);
-      color: var(--text);
-      font-size: 17px;
-      line-height: 1.7;
-      font-style: italic;
-      text-align: center;
-    }
-
-    .rules-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 18px;
-    }
-
-    .rule-card {
-      grid-column: span 6;
-      background: linear-gradient(180deg, rgba(23, 23, 27, 0.98), rgba(16, 16, 19, 0.98));
-      border: 1px solid rgba(218, 214, 207, 0.14);
-      border-radius: 22px;
-      padding: 20px;
-      box-shadow: var(--shadow);
-    }
-
-    .rule-card.full {
-      grid-column: span 12;
-    }
-
-    .rule-top {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 12px;
-    }
-
-    .rule-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 14px;
-      display: grid;
-      place-items: center;
-      background: rgba(218, 214, 207, 0.12);
-      border: 1px solid rgba(218, 214, 207, 0.18);
-      font-size: 20px;
-      flex: 0 0 auto;
-    }
-
-    .rule-card h3 {
-      margin: 0;
-      font-size: 21px;
-      color: var(--text);
-    }
-
-    .rule-card p {
-      margin: 0 0 12px;
-      color: var(--muted);
-      line-height: 1.75;
-    }
-
-    .rule-card ul {
-      margin: 0;
-      padding-left: 20px;
-      color: var(--muted);
-      line-height: 1.75;
-    }
-
-    .rule-card li {
-      margin-bottom: 8px;
-    }
-
-    .mini-note {
-      margin-top: 10px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      background: rgba(218, 214, 207, 0.06);
-      border: 1px solid rgba(218, 214, 207, 0.14);
-      color: var(--text);
-      line-height: 1.7;
-    }
-
-    .link-chip {
-      display: inline-block;
-      margin-top: 10px;
-      padding: 10px 14px;
-      border-radius: 999px;
-      background: rgba(218, 214, 207, 0.1);
-      border: 1px solid rgba(218, 214, 207, 0.18);
-      color: var(--text);
-      font-weight: 600;
-      transition: 0.2s ease;
-    }
-
-    .link-chip:hover {
-      background: rgba(218, 214, 207, 0.16);
-      transform: translateY(-1px);
-    }
-
-    /* unified card system */
-    .section {
-      background: transparent;
-      border: 0;
-      box-shadow: none;
-      overflow: visible;
-    }
-
-    .section-head,
-    .title-box,
-    .hero-card,
-    .nav-panel,
-    .nav-group,
-    .concept-card,
-    .role-card,
-    .rule-card,
-    .story-box,
-    .sss-box {
-      background: linear-gradient(180deg, rgba(18, 18, 22, 0.96), rgba(11, 11, 14, 0.96));
-      border: 1px solid rgba(218, 214, 207, 0.14);
-      border-radius: 24px;
-      box-shadow: var(--shadow);
-      backdrop-filter: blur(10px);
-    }
-
-    .section-head {
-      margin-bottom: 16px;
-    }
-
-    .content {
-      padding: 0;
-    }
-
-    .content > * + * {
-      margin-top: 18px;
-    }
-
-    .nav-panel {
-      align-items: stretch;
-    }
-
-    .nav-group {
-      background: rgba(218, 214, 207, 0.04);
-      border-radius: 18px;
-    }
-
-    .concept-card,
-    .role-card,
-    .rule-card,
-    .story-box,
-    .sss-box {
-      overflow: hidden;
-    }
-
-    .concept-card p,
-    .concept-card li,
-    .story-box .placeholder,
-    .sss-box p,
-    .role-body .placeholder,
-    .rule-card p,
-    .rule-card li {
-      color: var(--muted);
-    }
-
-    .story-box,
-    .sss-box {
-      padding: 24px;
-    }
-
-    .story-box .placeholder {
-      min-height: 320px;
-      border-radius: 18px;
-      background: rgba(218, 214, 207, 0.04);
-      border: 1px solid rgba(218, 214, 207, 0.14);
-    }
-
-    .role-card {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .role-body {
-      padding: 20px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-
-    .role-body .placeholder {
-      min-height: 150px;
-      background: rgba(218, 214, 207, 0.04);
-      border: 1px solid rgba(218, 214, 207, 0.14);
-    }
-
-    .rule-card {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-    }
-
-    .rule-card p:last-child,
-    .sss-box p:last-child,
-    .concept-card p:last-child {
-      margin-bottom: 0;
-    }
-
-    .nav-groups {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 14px;
-      width: 100%;
-    }
-
-    .nav-group {
-      background: rgba(218, 214, 207, 0.05);
-      border: 1px solid rgba(218, 214, 207, 0.12);
-      border-radius: 18px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .nav-group h3 {
-      margin: 0;
-      font-size: 14px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--accent);
-    }
-
-    .nav-group-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .concepts-head { --banner-image: url('/static/images/kotee.jpg'); }
-    .internat-head { --banner-image: url('/static/images/kot1.jpg'); }
-
-    .concepts-grid {
-      display: grid;
-      grid-template-columns: repeat(12, 1fr);
-      gap: 18px;
-    }
-
-    .concept-card {
-      grid-column: span 6;
-      background: linear-gradient(180deg, rgba(23, 23, 27, 0.98), rgba(16, 16, 19, 0.98));
-      border: 1px solid rgba(218, 214, 207, 0.14);
-      border-radius: 24px;
-      padding: 24px;
-      box-shadow: var(--shadow);
-    }
-
-    .concept-card.full {
-      grid-column: span 12;
-    }
-
-    .concept-card h3 {
-      margin: 0 0 14px;
-      font-size: 24px;
-      color: var(--accent);
-      letter-spacing: 0.3px;
-    }
-
-    .concept-card p,
-    .concept-card li {
-      line-height: 1.8;
-      color: var(--text);
-    }
-
-    .concept-card .muted {
-      color: var(--muted);
-    }
-
-    .concept-card ul {
-      margin: 0;
-      padding-left: 20px;
-      color: var(--text);
-    }
-
-    .concept-card li {
-      margin-bottom: 8px;
-    }
-
-    .section-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: rgba(218, 214, 207, 0.08);
-      border: 1px solid rgba(218, 214, 207, 0.14);
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-    }
-
-    @media (max-width: 900px) {
-      .hero-inner {
-        grid-template-columns: 1fr;
-      }
-
-      .role-card,
-      .rule-card {
-        grid-column: span 12;
-      }
-
-      .hero-card img {
-        height: 260px;
-      }
-
-      .nav-groups {
-        grid-template-columns: 1fr;
-      }
-
-      .concept-card {
-        grid-column: span 12;
-      }
-    }
-  
-.hero-kicker{
-    position: relative;
-    z-index: 100;
-    max-width: 1200px;
-    margin: 18px auto -28px;
-    padding: 10px 20px;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    text-align:center;
-    font-size:13px;
-    line-height:1.6;
-    letter-spacing:.4px;
-    color:#ded9d0;
-    background:rgba(16, 16, 19,.88);
-    border:1px solid rgba(218, 214, 207,.18);
-    border-radius:999px;
-    backdrop-filter:blur(12px);
-    box-shadow:0 12px 35px rgba(0,0,0,.35);
-}
-@media (max-width:900px){
-.hero-kicker{
-margin:12px 16px -18px;
-padding:10px 14px;
-font-size:12px;
-border-radius:18px;
-}
-}
-
-
-
-    /* BLACK & SILVER PHOTO-ARCHIVE THEME */
-    body {
-      background-color: #070709;
-      background-image: radial-gradient(ellipse at 50% 0%, rgba(210, 205, 196, .075), transparent 42%);
-    }
-
-    body::before {
-      filter: grayscale(100%) brightness(.38) contrast(1.08);
-    }
-
-    body::after {
-      background: linear-gradient(180deg, rgba(4, 4, 6, .48), rgba(4, 4, 6, .86));
-    }
-
-    .hero::before,
-    .main-shell::before,
-    .section-head::before {
-      filter: grayscale(100%) brightness(.55) contrast(1.08);
-    }
-
-    .hero-card img,
-    .role-card img {
-      filter: grayscale(100%) brightness(.82) contrast(1.08);
-    }
-
-    .hero-kicker {
-      color: #ded9d0;
-      background: rgba(15, 15, 18, .92);
-      border-color: rgba(218, 214, 207, .2);
-    }
-
-    .film-navigation {
-      position: relative;
-      z-index: 120;
-      display: flex;
-      justify-content: center;
-      align-items: flex-start;
-      gap: clamp(14px, 4vw, 48px);
-      width: 100%;
-      min-height: 122px;
-      padding: 0 16px 12px;
-      margin: 0 auto;
-      isolation: isolate;
-    }
-
-    .film-hanger {
-      position: relative;
-      z-index: 1;
-      flex: 0 1 152px;
-      width: min(152px, 27vw);
-      min-width: 104px;
-      margin-top: 37px;
-      color: #242321;
-      background-color: #e7e0d4;
-      background-image:
-        radial-gradient(circle, #242321 0 2.7px, transparent 3.2px) 7px 8px / 12px 18px repeat-y,
-        radial-gradient(circle, #242321 0 2.7px, transparent 3.2px) calc(100% - 7px) 8px / 12px 18px repeat-y,
-        linear-gradient(90deg, #c9c1b4 0 7px, #e7e0d4 7px calc(100% - 7px), #c9c1b4 calc(100% - 7px));
-      border: 1px solid rgba(22, 21, 20, .58);
-      box-shadow: 0 12px 22px rgba(0, 0, 0, .38), inset 0 0 0 1px rgba(255,255,255,.28);
-      transform-origin: top center;
-      transition: box-shadow .35s ease, filter .35s ease;
-    }
-
-    .film-hanger::before {
-      content: "";
-      position: absolute;
-      left: 50%;
-      bottom: 100%;
-      width: 1px;
-      height: 27px;
-      background: linear-gradient(180deg, rgba(220, 216, 207, .45), #c9c1b4);
-      box-shadow: 0 0 3px rgba(255,255,255,.18);
-    }
-
-    .film-hanger::after {
-      content: "";
-      position: absolute;
-      left: calc(50% - 3px);
-      bottom: calc(100% + 24px);
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: #d7d0c4;
-      border: 1px solid #625d55;
-      box-shadow: 0 0 0 2px rgba(0,0,0,.26);
-    }
-
-    .film-strip {
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 76px;
-      padding: 12px 22px 10px;
-      list-style: none;
-      cursor: pointer;
-      text-align: center;
-      user-select: none;
-      outline-offset: -5px;
-    }
-
-    .film-strip::-webkit-details-marker { display: none; }
-    .film-strip::marker { content: ""; }
-
-    .film-caption {
-      display: block;
-      margin-bottom: 5px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 8px;
-      letter-spacing: .18em;
-      color: #6f685e;
-    }
-
-    .film-strip::before,
-    .film-strip::after {
-      content: "";
-      position: absolute;
-      top: 8px;
-      bottom: 8px;
-      width: 7px;
-      pointer-events: none;
-      background: radial-gradient(circle, #282622 0 2.3px, transparent 2.7px) center top / 7px 14px repeat-y;
-      opacity: .9;
-    }
-
-    .film-strip::before { left: 8px; }
-    .film-strip::after { right: 8px; }
-
-    .film-strip strong {
-      display: block;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 14px;
-      line-height: 1.15;
-      letter-spacing: .08em;
-      color: #201e1c;
-      text-shadow: 0 1px rgba(255,255,255,.55);
-    }
-
-    .film-subtitle {
-      display: block;
-      margin-top: 5px;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 9px;
-      font-style: italic;
-      color: #6c665e;
-    }
-
-    .film-drop {
-      display: flex;
-      flex-direction: column;
-      gap: 0;
-      max-height: 0;
-      padding: 0 18px;
-      overflow: hidden;
-      opacity: 0;
-      transform: translateY(-9px);
-      border-top: 1px solid rgba(44, 41, 36, .12);
-      transition: max-height .65s cubic-bezier(.2,.72,.24,1), opacity .35s ease,
-                  transform .55s cubic-bezier(.2,.72,.24,1), padding .55s ease;
-    }
-
-    .film-drop a {
-      display: block;
-      padding: 8px 1px;
-      color: #302d29;
-      font-family: Georgia, "Times New Roman", serif;
-      font-size: 12px;
-      line-height: 1.3;
-      text-align: center;
-      border-bottom: 1px solid rgba(44, 41, 36, .13);
-      transition: color .2s ease, letter-spacing .2s ease;
-    }
-
-    .film-drop a:last-child { border-bottom: 0; }
-    .film-drop a:hover { color: #000; letter-spacing: .035em; }
-
-    .film-hanger:hover,
-    .film-hanger:has(.film-strip:focus-visible),
-    .film-hanger[open] {
-      z-index: 5;
-      box-shadow: 0 18px 30px rgba(0,0,0,.48), inset 0 0 0 1px rgba(255,255,255,.35);
-      filter: brightness(1.035);
-      animation: film-sway 3.4s ease-in-out infinite;
-    }
-
-    .film-hanger:hover .film-drop,
-    .film-hanger:has(.film-strip:focus-visible) .film-drop,
-    .film-hanger[open] .film-drop {
-      max-height: 190px;
-      padding-top: 5px;
-      padding-bottom: 12px;
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    @keyframes film-sway {
-      0%, 100% { transform: rotate(0deg); }
-      25% { transform: rotate(.8deg); }
-      70% { transform: rotate(-.65deg); }
-    }
-
-    .snowfall {
-      position: fixed;
-      inset: 0;
-      z-index: 80;
-      width: 100%;
-      height: 100%;
-      pointer-events: none;
-      opacity: .78;
-    }
-
-    /* Keep the dark surfaces consistent across every existing component. */
-    .title-box,
-    .hero-card,
-    .nav-panel,
-    .nav-group,
-    .concept-card,
-    .role-card,
-    .rule-card,
-    .story-box,
-    .sss-box {
-      background: linear-gradient(160deg, rgba(25,25,29,.97), rgba(10,10,13,.97));
-      border-color: rgba(218,214,207,.14);
-      box-shadow: 0 18px 42px rgba(0,0,0,.5);
-    }
-
-    .section-head {
-      background: linear-gradient(100deg, rgba(218,214,207,.1), rgba(218,214,207,.025));
-      border-color: rgba(218,214,207,.15);
-    }
-
-    .nav-link,
-    .back-chip,
-    .link-chip,
-    .section-label {
-      background: rgba(218,214,207,.07);
-      border-color: rgba(218,214,207,.17);
-    }
-
-    .nav-link:hover,
-    .back-chip:hover,
-    .link-chip:hover {
-      background: rgba(218,214,207,.15);
-      border-color: rgba(218,214,207,.34);
-    }
-
-    .nav-group h3,
-    .concept-card h3,
-    .sss-box h3,
-    .sss-title,
-    .nav-title,
-    .kicker,
-    .section-label {
-      color: #ded9d0;
-    }
-
-    .placeholder,
-    .story-box .placeholder,
-    .role-body .placeholder,
-    .mini-note,
-    .roles-quote {
-      background: rgba(218,214,207,.035);
-      border-color: rgba(218,214,207,.16);
-    }
-
-    @media (max-width: 700px) {
-      .film-navigation {
-        gap: 10px;
-        min-height: 112px;
-        padding-inline: 8px;
-      }
-
-      .film-hanger {
-        margin-top: 34px;
-        flex-basis: 31%;
-        width: 31%;
-        min-width: 0;
-      }
-
-      .film-strip { min-height: 70px; padding-inline: 19px; }
-      .film-strip strong { font-size: 11px; }
-      .film-caption { font-size: 7px; }
-      .film-subtitle { font-size: 8px; }
-      .film-drop { padding-inline: 15px; }
-      .film-drop a { font-size: 11px; }
-
-      .hero { padding-top: 46px; }
-    }
-
-    @media (max-width: 390px) {
-      .film-navigation { gap: 7px; }
-      .film-strip { padding-inline: 16px; }
-      .film-strip strong { font-size: 10px; }
-      .film-drop { padding-inline: 11px; }
-      .film-drop a { font-size: 10px; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      .film-hanger,
-      .film-drop,
-      .film-drop a { animation: none !important; transition-duration: .01ms !important; }
-    }
-
-  
-
-    .film-strip {
-      width: 100%;
-      border: 0;
-      border-radius: 0;
-      background: transparent;
-      color: inherit;
-      font: inherit;
-    }
-
-    .film-hanger:hover .film-drop,
-    .film-hanger:has(.film-strip:focus-visible) .film-drop,
-    .film-hanger.is-open .film-drop {
-      max-height: 190px;
-      padding-top: 5px;
-      padding-bottom: 12px;
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .film-hanger:hover,
-    .film-hanger:has(.film-strip:focus-visible),
-    .film-hanger.is-open {
-      z-index: 5;
-      box-shadow: 0 18px 30px rgba(0,0,0,.48), inset 0 0 0 1px rgba(255,255,255,.35);
-      filter: brightness(1.035);
-      animation: film-sway 3.4s ease-in-out infinite;
-    }
-
-    .hero-kicker {
-      margin-top: 12px;
-      margin-bottom: 0;
-    }
-
-    .hero {
-      padding-top: 30px;
-    }
-
-    @media (max-width: 700px) {
-      .hero { padding-top: 24px; }
-    }
-
-  </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#11100f">
+  <meta name="description" content="Бастион — архив мира, ролей и сюжета ролевого проекта.">
+  <title>Бастион — город за стеной</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-<canvas id="snowfall" class="snowfall" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="snow-layer" aria-hidden="true"></div>
+  <header class="topbar" id="top">
+    <a class="wordmark" href="#top" aria-label="Бастион — наверх">BASTION<span>FIELD ARCHIVE</span></a>
+    <div class="topbar-location">JACKSONVILLE, FL <i></i> 2054</div>
 
-  
-<nav class="film-navigation" id="nav" aria-label="Основная навигация">
-      <div class="film-hanger film-hanger--story">
-        <button type="button" class="film-strip" aria-expanded="false">
-          <span class="film-caption">АРХИВ • 01</span>
-          <strong>СЮЖЕТ</strong>
-          <span class="film-subtitle">навигация</span>
-        </button>
-        <div class="film-drop">
-          <a href="#roles">Роли</a>
-          <a href="#brief-plot">Краткий сюжет</a>
-          <a href="#plot">Полный сюжет</a>
+  </header>
+
+  <main>
+    <section class="hero-section" aria-labelledby="hero-title">
+      <nav class="archive-film-navigation" aria-label="Навигация по архиву">
+        <div class="archive-film-navigation__heading"><span>АРХИВ БАСТИОНА</span><span>ВЫБЕРИ ПЛЁНКУ — ОТКРОЙ РАЗДЕЛ <b>↘</b></span></div>
+        <div class="archive-film-navigation__grid">
+          <section class="archive-film" data-archive-film>
+            <button class="archive-film__trigger" type="button" aria-expanded="false" aria-controls="archive-film-plot">
+              <span class="archive-film__label"><small>01 / ДОСЬЕ</small><strong>СЮЖЕТ</strong><em>краткая и полная история · роли</em></span><span class="archive-film__plus" aria-hidden="true">+</span><span class="archive-film__sidecode" aria-hidden="true">B / 01</span>
+            </button>
+            <div class="archive-film__links" id="archive-film-plot" aria-hidden="true" inert>
+              <a href="#brief-plot">Краткий сюжет <span>↘</span></a><a href="#plot">Полный сюжет <span>↘</span></a><a href="#roles">Роли персонажей <span>↘</span></a>
+            </div>
+          </section>
+          <section class="archive-film" data-archive-film>
+            <button class="archive-film__trigger" type="button" aria-expanded="false" aria-controls="archive-film-concepts">
+              <span class="archive-film__label"><small>02 / СПРАВОЧНИК</small><strong>ПОНЯТИЯ</strong><em>устройство мира и организации</em></span><span class="archive-film__plus" aria-hidden="true">+</span><span class="archive-film__sidecode" aria-hidden="true">B / 02</span>
+            </button>
+            <div class="archive-film__links" id="archive-film-concepts" aria-hidden="true" inert>
+              <a href="#concepts">Ключевые понятия <span>↘</span></a><a href="#sss">Second Sunrise Solution <span>↘</span></a><a href="#internat">Кадетский интернат <span>↘</span></a>
+            </div>
+          </section>
+          <section class="archive-film" data-archive-film>
+            <button class="archive-film__trigger" type="button" aria-expanded="false" aria-controls="archive-film-rules">
+              <span class="archive-film__label"><small>03 / ПРОТОКОЛ</small><strong>ПРАВИЛА</strong><em>правила ролевой · этикет · DNI</em></span><span class="archive-film__plus" aria-hidden="true">+</span><span class="archive-film__sidecode" aria-hidden="true">B / 03</span>
+            </button>
+            <div class="archive-film__links" id="archive-film-rules" aria-hidden="true" inert>
+              <a href="#rules">Правила ролевой <span>↘</span></a><a href="#role-etiquette">Ролевой этикет <span>↘</span></a><a href="#dni">DNI / ограничения <span>↘</span></a>
+            </div>
+          </section>
         </div>
-      </div>
+      </nav>
+      <div class="hero-layout">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="red-dot"></span> SECOND SUNRISE SOLUTION <span class="eyebrow-line"></span> FIELD ARCHIVE № 54</div>
 
-      <div class="film-hanger film-hanger--lore">
-        <button type="button" class="film-strip" aria-expanded="false">
-          <span class="film-caption">АРХИВ • 02</span>
-          <strong>ПОНЯТИЯ</strong>
-          <span class="film-subtitle">устройство мира</span>
-        </button>
-        <div class="film-drop">
-          <a href="#sss">S.S.S.</a>
-          <a href="#internat">Интернат</a>
+          <p class="hero-pretitle">ПОСЛЕДНИЙ БЕЗОПАСНЫЙ ГОРОД?</p>
+          <h1 id="hero-title">БАСТИОН<span class="hero-period">.</span></h1>
+          <div class="hero-subline"><span>ГОРОД</span><span class="subline-red">ЗА СТЕНОЙ</span><span class="subline-year">2054 / FLORIDA</span></div>
+          <div class="zombie-runway" aria-label="Мультяшный заражённый бежит через архив" role="img">
+            <span class="zombie-runway__track" aria-hidden="true"></span>
+            <span class="zombie-runner" aria-hidden="true"><img src="/static/images/zombie-runner.gif" alt=""></span>
+            <span class="zombie-runway__tag" aria-hidden="true">ЗА СТЕНОЙ КТО-ТО ЕСТЬ</span>
+          </div>
+          <div class="hero-bottom-copy"><p>Сайт был сделан для удобства ролевикам. Приятного чтения! Обязательно прочитайте роли и сюжет) навигация есть ниже</p><a class="round-link" href="#brief-plot"><span>ПЕРЕЙТИ К ИСТОРИИ</span><b>↘</b></a></div>
         </div>
-      </div>
-
-      <div class="film-hanger film-hanger--rules">
-        <button type="button" class="film-strip" aria-expanded="false">
-          <span class="film-caption">АРХИВ • 03</span>
-          <strong>ПРАВИЛА</strong>
-          <span class="film-subtitle">перед входом</span>
-        </button>
-        <div class="film-drop">
-          <a href="#role-etiquette">Ролевой этикет</a>
-          <a href="#dni">DNI</a>
-          <a href="#rules">Правила ролевой</a>
+        <div class="hero-visual reveal">
+          <img src="/static/images/svo.jpg" alt="Силуэт всадника в тумане за пределами Бастиона">
+          <div class="hero-image-wash"></div>
+          <div class="hero-image-label"><span>OUTSIDE THE WALL</span><strong>ТЕРРИТОРИЯ<br>ЗАЩИТЫ НЕ ДАЁТ</strong></div>
+          <span class="hero-side-note">SECURE ZONE / 01</span>
         </div>
+        <div class="hero-red-mark" aria-hidden="true">B.</div>
       </div>
-    </nav>
+      <div class="hero-bottomline"><span>АРХИВ МИРА И РОЛЕВОГО ПРОЦЕССА</span><span>ЛИСТАЙТЕ НИЖЕ <b>↓</b></span></div>
+    </section>
 
-<div class="hero-kicker">
-✦ by America, 𝒜𝓁𝒶𝓈𝓀𝒶, ᛖᛜᚺᛜᚳᛋᛠ and thScrr • ❗️ПРИНАДЛЕЖИТ РОЛЕВОЙ «БАСТИОН»❗️ • @Moonolit • @iloveuoy111 • @Aas2y4 • @am3r1ca_usa
-</div>
-
-<header class="hero">
-    <div class="hero-inner">
-      <div class="title-box">
-        <div class="kicker">РОЛЕВАЯ ЧАСТЬ</div>
-        <h1>ВСЁ ПРО СЮЖЕТ И РОЛЕВОЙ ПРОЦЕСС</h1>
-        <p class="subtitle">
-          Сайт был сделан для удобства ролевикам. Приятного чтения! Обязательно прочитайте роли и сюжет) навигация есть ниже
-        </p>
-      </div>
-
-      <div class="hero-card">
-        <img src="/static/images/plot_roles.jpg" alt="Баннер ролевой">
-        <div class="caption">
-          ⸼ִ ᨳ࣪ ៸៸ ⌒ ׁ⌒ ۫͟͟𐔌ಢ ֵ۫۫꒱۫ ⌒ ׁ⌒ ៸៸ ɞ ִ⸼
+    <div class="film-band film-band-hero" aria-label="Фотоплёнка с видами мира Бастиона">
+      <div class="film-track">
+        <div class="film-set">
+          <figure><img src="/static/images/forest.jpg" alt="Лес за пределами города"></figure>
+          <figure><img src="/static/images/kot2.jpg" alt="Зелёное свечение в темноте"></figure>
+          <figure><img src="/static/images/vii.jpg" alt="Поездка за пределы Бастиона"></figure>
+          <figure><img src="/static/images/cadet.jpg" alt="Кадетский интернат"></figure>
+          <figure><img src="/static/images/kotojpg.jpg" alt="Светящиеся следы в темноте"></figure>
+        </div>
+        <div class="film-set" aria-hidden="true">
+          <figure><img src="/static/images/forest.jpg" alt=""></figure>
+          <figure><img src="/static/images/kot2.jpg" alt=""></figure>
+          <figure><img src="/static/images/vii.jpg" alt=""></figure>
+          <figure><img src="/static/images/cadet.jpg" alt=""></figure>
+          <figure><img src="/static/images/kotojpg.jpg" alt=""></figure>
         </div>
       </div>
     </div>
 
-    
+    <section class="brief-section" id="brief-plot">
+      <div class="brief-index"><span>00 / OVERVIEW</span><span>КРАТКИЙ ОБЗОР</span></div>
+      <div class="brief-grid">
+        <div class="brief-heading"><p class="section-kicker">ДЛЯ ТЕХ, КТО ТОЛЬКО ВХОДИТ</p><h2>Краткий<br><em>сюжет.</em></h2><p class="brief-intro">Короткая выжимка для тех, кто не хочет сразу читать километровый лор.</p><div class="brief-seal">B<br><small>JAX / FL</small></div></div>
+        <details class="text-disclosure"><summary class="text-disclosure__summary"><span>Читать краткий сюжет</span><b aria-hidden="true">+</b></summary><div class="text-disclosure__body"><p>В 2024 году в результате незаконных экспериментов мутировал вирус-бактериофаг. Он научился поражать клетки человека, особенно мозг, превращая заражённых в агрессивных существ и распространяясь через укусы.</p>
+<p>Последовавшая катастрофа привела к падению правительств и распаду привычного мира. Остатки цивилизации сохранились лишь в отдельных городах под управлением местных властей.</p>
+<p>Спустя десятилетия по штатам распространились слухи о Джэксонвилле — городе во Флориде, окружённом огромной стеной, известной как Бастион. В отличие от большинства поселений, город оказался безопасным, организованным и практически свободным от заражённых.</p>
+<p>Внутри Бастиона действует компания Second Sunrise Solution (S.S.S.), ставшая основой местного управления и поддержания порядка. Попасть в город можно только через строгий карантин и длительные проверки, а вступление в ряды S.S.S. считается престижным, но доступно далеко не каждому.</p>
+<p>За стенами Бастиона по-прежнему царит хаос: заражённые, мародёры, секты и бесчисленные выжившие продолжают бороться за жизнь. Большинство жителей города почти ничего не знает о внешнем мире, поскольку за пределы стены отправляются лишь отдельные сотрудники S.S.S.</p>
+<p>История начинается спустя двадцать лет после Падения. Игрокам предстоит решить, кем стать в новом мире: жителем Бастиона, сотрудником S.S.S., кадетом интерната или одним из тех, кто всё ещё пытается выжить за стенами безопасного города.</p></div></details>
+      </div>
+    </section>
 
-  </header>
-
-  <div class="main-shell">
-    <main class="container">
-      <section class="section" id="concepts">
-        <div class="section-head concepts-head">
-          <div class="head-copy">
-            <h2>Ключевые понятия</h2>
-            <p>Здесь собраны основные термины лора: S.S.S. и Кадетский Интернат.</p>
-          </div>
-          <a class="back-chip" href="#nav">вернуться к навигации</a>
+    <div class="film-band film-band-offset" aria-label="Фотоплёнка с архивными изображениями">
+      <div class="film-track film-track-reverse">
+        <div class="film-set">
+          <figure><img src="/static/images/horse.jpg" alt="Зачистщик на лошади"></figure>
+          <figure><img src="/static/images/medic.jpg" alt="Медицинские материалы"></figure>
+          <figure><img src="/static/images/kot1.jpg" alt="Медицинский монитор"></figure>
+          <figure><img src="/static/images/strannik.jpg" alt="Странник на дороге"></figure>
+          <figure><img src="/static/images/kot3.jpg" alt="Световые линии в темноте"></figure>
         </div>
-
-        <div class="content">
-          <div class="concepts-grid">
-            <article class="concept-card full" id="sss">
-              <h3>Second Sunrise Solution (S.S.S.)</h3>
-              <p class="muted">Что это за компания, зачем она существует и как устроена её система.</p>
-              <p>
-                S.S.S. — это сокращённое название компании Second Sunrise Solution. Она была создана на остатках государственного бюджета США, но позже полностью вышла на самообеспечение.
-              </p>
-              <p>
-                Компания существует с целью сохранения человеческой расы, поэтому формально считается благотворительной. На 2054 год она принимает большую часть выпускников Кадетского Интерната, но попасть в неё можно и позже — например, если есть военный опыт, навыки обращения с оружием или другие значимые достижения.
-              </p>
-
-              <div class="sss-divider"></div>
-
-              <h3>Условия работы и “зарплата”</h3>
-              <p>
-                Вместо обычной зарплаты сотрудники получают жильё и обеспечение.
-              </p>
-              <p>
-                Компания владеет несколькими общежитиями, устроенными по типу малосемеек времён СССР. Каждый работник получает отдельную однокомнатную квартиру с базовой мебелью. При этом кухня, душ и туалет — общие на этаж/секции.
-              </p>
-              <p>
-                Также сотрудники обеспечиваются одеждой, обувью, продуктами, крупами и базовыми медикаментами — всем необходимым для выживания.
-              </p>
-
-              <div class="sss-divider"></div>
-
-              <h3 class="sss-title">Профессии в S.S.S.</h3>
-              <p class="muted">
-                Ниже перечислены должности и роли компании.
-              </p>
-            </article>
-
-            <article class="concept-card internat-head" id="internat">
-              <h3>Кадетский Интернат</h3>
-              <p class="muted">Учебное заведение, куда попадают в основном сироты, но есть и редкие исключения.</p>
-              <p>
-                В Интернат попадают дети-сироты: он и задуман как место, которое даёт шанс на спокойную жизнь тем, у кого его уже нет. Это что-то вроде детского приюта, но забрать ребёнка оттуда нельзя — только если после распределения нашёлся опекун.
-              </p>
-              <p>
-                Чаще всего в школу попадают те, кто раньше жил за пределами Бастиона, но жители города тоже могут оказаться в Интернате. В очень редких случаях туда принимают и детей из полной семьи — для этого нужно сдать сложные экзамены и действительно показать высокий уровень знаний.
-              </p>
-              <p>
-                Территорию Интерната покидать запрещено. Теоретически выйти можно на выходные и каникулы, но это касается только тех, у кого нашёлся опекун, или тех, кто изначально не остался сиротой.
-              </p>
-              <p>
-                Раз в две недели старших учеников вывозят на практику по стрельбе за пределы Интерната и Бастиона. Из машин их не выпускают, но они отстреливают заражённых и затем возвращаются обратно.
-              </p>
-              <p>
-                Внутри дети живут почти обычной школьной жизнью: уроки, свободное время, дополнительные предметы — стрельба и конный спорт. Оценки есть, но по сути они нужны скорее самим детям: при трудоустройстве важнее физические навыки.
-              </p>
-              <p>
-                Детей селят по 2–4 человека в комнате, обычно по полу и возрасту. Общежитие практичное: двухэтажные кровати, общий стол, шкафы. В спальнях следят за порядком, но личные вещи не проверяют.
-              </p>
-              <p>
-                Питаются дети по расписанию во втором корпусе, где находятся библиотека, столовая, спортзал и несколько кабинетов. Иногда учеников балуют сладостями.
-              </p>
-              <p>
-                Старшие классы научились сбегать через северную стену, и пока администрация этого не замечает. Но при поимке наказание будет серьёзным.
-              </p>
-              <p>
-                Иногда устраивают дискотеки и посиделки; контроль строже для младших и средних классов, а старшеклассникам разрешено больше свободы.
-              </p>
-
-              <div class="sss-divider"></div>
-
-              <h3>Возрастные категории</h3>
-              <ul>
-                <li><strong>5–9 лет</strong> — подготовительные классы. Только основная школьная программа, без дополнительных предметов.</li>
-                <li><strong>10–12 лет</strong> — младшие классы. Дополнительные предметы уже есть, но без углубления; каждый урок — раз в неделю.</li>
-                <li><strong>13–15 лет</strong> — средние классы. Ученик выбирает один углублённый доп. предмет и ходит на него трижды в неделю, остальные — раз в неделю. Второй профиль возможен только по решению администрации.</li>
-                <li><strong>16–17 лет</strong> — старшие классы. Учеников начинают вывозить за пределы Интерната и Бастиона, чтобы учить стрелять.</li>
-              </ul>
-              <p>
-                По окончании последнего класса ученики выпускаются и устраиваются на работу. Лучший путь для них — в S.S.S., но выбор всё равно остаётся за самим выпускником.
-              </p>
-            </article>
-          </div>
+        <div class="film-set" aria-hidden="true">
+          <figure><img src="/static/images/horse.jpg" alt=""></figure>
+          <figure><img src="/static/images/medic.jpg" alt=""></figure>
+          <figure><img src="/static/images/kot1.jpg" alt=""></figure>
+          <figure><img src="/static/images/strannik.jpg" alt=""></figure>
+          <figure><img src="/static/images/kot3.jpg" alt=""></figure>
         </div>
-      </section>
+      </div>
+    </div>
 
-      <section class="section" id="roles">
-        <div class="section-head roles-head">
-          <div class="head-copy">
-            <h2>Роли</h2>
-            <p>ᴩᴏᴧи и их ᴏᴨиᴄᴀния</p>
-          </div>
-          <a class="back-chip" href="#nav">вернуться к навигации</a>
+    <section class="concepts-section" id="concepts">
+      <div class="section-masthead">
+        <div><p class="section-kicker">01 / WORLD BUILDING</p><h2>Ключевые<br><em>понятия.</em></h2></div>
+        <p class="masthead-note">ЗДЕСЬ СОБРАНЫ ОСНОВНЫЕ ТЕРМИНЫ ЛОРА: S.S.S. И КАДЕТСКИЙ ИНТЕРНАТ.</p>
+      </div>
+      <div class="concepts-layout">
+        <aside class="concept-aside">
+          <div class="aside-red-line"></div>
+          <span class="aside-index">ARCHIVE / 01</span>
+          <div class="aside-type">WORLD<br>DOCUMENTS</div>
+          <img src="/static/images/kotee.jpg" alt="Абстрактный световой след" loading="lazy">
+          <a href="#sss">S.S.S. <span>↗</span></a>
+          <a href="#internat">ИНТЕРНАТ <span>↗</span></a>
+        </aside>
+        <div class="concept-stack">
+          <article class="concept-paper reveal" id="sss"><div class="paper-topline"><span>FIELD NOTES</span><span>JACKSONVILLE / 2054</span></div><div class="concept-paper-copy"><details class="text-disclosure"><summary class="text-disclosure__summary"><span>Открыть досье: Second Sunrise Solution</span><b aria-hidden="true">+</b></summary><div class="text-disclosure__body"><h3>Second Sunrise Solution (S.S.S.)</h3><p class="concept-lead">Что это за компания, зачем она существует и как устроена её система.</p><p>S.S.S. — это сокращённое название компании Second Sunrise Solution. Она была создана на остатках государственного бюджета США, но позже полностью вышла на самообеспечение.</p><p>Компания существует с целью сохранения человеческой расы, поэтому формально считается благотворительной. На 2054 год она принимает большую часть выпускников Кадетского Интерната, но попасть в неё можно и позже — например, если есть военный опыт, навыки обращения с оружием или другие значимые достижения.</p><hr class="content-rule"><h3>Условия работы и “зарплата”</h3><p>Вместо обычной зарплаты сотрудники получают жильё и обеспечение.</p><p>Компания владеет несколькими общежитиями, устроенными по типу малосемеек времён СССР. Каждый работник получает отдельную однокомнатную квартиру с базовой мебелью. При этом кухня, душ и туалет — общие на этаж/секции.</p><p>Также сотрудники обеспечиваются одеждой, обувью, продуктами, крупами и базовыми медикаментами — всем необходимым для выживания.</p><hr class="content-rule"><h3>Профессии в S.S.S.</h3><p class="concept-lead">Ниже перечислены должности и роли компании.</p></div></details></div></article>
+          <div class="concept-photo-row reveal"><div class="concept-photo-large"><img src="/static/images/medic.jpg" alt="Медицинские записи и инструменты" loading="lazy"><span>MEDICAL WING / S.S.S.</span></div><div class="concept-photo-caption">СИСТЕМА<br>ВНУТРИ<br>СТЕНЫ<span>—</span></div></div>
+          <article class="concept-paper reveal" id="internat"><div class="paper-topline"><span>FIELD NOTES</span><span>JACKSONVILLE / 2054</span></div><div class="concept-paper-copy"><details class="text-disclosure"><summary class="text-disclosure__summary"><span>Открыть досье: Кадетский интернат</span><b aria-hidden="true">+</b></summary><div class="text-disclosure__body"><h3>Кадетский Интернат</h3><p class="concept-lead">Учебное заведение, куда попадают в основном сироты, но есть и редкие исключения.</p><p>В Интернат попадают дети-сироты: он и задуман как место, которое даёт шанс на спокойную жизнь тем, у кого его уже нет. Это что-то вроде детского приюта, но забрать ребёнка оттуда нельзя — только если после распределения нашёлся опекун.</p><p>Чаще всего в школу попадают те, кто раньше жил за пределами Бастиона, но жители города тоже могут оказаться в Интернате. В очень редких случаях туда принимают и детей из полной семьи — для этого нужно сдать сложные экзамены и действительно показать высокий уровень знаний.</p><p>Территорию Интерната покидать запрещено. Теоретически выйти можно на выходные и каникулы, но это касается только тех, у кого нашёлся опекун, или тех, кто изначально не остался сиротой.</p><p>Раз в две недели старших учеников вывозят на практику по стрельбе за пределы Интерната и Бастиона. Из машин их не выпускают, но они отстреливают заражённых и затем возвращаются обратно.</p><p>Внутри дети живут почти обычной школьной жизнью: уроки, свободное время, дополнительные предметы — стрельба и конный спорт. Оценки есть, но по сути они нужны скорее самим детям: при трудоустройстве важнее физические навыки.</p><p>Детей селят по 2–4 человека в комнате, обычно по полу и возрасту. Общежитие практичное: двухэтажные кровати, общий стол, шкафы. В спальнях следят за порядком, но личные вещи не проверяют.</p><p>Питаются дети по расписанию во втором корпусе, где находятся библиотека, столовая, спортзал и несколько кабинетов. Иногда учеников балуют сладостями.</p><p>Старшие классы научились сбегать через северную стену, и пока администрация этого не замечает. Но при поимке наказание будет серьёзным.</p><p>Иногда устраивают дискотеки и посиделки; контроль строже для младших и средних классов, а старшеклассникам разрешено больше свободы.</p><hr class="content-rule"><h3>Возрастные категории</h3><ul>
+<li><strong>5–9 лет</strong> — подготовительные классы. Только основная школьная программа, без дополнительных предметов.</li>
+<li><strong>10–12 лет</strong> — младшие классы. Дополнительные предметы уже есть, но без углубления; каждый урок — раз в неделю.</li>
+<li><strong>13–15 лет</strong> — средние классы. Ученик выбирает один углублённый доп. предмет и ходит на него трижды в неделю, остальные — раз в неделю. Второй профиль возможен только по решению администрации.</li>
+<li><strong>16–17 лет</strong> — старшие классы. Учеников начинают вывозить за пределы Интерната и Бастиона, чтобы учить стрелять.</li>
+</ul><p>По окончании последнего класса ученики выпускаются и устраиваются на работу. Лучший путь для них — в S.S.S., но выбор всё равно остаётся за самим выпускником.</p></div></details></div></article>
         </div>
+      </div>
+      <div class="age-band reveal"><div class="age-band-title"><span>CADET SCHOOL</span><strong>ВОЗРАСТНЫЕ<br>КАТЕГОРИИ</strong></div><p>Интернат распределяет учеников по возрасту и уровню подготовки. После выпуска выбор дальнейшего пути остаётся за самим выпускником.</p><a href="#internat">К ПОЛНОМУ ОПИСАНИЮ <span>↗</span></a></div>
+    </section>
 
-        <div class="content">
-          <div class="roles-quote">
-            “Вы можете выбрать одну из этих ролей и начать ролить.”
-          </div>
-
-          <div class="grid">
-
-            <article class="role-card">
-              <img src="/static/images/vii.jpg" alt="Оператор по миграции">
-              <div class="role-body">
-                <h3>Оператор по миграции</h3>
-                <div class="placeholder">
-                  <!-- ВСТАВЬ СЮДА ОПИСАНИЕ РОЛИ -->
-                  Работают в паре. Напарник назначается ещё на стажировке, но позже может быть заменён.
-
-Задача: выезды за пределы Бастиона, поездки в соседние города или штаты и эвакуация людей в безопасные зоны (чаще всего — в Бастион, но бывают исключения).
-
-При длительных выездах (более суток) группа увеличивается до четырёх человек — две пары.
-
-В пути допускается относительная свобода действий (например, исследование заброшенных мест или сбор ресурсов), но главное правило — вернуться в срок.
-                </div>
-              </div>
-            </article>
-
-            <article class="role-card">
-              <img src="/static/images/horse.jpg" alt="Зачистщик">
-              <div class="role-body">
-                <h3>Зачистщик</h3>
-                <div class="placeholder">
-                  <!-- ВСТАВЬ СЮДА ОПИСАНИЕ РОЛИ -->
-                  Работают в одиночку. Передвигаются обычно верхом и занимаются уничтожением заражённых в окрестностях Бастиона, очищая территорию от угроз.
-                </div>
-              </div>
-            </article>
-
-            <article class="role-card">
-              <img src="/static/images/medic.jpg" alt="Учёный и медик">
-              <div class="role-body">
-                <h3>Учёный</h3>
-                <div class="placeholder">
-                  <!-- ВСТАВЬ СЮДА ОПИСАНИЕ РОЛИ -->
-                  Работают в лабораториях или медицинском крыле Бастиона, в зависимости от задач.
-
-Изучают вирус и его влияние, а также занимаются лечением и поддержкой выживших. Напарника как такового нет, но есть постоянное взаимодействие с коллегами.
-                </div>
-              </div>
-            </article>
-
-            <article class="role-card">
-              <img src="/static/images/lekk.jpg" alt="Медик">
-              <div class="role-body">
-                <h3>Медик / врач</h3>
-                <div class="placeholder">
-      Медики работают в том же отделе, что и учёные, но в другом крыле комплекса.
-
-Их профессии тесно связаны: учёные и медики постоянно сотрудничают, обмениваются исследованиями, помогают друг другу и нередко работают над общими проектами.
-
-Отдельных напарников у врачей нет — они взаимодействуют со всеми коллегами своего отдела в зависимости от поставленных задач.
-                </div>
-            </div>
-          </article>
-
-            <article class="role-card">
-              <img src="/static/images/svo.jpg" alt="Военный">
-              <div class="role-body">
-                <h3>Военный</h3>
-                <div class="placeholder">
-                  <!-- ВСТАВЬ СЮДА ОПИСАНИЕ РОЛИ -->
-                  Отвечают за безопасность Бастиона.
-
-Работают группами без закреплённого напарника. Это как внутренняя охрана и армия одновременно: часть патрулирует город, часть стоит на границах и КПП, проверяя входящих.
-                </div>
-              </div>
-            </article>
-
-            <article class="role-card">
-              <img src="/static/images/strannik.jpg" alt="Странник">
-              <div class="role-body">
-                <h3>Странник</h3>
-                <div class="placeholder">
-                  <!-- ВСТАВЬ СЮДА ОПИСАНИЕ РОЛИ -->
-                  Человек, который находится за пределами Бастиона, и не живет в нём. Куда держишь путь?
-                </div>
-              </div>
-            </article>
-
-            <article class="role-card full">
-              <img src="/static/images/cadet.jpg" alt="Кадетский интернат и кадеты">
-              <div class="role-body">
-                <h3>Кадет</h3>
-                <div class="placeholder">
-                  <!-- ВСТАВЬ СЮДА ОПИСАНИЕ РОЛИ -->
-                  Кадетский Интернат — учебное заведение, полностью финансируемое S.S.S. Почти все его выпускники в дальнейшем попадают в компанию, хотя это не единственный путь. Стать кадетом можно ТОЛЬКО до 18.
-
-Внутри идёт обычное образование (грамота, математика и т.д.), но есть и три дополнительных дисциплины:
-— стрельба из лука
-— огнестрельное оружие
-— конная езда
-
-До 12 лет дети посещают все предметы по базовому графику (раз в неделю). После 12 лет выбирают один профиль как основной и занимаются им трижды в неделю, остальные остаются в базовом формате.
-
-Чаще всего в Интернат попадают сироты — система рассчитана именно на них, как на шанс начать новую жизнь. Но теоретически попасть туда можно и из полной семьи, если есть сильная подготовка и хорошие навыки — просто это намного сложнее.
-
-Сама школа расположена в здании бывшего Университета Джексонвилла.
-— В одном корпусе живут дети (по 2–4 человека в комнате), там же питание и быт
-— В другом проходят занятия по основной программе
-— На территории двора — практические дисциплины
-
-Самостоятельно покидать территорию запрещено. На каникулы и выходные детей могут забирать опекуны, но это редкость. Со временем ученики начали устраивать побеги, и хотя пока это часто сходит с рук, при поимке следует наказание.
-                </div>
-              </div>
-            </article>
-
-          </div>
+    <div class="film-band film-band-narrow" aria-label="Плёнка с кадрами ролей">
+      <div class="film-track">
+        <div class="film-set">
+          <figure><img src="/static/images/lekk.jpg" alt="Медик"></figure>
+          <figure><img src="/static/images/svo.jpg" alt="Военный"></figure>
+          <figure><img src="/static/images/cadet.jpg" alt="Кадеты"></figure>
+          <figure><img src="/static/images/forest.jpg" alt="Лес"></figure>
         </div>
-      </section>
-
-      <section class="section" id="brief-plot">
-        <div class="section-head brief-head">
-          <div class="head-copy">
-            <h2>Кᴩᴀᴛᴋий ᴄюжᴇᴛ</h2>
-            <p>Короткая выжимка для тех, кто не хочет сразу читать километровый лор.</p>
-          </div>
-          <a class="back-chip" href="#nav">вернуться к навигации</a>
+        <div class="film-set" aria-hidden="true">
+          <figure><img src="/static/images/lekk.jpg" alt=""></figure>
+          <figure><img src="/static/images/svo.jpg" alt=""></figure>
+          <figure><img src="/static/images/cadet.jpg" alt=""></figure>
+          <figure><img src="/static/images/forest.jpg" alt=""></figure>
         </div>
+      </div>
+    </div>
 
-        <div class="content">
-          <div class="story-box">
-            <h3>• ִ ◌ ۫ ∘ ִ ◌ ۫ ∘┊𓈒 ִ۫ 𓈈 ִֺ۪ 𓈒┊∘ ۫ ◌ ִ ∘ ۫ ◌ ִ •</h3>
-            <div class="placeholder">
-              <!-- ВСТАВЬ СЮДА КРАТКОЕ ОПИСАНИЕ СЮЖЕТА -->
-              В 2024 году в результате незаконных экспериментов мутировал вирус-бактериофаг. Он научился поражать клетки человека, особенно мозг, превращая заражённых в агрессивных существ и распространяясь через укусы.
+    <section class="roles-section" id="roles">
+      <div class="section-masthead roles-masthead">
+        <div><p class="section-kicker">02 / PEOPLE & POSITIONS</p><h2>Роли<span class="hero-period">.</span></h2></div>
+        <div class="roles-heading-side"><p>РОЛИ И ИХ ОПИСАНИЯ</p><span>“Вы можете выбрать одну из этих ролей и начать ролить.”</span></div>
+      </div>
+      <div class="roles-grid"><article class="role-card reveal">
+      <div class="role-photo-frame"><img src="/static/images/vii.jpg" alt="Оператор по миграции" loading="lazy"><span class="photo-stamp">BASTION / S.S.S.</span></div>
+      <div class="role-card-copy"><div class="role-index">01 <span>ROLE FILE</span></div><h3>Оператор по миграции</h3><details class="text-disclosure role-text-disclosure"><summary class="text-disclosure__summary"><span>Подробнее о роли</span><b aria-hidden="true">+</b></summary><div class="text-disclosure__body"><p>Работают в паре. Напарник назначается ещё на стажировке, но позже может быть заменён.</p>
+<p>Задача: выезды за пределы Бастиона, поездки в соседние города или штаты и эвакуация людей в безопасные зоны (чаще всего — в Бастион, но бывают исключения).</p>
+<p>При длительных выездах (более суток) группа увеличивается до четырёх человек — две пары.</p>
+<p>В пути допускается относительная свобода действий (например, исследование заброшенных мест или сбор ресурсов), но главное правило — вернуться в срок.</p></div></details></div>
+    </article><article class="role-card reveal">
+      <div class="role-photo-frame"><img src="/static/images/horse.jpg" alt="Зачистщик" loading="lazy"><span class="photo-stamp">BASTION / S.S.S.</span></div>
+      <div class="role-card-copy"><div class="role-index">02 <span>ROLE FILE</span></div><h3>Зачистщик</h3><details class="text-disclosure role-text-disclosure"><summary class="text-disclosure__summary"><span>Подробнее о роли</span><b aria-hidden="true">+</b></summary><div class="text-disclosure__body"><p>Работают в одиночку. Передвигаются обычно верхом и занимаются уничтожением заражённых в окрестностях Бастиона, очищая территорию от угроз.</p></div></details></div>
+    </article><article class="role-card reveal">
+      <div class="role-photo-frame"><img src="/static/images/medic.jpg" alt="Учёный и медик" loading="lazy"><span class="photo-stamp">BASTION / S.S.S.</span></div>
+      <div class="role-card-copy"><div class="role-index">03 <span>ROLE FILE</span></div><h3>Учёный</h3><details class="text-disclosure role-text-disclosure"><summary class="text-disclosure__summary"><span>Подробнее о роли</span><b aria-hidden="true">+</b></summary><div class="text-disclosure__body"><p>Работают в лабораториях или медицинском крыле Бастиона, в зависимости от задач.</p>
+<p>Изучают вирус и его влияние, а также занимаются лечением и поддержкой выживших. Напарника как такового нет, но есть постоянное взаимодействие с коллегами.</p></div></details></div>
+    </article><article class="role-card reveal">
+      <div class="role-photo-frame"><img src="/static/images/lekk.jpg" alt="Медик" loading="lazy"><span class="photo-stamp">BASTION / S.S.S.</span></div>
+      <div class="role-card-copy"><div class="role-index">04 <span>ROLE FILE</span></div><h3>Медик / врач</h3><details class="text-disclosure role-text-disclosure"><summary class="text-disclosure__summary"><span>Подробнее о роли</span><b aria-hidden="true">+</b></summary><div class="text-disclosure__body"><p>Медики работают в том же отделе, что и учёные, но в другом крыле комплекса.</p>
+<p>Их профессии тесно связаны: учёные и медики постоянно сотрудничают, обмениваются исследованиями, помогают друг другу и нередко работают над общими проектами.</p>
+<p>Отдельных напарников у врачей нет — они взаимодействуют со всеми коллегами своего отдела в зависимости от поставленных задач.</p></div></details></div>
+    </article><article class="role-card reveal">
+      <div class="role-photo-frame"><img src="/static/images/svo.jpg" alt="Военный" loading="lazy"><span class="photo-stamp">BASTION / S.S.S.</span></div>
+      <div class="role-card-copy"><div class="role-index">05 <span>ROLE FILE</span></div><h3>Военный</h3><details class="text-disclosure role-text-disclosure"><summary class="text-disclosure__summary"><span>Подробнее о роли</span><b aria-hidden="true">+</b></summary><div class="text-disclosure__body"><p>Отвечают за безопасность Бастиона.</p>
+<p>Работают группами без закреплённого напарника. Это как внутренняя охрана и армия одновременно: часть патрулирует город, часть стоит на границах и КПП, проверяя входящих.</p></div></details></div>
+    </article><article class="role-card reveal">
+      <div class="role-photo-frame"><img src="/static/images/strannik.jpg" alt="Странник" loading="lazy"><span class="photo-stamp">BASTION / S.S.S.</span></div>
+      <div class="role-card-copy"><div class="role-index">06 <span>ROLE FILE</span></div><h3>Странник</h3><details class="text-disclosure role-text-disclosure"><summary class="text-disclosure__summary"><span>Подробнее о роли</span><b aria-hidden="true">+</b></summary><div class="text-disclosure__body"><p>Человек, который находится за пределами Бастиона, и не живет в нём. Куда держишь путь?</p></div></details></div>
+    </article><article class="role-card reveal role-card-wide">
+      <div class="role-photo-frame"><img src="/static/images/cadet.jpg" alt="Кадетский интернат и кадеты" loading="lazy"><span class="photo-stamp">BASTION / S.S.S.</span></div>
+      <div class="role-card-copy"><div class="role-index">07 <span>ROLE FILE</span></div><h3>Кадет</h3><details class="text-disclosure role-text-disclosure"><summary class="text-disclosure__summary"><span>Подробнее о роли</span><b aria-hidden="true">+</b></summary><div class="text-disclosure__body"><p>Кадетский Интернат — учебное заведение, полностью финансируемое S.S.S. Почти все его выпускники в дальнейшем попадают в компанию, хотя это не единственный путь. Стать кадетом можно ТОЛЬКО до 18.</p>
+<p>Внутри идёт обычное образование (грамота, математика и т.д.), но есть и три дополнительных дисциплины:</p>
+<ul><li>стрельба из лука</li><li>огнестрельное оружие</li><li>конная езда</li></ul>
+<p>До 12 лет дети посещают все предметы по базовому графику (раз в неделю). После 12 лет выбирают один профиль как основной и занимаются им трижды в неделю, остальные остаются в базовом формате.</p>
+<p>Чаще всего в Интернат попадают сироты — система рассчитана именно на них, как на шанс начать новую жизнь. Но теоретически попасть туда можно и из полной семьи, если есть сильная подготовка и хорошие навыки — просто это намного сложнее.</p>
+<p>Сама школа расположена в здании бывшего Университета Джексонвилла.</p>
+<ul><li>В одном корпусе живут дети (по 2–4 человека в комнате), там же питание и быт</li><li>В другом проходят занятия по основной программе</li><li>На территории двора — практические дисциплины</li></ul>
+<p>Самостоятельно покидать территорию запрещено. На каникулы и выходные детей могут забирать опекуны, но это редкость. Со временем ученики начали устраивать побеги, и хотя пока это часто сходит с рук, при поимке следует наказание.</p></div></details></div>
+    </article></div>
+      <div class="roles-footnote"><span>END OF ROLE INDEX</span><span>ВЫБИРАЙТЕ СВОЮ СТОРОНУ СТЕНЫ <b>↗</b></span></div>
+    </section>
 
-Последовавшая катастрофа привела к падению правительств и распаду привычного мира. Остатки цивилизации сохранились лишь в отдельных городах под управлением местных властей.
+    <section class="plot-section" id="plot">
+      <div class="plot-topline"><span>03 / THE STORY</span><span>FROM THE FALL TO THE BASTION</span></div>
+      <div class="plot-title-block"><div class="plot-year">2054</div><div><p class="section-kicker">НА ДАННЫЙ МОМЕНТ В МИРЕ</p><h2>СЮЖЕТ<span class="hero-period">.</span></h2></div></div>
+      <div class="plot-image"><img src="/static/images/greenlost.jpg" alt="Мрачный светящийся лес за пределами Бастиона" loading="lazy"><div class="plot-image-caption">TWENTY YEARS<br>AFTER THE FALL</div></div>
+      <div class="plot-content"><div class="plot-lede">ИСТОРИЯ МИРА<br><span>2024—2054</span></div><details class="text-disclosure"><summary class="text-disclosure__summary"><span>Открыть полную историю мира</span><b aria-hidden="true">+</b></summary><div class="text-disclosure__body"><p>В 2024 году вирус бактериофаг мутировал под воздействием человека. Эксперименты учёных, которые, мягко говоря, не были законными, вероятно и стали причиной произошедшего.</p>
+<p>Вернёмся к сути. Вирус изменился и начал действовать против людей. Он стал проникать не только в бактерии, но и в клетки человеческого организма, особенно активно поражая мозг. Мутация оказалась крайне опасной — вирус начал распространяться через нападения заражённых на здоровых людей, фактически создавая новую форму «зомби».</p>
+<p>В том же году рухнули правительства. Кто-то погиб, кого-то свергли, кто-то сам покинул пост. Где-то за границей сохранились отдельные цивилизованные государства, но это были единичные случаи. В остальном человечество осталось без единого центра управления. Этот период вошёл в историю как «Падение».</p>
+<p>Остались лишь локальные формы власти — в основном мэры отдельных городов, и то не везде. В тех местах, где удавалось сохранить порядок, жизнь была значительно стабильнее. Там существовали местные вооружённые силы, открывались учебные заведения для выживших подростков и детей, где их готовили к взрослой жизни и одновременно давали возможность завершить школьное образование.</p>
+<p>К 30-м годам по штатам начали распространяться слухи о выжившем городе во Флориде — Джэксонвилле. Говорили, что он окружён стеной и полностью очищен от заражённых, а возможно, и от части людей тоже.</p>
+<p>Слухи начали проверять — группы выживших отправлялись туда на уцелевшем транспорте. И это оказалось правдой.</p>
+<p>Джэксонвил, некогда курортный и крупнейший город Флориды, действительно уцелел. Точнее, создавалось впечатление полной сохранности: город был скрыт за огромной, высокой и массивной каменно-кирпичной стеной. Её почти сразу начали называть Бастионом — и это название быстро стало официальным.</p>
+<p>Внутри находилась и действовала организованная армия. Вооружённые люди в форме носили знак: «S.S.S.».</p>
+<p>Чтобы попасть внутрь, нужно было пройти карантинную зону. Сначала — стандартный досмотр, как на границах прошлого: проверка вещей, документов и базового состояния здоровья (температура, наличие укусов и прочих признаков заражения).</p>
+<p>Те, кто проходил проверку, направлялись в карантинную зону. Прожить там несколько недель было обычным делом.</p>
+<p>После отбора «чистым» открывалась возможность новой жизни. В Джэксонвилле действовала компания Second Sunrise Solution — фактически новая форма управления, исполняющая роль правой руки власти. Город начал выстраивать иерархию, а компания существовала за счёт оставшихся ресурсов Штатов и постепенно восстановила значительное финансирование.</p>
+<p>Мест в компании было ограниченное количество. Первые месяцы стали самым лёгким временем для вступления — тогда брали почти всех подходящих кандидатов.</p>
+<p>В город началась массовая миграция. Её организовывала сама компания вместе со своими сотрудниками.</p>
+<p>За первые полгода ситуация стабилизировалась, хотя с момента катастрофы прошло около двадцати лет. Город стал устойчиво населённым и продолжал медленно расти за счёт новых жителей. S.S.S. действовала строго и, по официальной версии, полностью в интересах сохранения человечества, не извлекая личной выгоды.</p>
+<p>Со временем попасть туда стало гораздо сложнее. Компания взяла под опеку один Кадетский Интернат и фактически рассчитывала, что его выпускники будут автоматически пополнять её ряды.</p>
+<p>И несмотря на относительную стабильность внутри Бастиона, за его стенами оставался всё тот же мир — опасный и нестабильный. Заражённые и люди. Люди, которые искали безопасное место и верили слухам о существовании стены, за которой жизнь лучше. Или те, кто потерял рассудок и ушёл в секты и собственные идеологии.</p>
+<p>Жители Бастиона почти ничего не знали о том, что происходит снаружи. За стену выходили лишь отдельные сотрудники S.S.S., и их отчёты редко становились достоянием общественности.</p>
+<p>Что выберешь ты? Доберёшься ли до Бастиона — или ты уже там? Попробуешь попасть в S.S.S. или останешься обычным работником в маленькой забегаловке на углу?</p>
+<p>Выбор всегда за тобой.</p></div></details></div>
+    </section>
 
-Спустя десятилетия по штатам распространились слухи о Джэксонвилле — городе во Флориде, окружённом огромной стеной, известной как Бастион. В отличие от большинства поселений, город оказался безопасным, организованным и практически свободным от заражённых.
-
-Внутри Бастиона действует компания Second Sunrise Solution (S.S.S.), ставшая основой местного управления и поддержания порядка. Попасть в город можно только через строгий карантин и длительные проверки, а вступление в ряды S.S.S. считается престижным, но доступно далеко не каждому.
-
-За стенами Бастиона по-прежнему царит хаос: заражённые, мародёры, секты и бесчисленные выжившие продолжают бороться за жизнь. Большинство жителей города почти ничего не знает о внешнем мире, поскольку за пределы стены отправляются лишь отдельные сотрудники S.S.S.
-
-История начинается спустя двадцать лет после Падения. Игрокам предстоит решить, кем стать в новом мире: жителем Бастиона, сотрудником S.S.S., кадетом интерната или одним из тех, кто всё ещё пытается выжить за стенами безопасного города.
-            </div>
-          </div>
+    <div class="film-band film-band-tilted" aria-label="Фотоплёнка с пейзажами мира">
+      <div class="film-track film-track-reverse">
+        <div class="film-set">
+          <figure><img src="/static/images/kot3.jpg" alt="Светящиеся линии"></figure>
+          <figure><img src="/static/images/phoone.jpg" alt="Абстрактный световой узор"></figure>
+          <figure><img src="/static/images/forest.jpg" alt="Лес"></figure>
+          <figure><img src="/static/images/kotee.jpg" alt="Световые кольца"></figure>
         </div>
-      </section>
-
-      <section class="section" id="plot">
-        <div class="section-head plot-head">
-          <div class="head-copy">
-            <h2>СЮЖЕТ</h2>
-            <p></p>
-          </div>
-          <a class="back-chip" href="#nav">вернуться к навигации</a>
+        <div class="film-set" aria-hidden="true">
+          <figure><img src="/static/images/kot3.jpg" alt=""></figure>
+          <figure><img src="/static/images/phoone.jpg" alt=""></figure>
+          <figure><img src="/static/images/forest.jpg" alt=""></figure>
+          <figure><img src="/static/images/kotee.jpg" alt=""></figure>
         </div>
+      </div>
+    </div>
 
-        <div class="content">
-          <div class="story-box">
-            <h3>ִ⸼ ╴۫╸ִ╴𝆥꒰ꪆ ִ۫ ꔫ ୧˒ ࣪ ꒱𝆟╶╺۫╶ִ╺╶ִ ⸼ִ</h3>
-            <div class="placeholder">
-              НА ДАННЫЙ МОМЕНТ В МИРЕ 2054 ГОД
-В 2024 году вирус бактериофаг мутировал под воздействием человека. Эксперименты учёных, которые, мягко говоря, не были законными, вероятно и стали причиной произошедшего.
-
-Вернёмся к сути. Вирус изменился и начал действовать против людей. Он стал проникать не только в бактерии, но и в клетки человеческого организма, особенно активно поражая мозг. Мутация оказалась крайне опасной — вирус начал распространяться через нападения заражённых на здоровых людей, фактически создавая новую форму «зомби».
-
-В том же году рухнули правительства. Кто-то погиб, кого-то свергли, кто-то сам покинул пост. Где-то за границей сохранились отдельные цивилизованные государства, но это были единичные случаи. В остальном человечество осталось без единого центра управления. Этот период вошёл в историю как «Падение».
-
-Остались лишь локальные формы власти — в основном мэры отдельных городов, и то не везде. В тех местах, где удавалось сохранить порядок, жизнь была значительно стабильнее. Там существовали местные вооружённые силы, открывались учебные заведения для выживших подростков и детей, где их готовили к взрослой жизни и одновременно давали возможность завершить школьное образование.
-
-К 30-м годам по штатам начали распространяться слухи о выжившем городе во Флориде — Джэксонвилле. Говорили, что он окружён стеной и полностью очищен от заражённых, а возможно, и от части людей тоже.
-
-Слухи начали проверять — группы выживших отправлялись туда на уцелевшем транспорте. И это оказалось правдой.
-
-Джэксонвил, некогда курортный и крупнейший город Флориды, действительно уцелел. Точнее, создавалось впечатление полной сохранности: город был скрыт за огромной, высокой и массивной каменно-кирпичной стеной. Её почти сразу начали называть Бастионом — и это название быстро стало официальным.
-
-Внутри находилась и действовала организованная армия. Вооружённые люди в форме носили знак: «S.S.S.».
-
-Чтобы попасть внутрь, нужно было пройти карантинную зону. Сначала — стандартный досмотр, как на границах прошлого: проверка вещей, документов и базового состояния здоровья (температура, наличие укусов и прочих признаков заражения).
-
-Те, кто проходил проверку, направлялись в карантинную зону. Прожить там несколько недель было обычным делом.
-
-После отбора «чистым» открывалась возможность новой жизни. В Джэксонвилле действовала компания Second Sunrise Solution — фактически новая форма управления, исполняющая роль правой руки власти. Город начал выстраивать иерархию, а компания существовала за счёт оставшихся ресурсов Штатов и постепенно восстановила значительное финансирование.
-
-Мест в компании было ограниченное количество. Первые месяцы стали самым лёгким временем для вступления — тогда брали почти всех подходящих кандидатов.
-
-В город началась массовая миграция. Её организовывала сама компания вместе со своими сотрудниками.
-
-За первые полгода ситуация стабилизировалась, хотя с момента катастрофы прошло около двадцати лет. Город стал устойчиво населённым и продолжал медленно расти за счёт новых жителей. S.S.S. действовала строго и, по официальной версии, полностью в интересах сохранения человечества, не извлекая личной выгоды.
-
-Со временем попасть туда стало гораздо сложнее. Компания взяла под опеку один Кадетский Интернат и фактически рассчитывала, что его выпускники будут автоматически пополнять её ряды.
-
-И несмотря на относительную стабильность внутри Бастиона, за его стенами оставался всё тот же мир — опасный и нестабильный. Заражённые и люди. Люди, которые искали безопасное место и верили слухам о существовании стены, за которой жизнь лучше. Или те, кто потерял рассудок и ушёл в секты и собственные идеологии.
-
-Жители Бастиона почти ничего не знали о том, что происходит снаружи. За стену выходили лишь отдельные сотрудники S.S.S., и их отчёты редко становились достоянием общественности.
-
-Что выберешь ты? Доберёшься ли до Бастиона — или ты уже там? Попробуешь попасть в S.S.S. или останешься обычным работником в маленькой забегаловке на углу?
-
-Выбор всегда за тобой.
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section class="section" id="rules">
-        <div class="section-head rules-head">
-          <div class="head-copy">
-            <h2>ПРАВИЛА РОЛЕВОЙ</h2>
-            <p>Коротко, по делу ;)</p>
-          </div>
-          <a class="back-chip" href="#nav">вернуться к навигации</a>
-        </div>
-
-        <div class="content">
-          <div class="rules-grid">
-
-            <article class="rule-card full">
-              <div class="rule-top">
-                <div class="rule-icon">📜</div>
-                <h3>Общие правила</h3>
-              </div>
-              <p>
+    <section class="rules-section" id="rules">
+      <div class="rules-header"><div><p class="section-kicker">04 / BEFORE YOU ENTER</p><h2>ПРАВИЛА<br><em>РОЛЕВОЙ.</em></h2></div><div class="rules-note"><span>📜</span><p>Коротко, по делу ;)</p><div class="rules-note-line"></div></div></div>
+      <div class="rules-grid"><article class="rule-card reveal"><details class="rule-disclosure"><summary class="rule-card-head"><span class="rule-symbol">📜</span><h3>Общие правила</h3></summary><div class="rule-card-body"><p>
                 Мы принимаем в проект как людей с опытом, так и тех, кто не особо любит расписывать много в постах. Но если вы совсем малострочник, и не можете написать более чем 10–15 предложений — мимо.
-              </p>
-              <p>
+              </p><p>
                 Разрешены любые сюжетные линии, однако сцены с неприятным или чувствительным содержанием должны сопровождаться TW (триггер-предупреждением) и помещаться под спойлер.
-              </p>
-              <p>
+              </p><p>
                 Просим соблюдать адекватность: не допускается бред, абсурд или полная потеря характера персонажа. За подобное поведение последует исключение из ролевой.
-              </p>
-              <p>
+              </p><p>
                 Администрация вправе сначала выдать словесное предупреждение, прежде чем переходить к санкциям. В зависимости от ситуации может быть вынесен варн, мут или другая мера.
-              </p>
-            </article>
-
-            <article class="rule-card full" id="dni">
-              <div class="rule-top">
-                <div class="rule-icon">⛔</div>
-                <h3>DNI</h3>
-              </div>
-              <p>
-                <strong>ДНИ (запрещённые темы и ограничения)</strong>
-              </p>
-              <p>
+              </p></div></details></article><article class="rule-card reveal" id="dni"><details class="rule-disclosure"><summary class="rule-card-head"><span class="rule-symbol">⛔</span><h3>DNI</h3></summary><div class="rule-card-body"><p>
+<strong>ДНИ (запрещённые темы и ограничения)</strong>
+</p><p>
                 1. Полностью запрещены:
-              </p>
-              <ul>
-                <li>педофилия;</li>
-                <li>груминг;</li>
-                <li>инцест;</li>
-                <li>зоофилия;</li>
-                <li>некрофилия;</li>
-                <li>романтизация сексуализированного насилия;</li>
-                <li>романтизация селфхарма, РПП и суицида;</li>
-                <li>пропаганда нацизма, терроризма и экстремистских идей;</li>
-                <li>разжигание ненависти по полу, национальности, ориентации и другим признакам.</li>
-              </ul>
-
-              <div class="sss-divider"></div>
-
-              <p>
+              </p><ul>
+<li>педофилия;</li>
+<li>груминг;</li>
+<li>инцест;</li>
+<li>зоофилия;</li>
+<li>некрофилия;</li>
+<li>романтизация сексуализированного насилия;</li>
+<li>романтизация селфхарма, РПП и суицида;</li>
+<li>пропаганда нацизма, терроризма и экстремистских идей;</li>
+<li>разжигание ненависти по полу, национальности, ориентации и другим признакам.</li>
+</ul><hr class="content-rule"><p>
                 2. Упоминание тяжёлых тем допускается только:
-              </p>
-              <ul>
-                <li>если это сюжетно оправдано;</li>
-                <li>без романтизации и оправдания;</li>
-                <li>без детализированного смакования;</li>
-                <li>со скрытием под спойлер и TW/CW.</li>
-              </ul>
-
-              <div class="sss-divider"></div>
-
-              <p>
+              </p><ul>
+<li>если это сюжетно оправдано;</li>
+<li>без романтизации и оправдания;</li>
+<li>без детализированного смакования;</li>
+<li>со скрытием под спойлер и TW/CW.</li>
+</ul><hr class="content-rule"><p>
                 3. Насилие, жестокость, смерть, кровь и хоррор как элементы мира допустимы, поскольку являются частью сеттинга (зомби-апокалипсис), но не должны превращаться в самоцель.
-              </p>
-              <p>
+              </p><p>
                 4. Спорные случаи рассматриваются индивидуально администрацией.
-              </p>
-              <p>
+              </p><p>
                 5. Если есть ощущение, что игрок использует правило как лазейку ради шока, провокации или реализации сомнительных фантазий, администрация оставляет за собой право ограничить или запретить такой отыгрыш.
-              </p>
-            </article>
-
-            <article class="rule-card">
-              <div class="rule-top">
-                <div class="rule-icon">🧩</div>
-                <h3>Про ветки</h3>
-              </div>
-              <p>Что это? Какие хештеги необходимо ставить в пост?</p>
-              <p>
+              </p></div></details></article><article class="rule-card reveal"><details class="rule-disclosure"><summary class="rule-card-head"><span class="rule-symbol">🧩</span><h3>Про ветки</h3></summary><div class="rule-card-body"><p>Что это? Какие хештеги необходимо ставить в пост?</p><p>
                 Каждый пост должен быть оформлен с хештегами: название ветки и имя персонажа.
-              </p>
-              <div class="mini-note">
-                Пример:<br>
-                <strong>#Александр #название_ветки</strong>
-              </div>
-              <p>
+              </p><div class="mini-note">
+                Пример:<br></br>
+<strong>#Александр #название_ветки</strong>
+</div><p>
                 Хотите узнать подробнее? Напишите во флуде “заметка ветки”.
-              </p>
-              <p>
+              </p><p>
                 Параллельные ветки вести запрещено. Если персонаж участвует в одном событии/локации, он не может одновременно находиться в другой — это ломает логику сюжета и таймлайн ролевой.
-              </p>
-            </article>
-
-            <article class="rule-card">
-              <div class="rule-top">
-                <div class="rule-icon">💬</div>
-                <h3>Флуд и ролевой чат</h3>
-              </div>
-              <p>
+              </p></div></details></article><article class="rule-card reveal"><details class="rule-disclosure"><summary class="rule-card-head"><span class="rule-symbol">💬</span><h3>Флуд и ролевой чат</h3></summary><div class="rule-card-body"><p>
                 В основном ролевом чате флудить нежелательно. Не запрещено, никто вас за мем не расстреляет, но из-за лишнего флуда игровые посты теряются, а потом начинается «ой, я не видел».
-              </p>
-              <p>
+              </p><p>
                 Поэтому болтовня — во флуд, рп — в ролевой чат.
-              </p>
-            </article>
-
-            <article class="rule-card">
-              <div class="rule-top">
-                <div class="rule-icon">🧠</div>
-                <h3>Сюжет и участие в событиях</h3>
-              </div>
-              <p>
+              </p></div></details></article><article class="rule-card reveal"><details class="rule-disclosure"><summary class="rule-card-head"><span class="rule-symbol">🧠</span><h3>Сюжет и участие в событиях</h3></summary><div class="rule-card-body"><p>
                 Игнорить игровые события, действия ГМа, ивенты запрещено.
-              </p>
-              <p>
+              </p><p>
                 Если вы не хотите участвовать в глобальном сюжете — отыгрывайте в личке. Но в общем пространстве сюжет обязателен.
-              </p>
-              <p>
+              </p><p>
                 Конструктивная критика приветствуется. Но “мне не нравится сеттинг” / “сюжет тупой” — это не конструктив. Если вам некомфортно с фундаментом проекта — возможно, стоит подумать, остаётесь ли вы здесь.
-              </p>
-              <p>
+              </p><p>
                 Все идеи по сюжету обсуждаются только в админ-чате.
-              </p>
-              <p>
+              </p><p>
                 Спойлеры и раскрытие тайн в общий чат запрещено.
-              </p>
-              <p>
+              </p><p>
                 Норма ролевой считается на каждого активного персонажа отдельно.
-              </p>
-            </article>
-
-            <article class="rule-card">
-              <div class="rule-top">
-                <div class="rule-icon">👤</div>
-                <h3>Про вступление</h3>
-              </div>
-              <p>
+              </p></div></details></article><article class="rule-card reveal"><details class="rule-disclosure"><summary class="rule-card-head"><span class="rule-symbol">👤</span><h3>Про вступление</h3></summary><div class="rule-card-body"><p>
                 Заходить можно только за людей. За фандомных персонажей вступать запрещено: необходимо придумать своего.
-              </p>
-            </article>
-
-            <article class="rule-card">
-              <div class="rule-top">
-                <div class="rule-icon">🤖</div>
-                <h3>Про ИИ</h3>
-              </div>
-              <p>
+              </p></div></details></article><article class="rule-card reveal"><details class="rule-disclosure"><summary class="rule-card-head"><span class="rule-symbol">🤖</span><h3>Про ИИ</h3></summary><div class="rule-card-body"><p>
                 В ролевую вы заходите, чтобы отыгрывать роль самостоятельно и получать удовольствие от самого процесса. Поэтому использование нейросетей для написания постов, реплик, описаний персонажей запрещено.
-              </p>
-            </article>
-
-            <article class="rule-card">
-              <div class="rule-top">
-                <div class="rule-icon">✨</div>
-                <h3>Правила написания постов</h3>
-              </div>
-              <p>
+              </p></div></details></article><article class="rule-card reveal"><details class="rule-disclosure"><summary class="rule-card-head"><span class="rule-symbol">✨</span><h3>Правила написания постов</h3></summary><div class="rule-card-body"><p>
                 Обязательным условием написания постов является соблюдение грамматических правил и литературного стиля. Под литературным стилем подразумевается запрет на написание постов с подобными обозначениями: ~- стоны
 ** действие
 ^^ счастливый
 {} плачет    - и так далее.
-              </p>
-            </article>
-
-            <article class="rule-card full" id="role-etiquette">
-              <div class="rule-top">
-                <div class="rule-icon">📎</div>
-                <h3>Ролевой этикет</h3>
-              </div>
-              <p>
+              </p></div></details></article><article class="rule-card reveal" id="role-etiquette"><details class="rule-disclosure"><summary class="rule-card-head"><span class="rule-symbol">📎</span><h3>Ролевой этикет</h3></summary><div class="rule-card-body"><p>
                 Подробный разбор по ролевому этикету можете посмотреть здесь:
-              </p>
-              <a class="link-chip" href="https://teletype.in/@pj_file/bvcGK0avWmA" target="_blank" rel="noopener noreferrer">
+              </p><a href="https://teletype.in/@pj_file/bvcGK0avWmA" target="_blank" rel="noopener noreferrer">
                 Открыть ролевой этикет
-              </a>
-            </article>
-
-            <article class="rule-card full">
-              <div class="rule-top">
-                <div class="rule-icon">⚠️</div>
-                <h3>Что такое tw/cw и как их ставить в пост?</h3>
-              </div>
-              <p>
+              </a></div></details></article><article class="rule-card reveal"><details class="rule-disclosure"><summary class="rule-card-head"><span class="rule-symbol">⚠️</span><h3>Что такое tw/cw и как их ставить в пост?</h3></summary><div class="rule-card-body"><p>
                 Для удобства и безопасности проекта используйте предупреждения на чувствительный контент.
-              </p>
-              <p>
+              </p><p>
                 Подробная памятка по оформлению:
-              </p>
-              <a class="link-chip" href="https://basictwcw.carrd.co/" target="_blank" rel="noopener noreferrer">
+              </p><a href="https://basictwcw.carrd.co/" target="_blank" rel="noopener noreferrer">
                 Открыть памятку TW/CW
-              </a>
-            </article>
+              </a></div></details></article></div>
+      <div class="rules-bottom"><span>BASTION COMMUNITY</span><a href="#top">ВЕРНУТЬСЯ НАВЕРХ ↑</a><span>STAY HUMAN / STAY SAFE</span></div>
+    </section>
+  </main>
 
-          </div>
-        </div>
-      </section>
-
-      <div class="footer-note">
-        СВЯЗИ C АДМИНАМИ: @Moonolit @am3r1ca_usa @Aas2y4 :
-      </div>
-    </main>
-  </div>
-
-
-<script>
-(() => {
-  const filmButtons = document.querySelectorAll('.film-hanger .film-strip');
-  filmButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-      const hanger = button.closest('.film-hanger');
-      const willOpen = !hanger.classList.contains('is-open');
-      document.querySelectorAll('.film-hanger.is-open').forEach((item) => {
-        item.classList.remove('is-open');
-        item.querySelector('.film-strip')?.setAttribute('aria-expanded', 'false');
-      });
-      if (willOpen) {
-        hanger.classList.add('is-open');
-        button.setAttribute('aria-expanded', 'true');
-      }
-    });
-  });
-
-  document.querySelectorAll('.film-drop a').forEach((link) => {
-    link.addEventListener('click', () => {
-      const hanger = link.closest('.film-hanger');
-      hanger?.classList.remove('is-open');
-      hanger?.querySelector('.film-strip')?.setAttribute('aria-expanded', 'false');
-    });
-  });
-
-  document.addEventListener('click', (event) => {
-    if (event.target.closest('.film-hanger')) return;
-    document.querySelectorAll('.film-hanger.is-open').forEach((item) => {
-      item.classList.remove('is-open');
-      item.querySelector('.film-strip')?.setAttribute('aria-expanded', 'false');
-    });
-  });
-
-  let width = 0;
-  let height = 0;
-  let flakes = [];
-  let animationId = 0;
-  let lastFrame = 0;
-  const frameInterval = 1000 / 45;
-
-
-  const canvas = document.getElementById('snowfall');
-  if (!canvas) return;
-
-  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (reduceMotion) return;
-
-  const ctx = canvas.getContext('2d', { alpha: true });
-  if (!ctx) return;
-
-  const random = (min, max) => Math.random() * (max - min) + min;
-
-  function createFlake(fromTop = false) {
-    return {
-      x: random(0, width || window.innerWidth),
-      y: fromTop ? random(-height * .15, 0) : random(-height, height),
-      radius: random(.55, 1.65),
-      speed: random(.35, 1.15),
-      drift: random(.12, .5),
-      phase: random(0, Math.PI * 2),
-      opacity: random(.28, .76)
-    };
-  }
-
-  function resize() {
-    const dpr = Math.min(window.devicePixelRatio || 1, 1.6);
-    width = window.innerWidth;
-    height = window.innerHeight;
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const count = Math.max(38, Math.min(105, Math.round(width / 13)));
-    flakes = Array.from({ length: count }, () => createFlake());
-  }
-
-  function draw(timestamp) {
-    if (timestamp - lastFrame < frameInterval) {
-      animationId = requestAnimationFrame(draw);
-      return;
-    }
-    lastFrame = timestamp;
-    ctx.clearRect(0, 0, width, height);
-
-    for (const flake of flakes) {
-      flake.phase += .008;
-      flake.x += Math.sin(flake.phase) * flake.drift;
-      flake.y += flake.speed;
-
-      if (flake.y > height + 5) {
-        flake.y = random(-35, -5);
-        flake.x = random(0, width);
-      }
-      if (flake.x < -5) flake.x = width + 5;
-      if (flake.x > width + 5) flake.x = -5;
-
-      ctx.beginPath();
-      ctx.arc(flake.x, flake.y, flake.radius, 0, Math.PI * 2);
-      ctx.fillStyle = `rgba(245, 245, 248, ${flake.opacity})`;
-      ctx.fill();
-    }
-
-    animationId = requestAnimationFrame(draw);
-  }
-
-  resize();
-  animationId = requestAnimationFrame(draw);
-  window.addEventListener('resize', resize, { passive: true });
-  document.addEventListener('visibilitychange', () => {
-    if (document.hidden) {
-      cancelAnimationFrame(animationId);
-    } else {
-      lastFrame = 0;
-      animationId = requestAnimationFrame(draw);
-    }
-  });
-})();
-</script>
-
+  <div class="floating-actions" aria-label="Быстрая навигация"><a href="#brief-plot" class="float-action float-action--story">ИСТОРИЯ <span>↘</span></a><a href="#top" class="float-action float-action--top" aria-label="Наверх">↑</a></div>
+  <footer class="site-footer"><a class="footer-mark" href="#top">BASTION<span>.</span></a><div>SECOND SUNRISE SOLUTION<br>JACKSONVILLE / FLORIDA / 2054</div><a href="#top" class="footer-up">BACK TO TOP ↗</a></footer>
+  <script src="{{ url_for('static', filename='js/site.js') }}" defer></script>
 </body>
 </html>
