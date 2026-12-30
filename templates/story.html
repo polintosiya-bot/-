@@ -13,6 +13,7 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/hang.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/poster.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/nav.css') }}">
 </head>
 <body{% if logo %} data-logo="{{ url_for('static', filename='images/' ~ logo) }}"{% endif %}>
   <div class="atmosphere" aria-hidden="true">
@@ -31,6 +32,7 @@
       <span class="topbar-brand__fallback">B.</span>
       <img class="topbar-brand__image" data-brand-image alt="BASTION">
     </button>
+    <button type="button" class="back-btn" data-back hidden><b aria-hidden="true">←</b><span>К разделам</span></button>
     <div class="topbar-coordinates"><span>SECOND SUNRISE SOLUTION</span><i></i><span>JACKSONVILLE, FL / 2054</span></div>
     <div class="topbar-index"><span class="live-dot"></span> <span id="section-name">FIELD ARCHIVE № 54</span></div>
   </header>
@@ -307,7 +309,7 @@
         <div class="rules-content-column">
           <div class="page-heading"><div><span class="section-code">08 / BEFORE YOU ENTER</span><h2 id="rules-title">Правила <em>ролевой.</em></h2></div><span class="heading-side-note">КОРОТКО,<br>ПО ДЕЛУ ;)</span></div>
           <div class="rules-scroll"><div class="rules-accordion"><details class="rule-entry" open>
-      <summary><span class="rule-entry__icon">📜</span><span>Общие правила</span><b>＋</b></summary>
+      <summary><span class="rule-entry__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M9 4h14l4 4v20H9z"/><path d="M23 4v4h4M13 13h10M13 18h10M13 23h6"/><path class="a" d="M5 8v20"/></svg></span><span>Общие правила</span><b>＋</b></summary>
       <div class="rule-entry__body"><p>
                 Мы принимаем в проект как людей с опытом, так и тех, кто не особо любит расписывать много в постах. Но если вы совсем малострочник, и не можете написать более чем 10–15 предложений — мимо.
               </p><p>
@@ -318,7 +320,7 @@
                 Администрация вправе сначала выдать словесное предупреждение, прежде чем переходить к санкциям. В зависимости от ситуации может быть вынесен варн, мут или другая мера.
               </p></div>
     </details><details class="rule-entry" >
-      <summary><span class="rule-entry__icon">⛔</span><span>DNI</span><b>＋</b></summary>
+      <summary><span class="rule-entry__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3l11 6.5v13L16 29 5 22.500v-13z"/><path class="a" d="M10 10l12 12M22 10L10 22"/></svg></span><span>DNI</span><b>＋</b></summary>
       <div class="rule-entry__body"><p>
 <strong>ДНИ (запрещённые темы и ограничения)</strong>
 </p><p>
@@ -348,7 +350,7 @@
                 5. Если есть ощущение, что игрок использует правило как лазейку ради шока, провокации или реализации сомнительных фантазий, администрация оставляет за собой право ограничить или запретить такой отыгрыш.
               </p></div>
     </details><details class="rule-entry" >
-      <summary><span class="rule-entry__icon">🧩</span><span>Про ветки</span><b>＋</b></summary>
+      <summary><span class="rule-entry__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M8 28V16l8-7V4M16 9l8 7v12"/><circle class="a" cx="16" cy="4" r="2.500"/><circle cx="8" cy="28" r="2.500"/><circle cx="24" cy="28" r="2.500"/></svg></span><span>Про ветки</span><b>＋</b></summary>
       <div class="rule-entry__body"><p>Что это? Какие хештеги необходимо ставить в пост?</p><p>
                 Каждый пост должен быть оформлен с хештегами: название ветки и имя персонажа.
               </p><div class="mini-note">
@@ -360,14 +362,14 @@
                 Параллельные ветки вести запрещено. Если персонаж участвует в одном событии/локации, он не может одновременно находиться в другой — это ломает логику сюжета и таймлайн ролевой.
               </p></div>
     </details><details class="rule-entry" >
-      <summary><span class="rule-entry__icon">💬</span><span>Флуд и ролевой чат</span><b>＋</b></summary>
+      <summary><span class="rule-entry__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M7 13h18v15H7zM11 13V4"/><circle cx="13" cy="21" r="3"/><path class="a" d="M19 18h3M19 22h3M15 4c3 1 4 3 4 5"/></svg></span><span>Флуд и ролевой чат</span><b>＋</b></summary>
       <div class="rule-entry__body"><p>
                 В основном ролевом чате флудить нежелательно. Не запрещено, никто вас за мем не расстреляет, но из-за лишнего флуда игровые посты теряются, а потом начинается «ой, я не видел».
               </p><p>
                 Поэтому болтовня — во флуд, рп — в ролевой чат.
               </p></div>
     </details><details class="rule-entry" >
-      <summary><span class="rule-entry__icon">🧠</span><span>Сюжет и участие в событиях</span><b>＋</b></summary>
+      <summary><span class="rule-entry__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="12"/><path class="a" d="M21 11l-3 7-7 3 3-7z"/><path d="M16 1v5M16 26v5M1 16h5M26 16h5"/></svg></span><span>Сюжет и участие в событиях</span><b>＋</b></summary>
       <div class="rule-entry__body"><p>
                 Игнорить игровые события, действия ГМа, ивенты запрещено.
               </p><p>
@@ -382,17 +384,17 @@
                 Норма ролевой считается на каждого активного персонажа отдельно.
               </p></div>
     </details><details class="rule-entry" >
-      <summary><span class="rule-entry__icon">👤</span><span>Про вступление</span><b>＋</b></summary>
+      <summary><span class="rule-entry__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="8" y="11" width="16" height="19" rx="6"/><path d="M16 11V8c0-4-9-6-11-2"/><circle cx="16" cy="11" r="1"/><path class="a" d="M12 19h8M12 23h8"/></svg></span><span>Про вступление</span><b>＋</b></summary>
       <div class="rule-entry__body"><p>
                 Заходить можно только за людей. За фандомных персонажей вступать запрещено: необходимо придумать своего.
               </p></div>
     </details><details class="rule-entry" >
-      <summary><span class="rule-entry__icon">🤖</span><span>Про ИИ</span><b>＋</b></summary>
+      <summary><span class="rule-entry__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><rect x="9" y="9" width="14" height="14"/><path d="M13 9V4M19 9V4M13 28v-5M19 28v-5M9 13H4M9 19H4M28 13h-5M28 19h-5"/><path class="a" d="M4 28L28 4"/></svg></span><span>Про ИИ</span><b>＋</b></summary>
       <div class="rule-entry__body"><p>
                 В ролевую вы заходите, чтобы отыгрывать роль самостоятельно и получать удовольствие от самого процесса. Поэтому использование нейросетей для написания постов, реплик, описаний персонажей запрещено.
               </p></div>
     </details><details class="rule-entry" >
-      <summary><span class="rule-entry__icon">✨</span><span>Правила написания постов</span><b>＋</b></summary>
+      <summary><span class="rule-entry__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3l8 13-6 11h-4L8 16z"/><path d="M16 3v12"/><circle class="a" cx="16" cy="17" r="2.500"/><path class="a" d="M10 30h12"/></svg></span><span>Правила написания постов</span><b>＋</b></summary>
       <div class="rule-entry__body"><p>
                 Обязательным условием написания постов является соблюдение грамматических правил и литературного стиля. Под литературным стилем подразумевается запрет на написание постов с подобными обозначениями: ~- стоны
 ** действие
@@ -400,14 +402,14 @@
 {} плачет    - и так далее.
               </p></div>
     </details><details class="rule-entry" >
-      <summary><span class="rule-entry__icon">📎</span><span>Ролевой этикет</span><b>＋</b></summary>
+      <summary><span class="rule-entry__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><circle cx="16" cy="12" r="9"/><path d="M11 20l-3 10 8-4 8 4-3-10"/><path class="a" d="M16 7l1.500 3.500 3.500.500-2.500 2.500.500 3.500-3-2-3 2 .500-3.500L11 11l3.500-.500z"/></svg></span><span>Ролевой этикет</span><b>＋</b></summary>
       <div class="rule-entry__body"><p>
                 Подробный разбор по ролевому этикету можете посмотреть здесь:
               </p><a href="https://teletype.in/@pj_file/bvcGK0avWmA" rel="noopener noreferrer" target="_blank">
                 Открыть ролевой этикет
               </a></div>
     </details><details class="rule-entry" >
-      <summary><span class="rule-entry__icon">⚠️</span><span>Что такое tw/cw и как их ставить в пост?</span><b>＋</b></summary>
+      <summary><span class="rule-entry__icon" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3L30 28H2z"/><path d="M8 21c4-6 12-6 16 0-4 5-12 5-16 0z"/><circle class="a" cx="16" cy="21" r="2"/></svg></span><span>Что такое tw/cw и как их ставить в пост?</span><b>＋</b></summary>
       <div class="rule-entry__body"><p>
                 Для удобства и безопасности проекта используйте предупреждения на чувствительный контент.
               </p><p>
@@ -424,13 +426,13 @@
   <div class="runner-layer" aria-hidden="true"><span class="runner-caption">ЗА СТЕНОЙ КТО-ТО ЕСТЬ</span><img src="{{ url_for('static', filename='images/zombie-runner.gif') }}" alt=""></div>
 
   <nav class="slide-controls" aria-label="Переключение страниц">
-    <button type="button" class="control-arrow control-prev" data-step="-1" aria-label="Предыдущая страница">← <span>НАЗАД</span></button>
-    <div class="slide-pagination" aria-label="Страницы">
-      <button type="button" class="page-dot is-current" data-go-slide="1" aria-label="Страница 1" aria-current="page"><span>01</span></button><button type="button" class="page-dot " data-go-slide="2" aria-label="Страница 2" aria-current="false"><span>02</span></button><button type="button" class="page-dot " data-go-slide="3" aria-label="Страница 3" aria-current="false"><span>03</span></button><button type="button" class="page-dot " data-go-slide="4" aria-label="Страница 4" aria-current="false"><span>04</span></button><button type="button" class="page-dot " data-go-slide="5" aria-label="Страница 5" aria-current="false"><span>05</span></button><button type="button" class="page-dot " data-go-slide="6" aria-label="Страница 6" aria-current="false"><span>06</span></button><button type="button" class="page-dot " data-go-slide="7" aria-label="Страница 7" aria-current="false"><span>07</span></button><button type="button" class="page-dot " data-go-slide="8" aria-label="Страница 8" aria-current="false"><span>08</span></button>
-    </div>
-    <div class="control-progress"><span id="progress-label">01 / 08</span><div class="progress-track"><i id="progress-fill"></i></div></div>
-    <button type="button" class="control-arrow control-next" data-step="1" aria-label="Следующая страница"><span>ДАЛЕЕ</span> →</button>
+    <div class="slide-pagination" aria-label="Страницы"><button type="button" class="page-dot is-current" data-go-slide="1"><span>01</span></button><button type="button" class="page-dot" data-go-slide="2"><span>02</span></button><button type="button" class="page-dot" data-go-slide="3"><span>03</span></button><button type="button" class="page-dot" data-go-slide="4"><span>04</span></button><button type="button" class="page-dot" data-go-slide="5"><span>05</span></button><button type="button" class="page-dot" data-go-slide="6"><span>06</span></button><button type="button" class="page-dot" data-go-slide="7"><span>07</span></button><button type="button" class="page-dot" data-go-slide="8"><span>08</span></button></div>
+    <button type="button" class="control-arrow control-prev" data-step="-1" aria-label="Предыдущая страница"><b>←</b><span>Назад</span></button>
+    <button type="button" class="control-home" data-go-slide="1"><i aria-hidden="true"><u></u><u></u><u></u></i><span>Разделы</span><small id="progress-label">01 / 08</small></button>
+    <button type="button" class="control-arrow control-next" data-step="1" aria-label="Следующая страница"><span>Далее</span><b>→</b></button>
   </nav>
+  <div class="swipe-hint" aria-hidden="true">← листай пальцем →</div>
+  <div class="wipe" aria-hidden="true"><i></i><i></i><b></b></div>
 
   <script src="{{ url_for('static', filename='js/site.js') }}" defer></script>
   <script src="{{ url_for('static', filename='js/hang.js') }}" defer></script>

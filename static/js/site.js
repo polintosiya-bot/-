@@ -174,6 +174,38 @@
     });
   });
 
+  // Кнопка «назад»: возвращает на уровень выше.
+  const backBtn = document.querySelector('[data-back]');
+  const wipe = document.querySelector('.wipe');
+  let rolesFrom = 1;
+  const parentOf = () => current === 6 || current === 7 ? 5 : current === 4 ? rolesFrom : 1;
+  function updateBack() {
+    if (!backBtn) return;
+    backBtn.hidden = current === 1;
+    backBtn.querySelector('span').textContent = { 1: 'К разделам', 5: 'К понятиям', 6: 'К S.S.S.' }[parentOf()];
+  }
+  backBtn?.addEventListener('click', () => go(parentOf()));
+
+  // Переход: шторка закрывает экран, под ней меняется страница.
+  let busy = false;
+  let queued = null;
+  function go(number, updateHash = true) {
+    const target = Math.min(8, Math.max(1, Number(number) || 1));
+    if (busy) { queued = [target, updateHash]; return; }
+    if (target === current) return;
+    if (!wipe || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setScreen(target, updateHash); return; }
+    busy = true;
+    wipe.querySelector('b').textContent = target === 1 ? 'BASTION' : names[target - 1];
+    wipe.classList.toggle('is-reverse', target < current);
+    wipe.classList.add('is-on');
+    window.setTimeout(() => setScreen(target, updateHash), 330);
+    window.setTimeout(() => {
+      wipe.classList.remove('is-on');
+      busy = false;
+      if (queued) { const [n, h] = queued; queued = null; go(n, h); }
+    }, 800);
+  }
+
   function setScreen(number, updateHash = true) {
     const target = Math.min(8, Math.max(1, Number(number) || 1));
     if (target === current && document.querySelector(`#screen-${target}`)?.classList.contains('is-active')) {
@@ -203,7 +235,10 @@
     // Reset each page's internal scroll so it opens at the top.
     nextScreen.querySelectorAll('.screen-inner, .text-vessel, .role-gallery, .rules-scroll').forEach(el => { el.scrollTop = 0; });
     requestAnimationFrame(() => nextScreen.classList.add('is-active'));
+    if (target === 4) rolesFrom = current === 6 ? 6 : 1;
     current = target;
+    updateBack();
+    document.body.classList.add('has-moved');
     dots.forEach(dot => {
       const active = Number(dot.dataset.goSlide) === current;
       dot.classList.toggle('is-current', active);
@@ -225,18 +260,17 @@
   }
 
   document.addEventListener('click', (event) => {
-    const go = event.target.closest('[data-go-slide]');
-    if (go) {
+    const link = event.target.closest('[data-go-slide]');
+    if (link) {
       event.preventDefault();
-      setScreen(go.dataset.goSlide);
+      go(link.dataset.goSlide);
     }
     const step = event.target.closest('[data-step]');
-    if (step) setScreen(current + Number(step.dataset.step));
+    if (step) go(current + Number(step.dataset.step));
   });
-  dots.forEach(dot => dot.addEventListener('click', () => setScreen(dot.dataset.goSlide)));
-  window.addEventListener('popstate', () => {
+    window.addEventListener('popstate', () => {
     const match = location.hash.match(/screen-(\d+)/);
-    setScreen(match ? Number(match[1]) : 1, false);
+    go(match ? Number(match[1]) : 1, false);
   });
   const initial = location.hash.match(/screen-(\d+)/);
   if (initial) setScreen(Number(initial[1]), false);
@@ -245,8 +279,8 @@
     if (event.altKey || event.ctrlKey || event.metaKey) return;
     const tag = event.target?.tagName?.toLowerCase();
     if (['input','textarea','select'].includes(tag) || event.target?.isContentEditable) return;
-    if (event.key === 'ArrowRight') { event.preventDefault(); setScreen(current + 1); }
-    if (event.key === 'ArrowLeft') { event.preventDefault(); setScreen(current - 1); }
+    if (event.key === 'ArrowRight') { event.preventDefault(); go(current + 1); }
+    if (event.key === 'ArrowLeft') { event.preventDefault(); go(current - 1); }
     if (!['PageDown', 'PageUp', 'Home'].includes(event.key)) return;
     // Сначала прокручиваем текст и только потом меняем экран.
     event.preventDefault();
@@ -254,13 +288,13 @@
     const box = [active, ...active.querySelectorAll('.text-vessel, .role-gallery, .rules-scroll')]
       .find(el => el.scrollHeight > el.clientHeight + 2 && getComputedStyle(el).overflowY !== 'visible' && getComputedStyle(el).overflowY !== 'hidden');
     if (event.key === 'Home') {
-      if (box && box.scrollTop > 0) box.scrollTop = 0; else setScreen(1);
+      if (box && box.scrollTop > 0) box.scrollTop = 0; else go(1);
       return;
     }
     const dir = event.key === 'PageDown' ? 1 : -1;
     const canScroll = box && (dir > 0 ? box.scrollTop + box.clientHeight < box.scrollHeight - 2 : box.scrollTop > 0);
     if (canScroll) box.scrollBy({ top: dir * box.clientHeight * 0.85 });
-    else setScreen(current + dir);
+    else go(current + dir);
   });
 
   // Horizontal swipe changes page; vertical reading remains inside each text panel.
@@ -274,7 +308,7 @@
     if (!event.changedTouches.length) return;
     const dx = event.changedTouches[0].clientX - touchStartX;
     const dy = event.changedTouches[0].clientY - touchStartY;
-    if (Math.abs(dx) > 85 && Math.abs(dx) > Math.abs(dy) * 1.35) setScreen(current + (dx < 0 ? 1 : -1));
+    if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(dy) * 1.35) go(current + (dx < 0 ? 1 : -1));
   }, { passive: true });
 
   // A subtle snowfall layer; no external image or library required.
