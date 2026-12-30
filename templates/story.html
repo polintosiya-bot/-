@@ -12,6 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/hang.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/editorial-studio.css') }}">
 </head>
 <body{% if logo %} data-logo="{{ url_for('static', filename='images/' ~ logo) }}"{% endif %}>
   <div class="atmosphere" aria-hidden="true">
@@ -126,10 +127,14 @@
     <!-- 02 / BRIEF STORY -->
     <section class="screen" id="screen-2" data-screen="2" aria-labelledby="brief-title" aria-hidden="true" inert>
       <div class="screen-inner content-screen">
-        <aside class="side-film side-film--brief">
-          <span class="side-film__perforation"></span><span class="side-film__index">02 / STORY FILE</span>
-          <div class="side-film__photo"><img src="{{ url_for('static', filename='images/archive-bg-04.jpg') }}" alt="Толпа заражённых"></div>
-          <div class="side-film__caption"><small>ARCHIVE EXTRACT</small><strong>КРАТКИЙ<br>СЮЖЕТ</strong><span>2024—2054 / FL</span></div>
+        <aside class="editorial-hero editorial-hero--brief" aria-label="ЗАРАЖЁННЫЙ / ВНЕШНЯЯ ЗОНА">
+          <div class="editorial-hero__orbit" aria-hidden="true"></div>
+          <div class="editorial-hero__halo" aria-hidden="true"></div>
+          <span class="editorial-hero__index">02 / STORY RECORD</span>
+          <div class="editorial-hero__model-wrap"><img class="editorial-hero__model" src="{{ url_for('static', filename='images/model2.jpg') }}" alt="ЗАРАЖЁННЫЙ / ВНЕШНЯЯ ЗОНА" loading="eager"></div>
+          <div class="editorial-hero__vertical">BASTION / FIELD ARCHIVE / 2054</div>
+          <div class="editorial-hero__caption"><span>VISUAL FILE / 54</span><strong>THE OUTBREAK</strong><i></i></div>
+          <span class="editorial-hero__crosshair" aria-hidden="true">＋</span>
         </aside>
         <div class="content-column">
           <div class="page-heading"><div><span class="section-code">02 / OVERVIEW</span><h2 id="brief-title">Краткий <em>сюжет.</em></h2></div><span class="heading-side-note">ДЛЯ ТЕХ, КТО<br>ТОЛЬКО ВХОДИТ</span></div>
@@ -146,11 +151,14 @@
     <!-- 03 / FULL STORY -->
     <section class="screen" id="screen-3" data-screen="3" aria-labelledby="plot-title" aria-hidden="true" inert>
       <div class="screen-inner content-screen">
-        <aside class="side-film side-film--plot">
-          <span class="side-film__perforation"></span><span class="side-film__index">03 / HISTORICAL RECORD</span>
-          <div class="side-film__photo side-film__photo--wide"><img src="{{ url_for('static', filename='images/archive-bg-03.jpg') }}" alt="Выжившие бегут по дороге к дому"></div>
-          <div class="side-film__caption"><small>TWENTY YEARS</small><strong>AFTER<br>THE FALL</strong><span>2024—2054</span></div>
-          <div class="side-film__stamp">B / 54</div>
+        <aside class="editorial-hero editorial-hero--plot" aria-label="ЗАРАЖЁННЫЙ / ИСТОРИЧЕСКИЙ АРХИВ">
+          <div class="editorial-hero__orbit" aria-hidden="true"></div>
+          <div class="editorial-hero__halo" aria-hidden="true"></div>
+          <span class="editorial-hero__index">03 / HISTORY</span>
+          <div class="editorial-hero__model-wrap"><img class="editorial-hero__model" src="{{ url_for('static', filename='images/model1.jpg') }}" alt="ЗАРАЖЁННЫЙ / ИСТОРИЧЕСКИЙ АРХИВ" loading="eager"></div>
+          <div class="editorial-hero__vertical">BASTION / FIELD ARCHIVE / 2054</div>
+          <div class="editorial-hero__caption"><span>VISUAL FILE / 54</span><strong>AFTER THE FALL</strong><i></i></div>
+          <span class="editorial-hero__crosshair" aria-hidden="true">＋</span>
         </aside>
         <div class="content-column">
           <div class="page-heading"><div><span class="section-code">03 / THE STORY · FROM THE FALL TO THE BASTION</span><h2 id="plot-title">Полный <em>сюжет.</em></h2></div><span class="heading-side-note">JACKSONVILLE<br>FLORIDA / 2054</span></div>
@@ -181,6 +189,12 @@
     <section class="screen" id="screen-4" data-screen="4" aria-labelledby="roles-title" aria-hidden="true" inert>
       <div class="screen-inner roles-screen">
         <div class="page-heading page-heading--roles"><div><span class="section-code">04 / PEOPLE & POSITIONS</span><h2 id="roles-title">Роли <em>персонажей.</em></h2></div><p>«Вы можете выбрать одну из этих ролей и начать ролить».</p></div>
+        <div class="roles-editorial-lead">
+          <div class="roles-editorial-lead__model"><span class="roles-editorial-lead__orb"></span><img src="{{ url_for('static', filename='images/modelsoldier.jpg') }}" alt="Сотрудник S.S.S." loading="eager"></div>
+          <div class="roles-editorial-lead__copy"><span>PEOPLE / POSITIONS / 2054</span><strong>ЛЮДИ ПО ОБЕ СТОРОНЫ СТЕНЫ.</strong><p>Выберите направление, профессию или сторону Бастиона. Каждая роль открывает свой способ существовать в новом мире.</p></div>
+          <span class="roles-editorial-lead__serial">PERSONNEL INDEX / 07</span>
+        </div>
+        
         <div class="role-gallery"><article class="role-card reveal">
 <div class="role-photo-frame"><img alt="Оператор по миграции" loading="lazy" src="/static/images/vii.jpg"/><span class="photo-stamp">BASTION / S.S.S.</span></div>
 <div class="role-card-copy"><div class="role-index">01 <span>ROLE FILE</span></div><h3>Оператор по миграции</h3><div class="role-description"><p>Работают в паре. Напарник назначается ещё на стажировке, но позже может быть заменён.</p>
@@ -230,10 +244,14 @@
     <!-- 05 / CONCEPTS INDEX -->
     <section class="screen" id="screen-5" data-screen="5" aria-labelledby="concepts-title" aria-hidden="true" inert>
       <div class="screen-inner concept-index-screen">
-        <aside class="side-film side-film--concepts">
-          <span class="side-film__perforation"></span><span class="side-film__index">05 / WORLD BUILDING</span>
-          <div class="side-film__photo"><img src="{{ url_for('static', filename='images/medic.jpg') }}" alt="Досье и записи на столе"></div>
-          <div class="side-film__caption"><small>FIELD ARCHIVE</small><strong>КЛЮЧЕВЫЕ<br>ПОНЯТИЯ</strong><span>WORLD DOCUMENTS</span></div>
+        <aside class="editorial-hero editorial-hero--concepts" aria-label="ЗАРАЖЁННЫЙ / МИРОВОЕ УСТРОЙСТВО">
+          <div class="editorial-hero__orbit" aria-hidden="true"></div>
+          <div class="editorial-hero__halo" aria-hidden="true"></div>
+          <span class="editorial-hero__index">05 / CONCEPTS</span>
+          <div class="editorial-hero__model-wrap"><img class="editorial-hero__model" src="{{ url_for('static', filename='images/model3.jpg') }}" alt="ЗАРАЖЁННЫЙ / МИРОВОЕ УСТРОЙСТВО" loading="eager"></div>
+          <div class="editorial-hero__vertical">BASTION / FIELD ARCHIVE / 2054</div>
+          <div class="editorial-hero__caption"><span>VISUAL FILE / 54</span><strong>WORLD FILES</strong><i></i></div>
+          <span class="editorial-hero__crosshair" aria-hidden="true">＋</span>
         </aside>
         <div class="concept-index-content">
           <div class="page-heading"><div><span class="section-code">05 / WORLD FILES</span><h2 id="concepts-title">Ключевые <em>понятия.</em></h2></div><span class="heading-side-note">WORLD<br>BUILDING</span></div>
@@ -250,11 +268,14 @@
     <!-- 06 / SSS -->
     <section class="screen" id="screen-6" data-screen="6" aria-labelledby="sss-title" aria-hidden="true" inert>
       <div class="screen-inner content-screen">
-        <aside class="side-film side-film--sss">
-          <span class="side-film__perforation"></span><span class="side-film__index">06 / COMPANY FILE</span>
-          <div class="side-film__photo"><img src="{{ url_for('static', filename='images/svo.jpg') }}" alt="Вооружённый боец в дыму"></div>
-          <div class="side-film__caption"><small>FIELD NOTES</small><strong>SECOND<br>SUNRISE<br>SOLUTION</strong><span>S.S.S. / 2054</span></div>
-          <div class="side-film__stamp">CLASS / A</div>
+        <aside class="editorial-hero editorial-hero--sss" aria-label="СОТРУДНИК S.S.S. / СИСТЕМА БАСТИОНА">
+          <div class="editorial-hero__orbit" aria-hidden="true"></div>
+          <div class="editorial-hero__halo" aria-hidden="true"></div>
+          <span class="editorial-hero__index">06 / COMPANY FILE</span>
+          <div class="editorial-hero__model-wrap"><img class="editorial-hero__model" src="{{ url_for('static', filename='images/modelsoldier.jpg') }}" alt="СОТРУДНИК S.S.S. / СИСТЕМА БАСТИОНА" loading="eager"></div>
+          <div class="editorial-hero__vertical">BASTION / FIELD ARCHIVE / 2054</div>
+          <div class="editorial-hero__caption"><span>VISUAL FILE / 54</span><strong>SECOND SUNRISE</strong><i></i></div>
+          <span class="editorial-hero__crosshair" aria-hidden="true">＋</span>
         </aside>
         <div class="content-column">
           <div class="page-heading"><div><span class="section-code">06 / SYSTEM INSIDE THE WALL</span><h2 id="sss-title">Second Sunrise <em>Solution.</em></h2></div><span class="heading-side-note">JACKSONVILLE<br>FLORIDA / 2054</span></div>
@@ -266,11 +287,14 @@
     <!-- 07 / CADET SCHOOL -->
     <section class="screen" id="screen-7" data-screen="7" aria-labelledby="internat-title" aria-hidden="true" inert>
       <div class="screen-inner content-screen">
-        <aside class="side-film side-film--internat">
-          <span class="side-film__perforation"></span><span class="side-film__index">07 / EDUCATION FILE</span>
-          <div class="side-film__photo"><img src="{{ url_for('static', filename='images/archive-bg-06.jpg') }}" alt="Старое здание интерната"></div>
-          <div class="side-film__caption"><small>CADET SCHOOL</small><strong>КАДЕТСКИЙ<br>ИНТЕРНАТ</strong><span>STUDENT RECORDS</span></div>
-          <div class="side-film__stamp">5—17 / AGE</div>
+        <aside class="editorial-hero editorial-hero--internat" aria-label="ЗАРАЖЁННЫЙ / КАДЕТСКИЙ ИНТЕРНАТ">
+          <div class="editorial-hero__orbit" aria-hidden="true"></div>
+          <div class="editorial-hero__halo" aria-hidden="true"></div>
+          <span class="editorial-hero__index">07 / EDUCATION</span>
+          <div class="editorial-hero__model-wrap"><img class="editorial-hero__model" src="{{ url_for('static', filename='images/model4.jpg') }}" alt="ЗАРАЖЁННЫЙ / КАДЕТСКИЙ ИНТЕРНАТ" loading="eager"></div>
+          <div class="editorial-hero__vertical">BASTION / FIELD ARCHIVE / 2054</div>
+          <div class="editorial-hero__caption"><span>VISUAL FILE / 54</span><strong>CADET RECORD</strong><i></i></div>
+          <span class="editorial-hero__crosshair" aria-hidden="true">＋</span>
         </aside>
         <div class="content-column">
           <div class="page-heading"><div><span class="section-code">07 / CADET SCHOOL</span><h2 id="internat-title">Кадетский <em>интернат.</em></h2></div><span class="heading-side-note">EDUCATION<br>AND TRAINING</span></div>
@@ -287,10 +311,14 @@
     <!-- 08 / RULES -->
     <section class="screen" id="screen-8" data-screen="8" aria-labelledby="rules-title" aria-hidden="true" inert>
       <div class="screen-inner rules-screen">
-        <aside class="side-film side-film--rules">
-          <span class="side-film__perforation"></span><span class="side-film__index">08 / COMMUNITY GUIDE</span>
-          <div class="side-film__photo"><img src="{{ url_for('static', filename='images/archive-bg-01.jpg') }}" alt="Комиссия с документами"></div>
-          <div class="side-film__caption"><small>BEFORE YOU ENTER</small><strong>ПРАВИЛА<br>РОЛЕВОЙ</strong><span>STAY HUMAN / STAY SAFE</span></div>
+        <aside class="editorial-hero editorial-hero--rules" aria-label="ЗАРАЖЁННЫЙ / ПАМЯТКА УЧАСТНИКУ">
+          <div class="editorial-hero__orbit" aria-hidden="true"></div>
+          <div class="editorial-hero__halo" aria-hidden="true"></div>
+          <span class="editorial-hero__index">08 / COMMUNITY GUIDE</span>
+          <div class="editorial-hero__model-wrap"><img class="editorial-hero__model" src="{{ url_for('static', filename='images/model.jpg') }}" alt="ЗАРАЖЁННЫЙ / ПАМЯТКА УЧАСТНИКУ" loading="eager"></div>
+          <div class="editorial-hero__vertical">BASTION / FIELD ARCHIVE / 2054</div>
+          <div class="editorial-hero__caption"><span>VISUAL FILE / 54</span><strong>SURVIVAL CODE</strong><i></i></div>
+          <span class="editorial-hero__crosshair" aria-hidden="true">＋</span>
         </aside>
         <div class="rules-content-column">
           <div class="page-heading"><div><span class="section-code">08 / BEFORE YOU ENTER</span><h2 id="rules-title">Правила <em>ролевой.</em></h2></div><span class="heading-side-note">КОРОТКО,<br>ПО ДЕЛУ ;)</span></div>

@@ -182,6 +182,10 @@
     }
     if (isTransitioning) { pending = [target, updateHash]; return; }
     isTransitioning = true;
+    document.body.classList.remove('is-switching');
+    void document.body.offsetWidth;
+    document.body.classList.add('is-switching');
+    window.setTimeout(() => document.body.classList.remove('is-switching'), 760);
     closeFilms();
     photoCards.forEach(card => setPhotoCardOpen(card, false));
     const old = screens.find(s => Number(s.dataset.screen) === current);
