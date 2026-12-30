@@ -2,231 +2,165 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#11100f">
-  <meta name="description" content="Бастион — архив мира, ролей и сюжета ролевого проекта.">
-  <title>Бастион — город за стеной</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#090809">
+  <meta name="description" content="Бастион — интерактивный архив мира, сюжета, понятий, ролей и правил ролевого проекта.">
+  <title>BASTION — The Lost Archive</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23080708'/%3E%3Ctext x='7' y='25' font-size='26' font-family='serif' fill='%23e9e2dc'%3EB%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/hang.css') }}">
 </head>
-<body>
+<body{% if logo %} data-logo="{{ url_for('static', filename='images/' ~ logo) }}"{% endif %}>
+  <div class="atmosphere" aria-hidden="true">
+    <div class="atmosphere__glow atmosphere__glow--one"></div>
+    <div class="atmosphere__glow atmosphere__glow--two"></div>
+    <div class="ghost-film ghost-film--one"><i></i><i></i><i></i></div>
+    <div class="ghost-film ghost-film--two"><i></i><i></i><i></i><i></i></div>
+    <div class="ghost-film ghost-film--three"><i></i><i></i><i></i></div>
+    <div class="ghost-film ghost-film--four"><i></i><i></i><i></i><i></i></div>
+  </div>
   <div class="grain" aria-hidden="true"></div>
-  <div class="snow-layer" aria-hidden="true"></div>
-  <header class="topbar" id="top">
-    <a class="wordmark" href="#top" aria-label="Бастион — наверх">BASTION<span>FIELD ARCHIVE</span></a>
-    <div class="topbar-location">JACKSONVILLE, FL <i></i> 2054</div>
+  <div class="snowfield" id="snowfield" aria-hidden="true"></div>
 
+  <header class="topbar">
+    <button class="topbar-brand" type="button" data-go-slide="1" aria-label="Вернуться на главную">
+      <span class="topbar-brand__fallback">B.</span>
+      <img class="topbar-brand__image" data-brand-image alt="BASTION">
+    </button>
+    <div class="topbar-coordinates"><span>SECOND SUNRISE SOLUTION</span><i></i><span>JACKSONVILLE, FL / 2054</span></div>
+    <div class="topbar-index"><span class="live-dot"></span> <span id="section-name">FIELD ARCHIVE № 54</span></div>
   </header>
 
-  <main>
-    <section class="hero-section" aria-labelledby="hero-title">
-      <nav class="archive-film-navigation" aria-label="Навигация по архиву">
-        <div class="archive-film-navigation__heading"><span>АРХИВ БАСТИОНА</span><span>ВЫБЕРИ ПЛЁНКУ — ОТКРОЙ РАЗДЕЛ <b>↘</b></span></div>
-        <div class="archive-film-navigation__grid">
-          <section class="archive-film" data-archive-film>
-            <button class="archive-film__trigger" type="button" aria-expanded="false" aria-controls="archive-film-plot">
-              <span class="archive-film__label"><small>01 / ДОСЬЕ</small><strong>СЮЖЕТ</strong><em>краткая и полная история · роли</em></span><span class="archive-film__plus" aria-hidden="true">+</span><span class="archive-film__sidecode" aria-hidden="true">B / 01</span>
-            </button>
-            <div class="archive-film__links" id="archive-film-plot" aria-hidden="true" inert>
-              <a href="#brief-plot">Краткий сюжет <span>↘</span></a><a href="#plot">Полный сюжет <span>↘</span></a><a href="#roles">Роли персонажей <span>↘</span></a>
+  <main class="stage" id="stage" aria-live="off">
+    <!-- 01 / HOME -->
+    <section class="screen screen-home is-active" id="screen-1" data-screen="1" aria-labelledby="home-title">
+      <div class="screen-inner home-inner home-archive">
+        <header class="home-header">
+          <div class="home-header-main">
+            <div class="home-brand-art">
+              <img class="home-logo-image" data-brand-image alt="BASTION — логотип проекта">
+              <div class="home-logo-fallback" id="home-logo-fallback"><span class="logo-small">THE CITY BEHIND THE WALL</span><h1 id="home-title">BASTION<span>.</span></h1><span class="logo-bottomline">ROLEPLAY <i>✦</i> STORY <i>✦</i> COMMUNITY</span></div>
             </div>
-          </section>
-          <section class="archive-film" data-archive-film>
-            <button class="archive-film__trigger" type="button" aria-expanded="false" aria-controls="archive-film-concepts">
-              <span class="archive-film__label"><small>02 / СПРАВОЧНИК</small><strong>ПОНЯТИЯ</strong><em>устройство мира и организации</em></span><span class="archive-film__plus" aria-hidden="true">+</span><span class="archive-film__sidecode" aria-hidden="true">B / 02</span>
-            </button>
-            <div class="archive-film__links" id="archive-film-concepts" aria-hidden="true" inert>
-              <a href="#concepts">Ключевые понятия <span>↘</span></a><a href="#sss">Second Sunrise Solution <span>↘</span></a><a href="#internat">Кадетский интернат <span>↘</span></a>
-            </div>
-          </section>
-          <section class="archive-film" data-archive-film>
-            <button class="archive-film__trigger" type="button" aria-expanded="false" aria-controls="archive-film-rules">
-              <span class="archive-film__label"><small>03 / ПРОТОКОЛ</small><strong>ПРАВИЛА</strong><em>правила ролевой · этикет · DNI</em></span><span class="archive-film__plus" aria-hidden="true">+</span><span class="archive-film__sidecode" aria-hidden="true">B / 03</span>
-            </button>
-            <div class="archive-film__links" id="archive-film-rules" aria-hidden="true" inert>
-              <a href="#rules">Правила ролевой <span>↘</span></a><a href="#role-etiquette">Ролевой этикет <span>↘</span></a><a href="#dni">DNI / ограничения <span>↘</span></a>
-            </div>
-          </section>
-        </div>
-      </nav>
-      <div class="hero-layout">
-        <div class="hero-copy">
-          <div class="eyebrow"><span class="red-dot"></span> SECOND SUNRISE SOLUTION <span class="eyebrow-line"></span> FIELD ARCHIVE № 54</div>
-
-          <p class="hero-pretitle">ПОСЛЕДНИЙ БЕЗОПАСНЫЙ ГОРОД?</p>
-          <h1 id="hero-title">БАСТИОН<span class="hero-period">.</span></h1>
-          <div class="hero-subline"><span>ГОРОД</span><span class="subline-red">ЗА СТЕНОЙ</span><span class="subline-year">2054 / FLORIDA</span></div>
-          <div class="zombie-runway" aria-label="Мультяшный заражённый бежит через архив" role="img">
-            <span class="zombie-runway__track" aria-hidden="true"></span>
-            <span class="zombie-runner" aria-hidden="true"><img src="/static/images/zombie-runner.gif" alt=""></span>
-            <span class="zombie-runway__tag" aria-hidden="true">ЗА СТЕНОЙ КТО-ТО ЕСТЬ</span>
+            <div class="home-brand-side"><span>JACKSONVILLE / FLORIDA / 2054</span><strong>ТЕРРИТОРИЯ<br>ЗАЩИТЫ НЕ ДАЁТ</strong><small>LAST KNOWN SAFE ZONE · FIELD ARCHIVE № 54</small></div>
           </div>
-          <div class="hero-bottom-copy"><p>Сайт был сделан для удобства ролевикам. Приятного чтения! Обязательно прочитайте роли и сюжет) навигация есть ниже</p><a class="round-link" href="#brief-plot"><span>ПЕРЕЙТИ К ИСТОРИИ</span><b>↘</b></a></div>
+          <div class="home-intro-row">
+            <p>Сайт был сделан для удобства ролевикам. Приятного чтения! Обязательно прочитайте роли и сюжет — выберите фотографию, чтобы открыть нужный раздел.</p>
+            <span class="home-coord">30°19′N / 81°39′W<br>FLORIDA · 2054</span>
+          </div>
+        </header>
+
+        <div class="home-photo-space">
+          <div class="ambient-shot ambient-shot--one" aria-hidden="true"><img src="{{ url_for('static', filename='images/strannik.jpg') }}" alt=""></div>
+          <div class="ambient-shot ambient-shot--two" aria-hidden="true"><img src="{{ url_for('static', filename='images/horse.jpg') }}" alt=""></div>
+          <div class="ambient-shot ambient-shot--three" aria-hidden="true"><img src="{{ url_for('static', filename='images/plot_roles.jpg') }}" alt=""></div>
+          <div class="ambient-shot ambient-shot--four" aria-hidden="true"><img src="{{ url_for('static', filename='images/kotojpg.jpg') }}" alt=""></div>
+          <div class="ambient-shot ambient-shot--five" aria-hidden="true"><img src="{{ url_for('static', filename='images/vii.jpg') }}" alt=""></div>
+          <div class="ambient-shot ambient-shot--six" aria-hidden="true"><img src="{{ url_for('static', filename='images/forest.jpg') }}" alt=""></div>
+          <div class="ambient-shot ambient-shot--seven" aria-hidden="true"><img src="{{ url_for('static', filename='images/archive-bg-01.jpg') }}" alt=""></div>
+          <div class="ambient-shot ambient-shot--eight" aria-hidden="true"><img src="{{ url_for('static', filename='images/archive-bg-02.jpg') }}" alt=""></div>
+          <div class="ambient-shot ambient-shot--nine" aria-hidden="true"><img src="{{ url_for('static', filename='images/archive-bg-03.jpg') }}" alt=""></div>
+          <div class="ambient-shot ambient-shot--ten" aria-hidden="true"><img src="{{ url_for('static', filename='images/archive-bg-04.jpg') }}" alt=""></div>
+          <div class="ambient-shot ambient-shot--eleven" aria-hidden="true"><img src="{{ url_for('static', filename='images/archive-bg-05.jpg') }}" alt=""></div>
+          <div class="ambient-shot ambient-shot--twelve" aria-hidden="true"><img src="{{ url_for('static', filename='images/archive-bg-06.jpg') }}" alt=""></div>
+          <div class="ambient-shot ambient-shot--thirteen" aria-hidden="true"><img src="{{ url_for('static', filename='images/archive-bg-07.jpg') }}" alt=""></div>
+          <div class="ambient-shot ambient-shot--fourteen" aria-hidden="true"><img src="{{ url_for('static', filename='images/archive-bg-08.jpg') }}" alt=""></div>
+          <div class="fog-pass fog-pass--middle" aria-hidden="true"></div>
+          <div class="fog-pass fog-pass--lower" aria-hidden="true"></div>
+          <div class="light-orb light-orb--one" aria-hidden="true"></div>
+          <div class="light-orb light-orb--two" aria-hidden="true"></div>
+          <div class="light-leak light-leak--one" aria-hidden="true"></div>
+          <div class="light-leak light-leak--two" aria-hidden="true"></div>
+          <div class="photo-space-vignette" aria-hidden="true"></div>
+          <div class="photo-space-watermark" aria-hidden="true">BASTION</div>
+
+          <div class="photo-space-label"><span>ARCHIVE ACCESS / SELECT A RECORD</span><span>3 RECORDS FOUND <i>● ● ●</i></span></div>
+          <div class="photo-card-row">
+            <article class="photo-card-shell photo-card-shell--story" data-photo-card>
+              <button class="photo-card" type="button" data-photo-trigger aria-expanded="false" aria-controls="photo-menu-story">
+                <span class="photo-card__image"><img src="{{ url_for('static', filename='images/plot_roles.jpg') }}" alt="Надпись Plot и Roles среди листьев" loading="eager"></span>
+                <span class="photo-card__caption"><span class="photo-card__serial">SURVIVOR’S RECORD</span><strong>СЮЖЕТ</strong><em>краткий · полный · роли</em></span>
+                <span class="photo-card__stamp">B / 54</span>
+              </button>
+              <div class="photo-card__sheet" id="photo-menu-story" aria-hidden="true" inert>
+                <span class="photo-card__sheet-title">STORY ARCHIVE</span>
+                <button type="button" data-go-slide="2">Краткий сюжет <i>↗</i></button>
+                <button type="button" data-go-slide="3">Полный сюжет <i>↗</i></button>
+                <button type="button" data-go-slide="4">Роли персонажей <i>↗</i></button>
+              </div>
+            </article>
+
+            <article class="photo-card-shell photo-card-shell--concepts" data-photo-card>
+              <button class="photo-card" type="button" data-photo-trigger aria-expanded="false" aria-controls="photo-menu-concepts">
+                <span class="photo-card__image"><img src="{{ url_for('static', filename='images/medic.jpg') }}" alt="Досье и записи на столе" loading="eager"></span>
+                <span class="photo-card__caption"><span class="photo-card__serial">WORLD NOTES</span><strong>ПОНЯТИЯ</strong><em>термины · устройство · система</em></span>
+                <span class="photo-card__stamp">WORLD / FILES</span>
+              </button>
+              <div class="photo-card__sheet" id="photo-menu-concepts" aria-hidden="true" inert>
+                <span class="photo-card__sheet-title">WORLD DOCUMENTS</span>
+                <button type="button" data-go-slide="5">Ключевые понятия <i>↗</i></button>
+                <button type="button" data-go-slide="6">Second Sunrise Solution <i>↗</i></button>
+                <button type="button" data-go-slide="7">Кадетский интернат <i>↗</i></button>
+              </div>
+            </article>
+
+            <article class="photo-card-shell photo-card-shell--rules" data-photo-card>
+              <button class="photo-card" type="button" data-photo-trigger aria-expanded="false" aria-controls="photo-menu-rules">
+                <span class="photo-card__image"><img src="{{ url_for('static', filename='images/archive-bg-01.jpg') }}" alt="Комиссия с документами" loading="eager"></span>
+                <span class="photo-card__caption"><span class="photo-card__serial">PARTICIPANT FILE</span><strong>ПРАВИЛА</strong><em>памятка участнику</em></span>
+                <span class="photo-card__stamp">STAY HUMAN</span>
+              </button>
+              <div class="photo-card__sheet" id="photo-menu-rules" aria-hidden="true" inert>
+                <span class="photo-card__sheet-title">PARTICIPANT GUIDE</span>
+                <button type="button" data-go-slide="8">Правила ролевой <i>↗</i></button>
+              </div>
+            </article>
+          </div>
+          <div class="home-photo-foot"><span>«ЗДЕСЬ ВЫЖИВАЮТ НЕ САМЫЕ СИЛЬНЫЕ, А САМЫЕ ОСТОРОЖНЫЕ»</span><span>POINT / HOVER / DISCOVER</span></div>
         </div>
-        <div class="hero-visual reveal">
-          <img src="/static/images/svo.jpg" alt="Силуэт всадника в тумане за пределами Бастиона">
-          <div class="hero-image-wash"></div>
-          <div class="hero-image-label"><span>OUTSIDE THE WALL</span><strong>ТЕРРИТОРИЯ<br>ЗАЩИТЫ НЕ ДАЁТ</strong></div>
-          <span class="hero-side-note">SECURE ZONE / 01</span>
-        </div>
-        <div class="hero-red-mark" aria-hidden="true">B.</div>
       </div>
-      <div class="hero-bottomline"><span>АРХИВ МИРА И РОЛЕВОГО ПРОЦЕССА</span><span>ЛИСТАЙТЕ НИЖЕ <b>↓</b></span></div>
     </section>
 
-    <div class="film-band film-band-hero" aria-label="Фотоплёнка с видами мира Бастиона">
-      <div class="film-track">
-        <div class="film-set">
-          <figure><img src="/static/images/forest.jpg" alt="Лес за пределами города"></figure>
-          <figure><img src="/static/images/kot2.jpg" alt="Зелёное свечение в темноте"></figure>
-          <figure><img src="/static/images/vii.jpg" alt="Поездка за пределы Бастиона"></figure>
-          <figure><img src="/static/images/cadet.jpg" alt="Кадетский интернат"></figure>
-          <figure><img src="/static/images/kotojpg.jpg" alt="Светящиеся следы в темноте"></figure>
-        </div>
-        <div class="film-set" aria-hidden="true">
-          <figure><img src="/static/images/forest.jpg" alt=""></figure>
-          <figure><img src="/static/images/kot2.jpg" alt=""></figure>
-          <figure><img src="/static/images/vii.jpg" alt=""></figure>
-          <figure><img src="/static/images/cadet.jpg" alt=""></figure>
-          <figure><img src="/static/images/kotojpg.jpg" alt=""></figure>
-        </div>
-      </div>
-    </div>
-
-    <section class="brief-section" id="brief-plot">
-      <div class="brief-index"><span>00 / OVERVIEW</span><span>КРАТКИЙ ОБЗОР</span></div>
-      <div class="brief-grid">
-        <div class="brief-heading"><p class="section-kicker">ДЛЯ ТЕХ, КТО ТОЛЬКО ВХОДИТ</p><h2>Краткий<br><em>сюжет.</em></h2><p class="brief-intro">Короткая выжимка для тех, кто не хочет сразу читать километровый лор.</p><div class="brief-seal">B<br><small>JAX / FL</small></div></div>
-        <details class="text-disclosure"><summary class="text-disclosure__summary"><span>Читать краткий сюжет</span><b aria-hidden="true">+</b></summary><div class="text-disclosure__body"><p>В 2024 году в результате незаконных экспериментов мутировал вирус-бактериофаг. Он научился поражать клетки человека, особенно мозг, превращая заражённых в агрессивных существ и распространяясь через укусы.</p>
+    <!-- 02 / BRIEF STORY -->
+    <section class="screen" id="screen-2" data-screen="2" aria-labelledby="brief-title" aria-hidden="true" inert>
+      <div class="screen-inner content-screen">
+        <aside class="side-film side-film--brief">
+          <span class="side-film__perforation"></span><span class="side-film__index">02 / STORY FILE</span>
+          <div class="side-film__photo"><img src="{{ url_for('static', filename='images/archive-bg-04.jpg') }}" alt="Толпа заражённых"></div>
+          <div class="side-film__caption"><small>ARCHIVE EXTRACT</small><strong>КРАТКИЙ<br>СЮЖЕТ</strong><span>2024—2054 / FL</span></div>
+        </aside>
+        <div class="content-column">
+          <div class="page-heading"><div><span class="section-code">02 / OVERVIEW</span><h2 id="brief-title">Краткий <em>сюжет.</em></h2></div><span class="heading-side-note">ДЛЯ ТЕХ, КТО<br>ТОЛЬКО ВХОДИТ</span></div>
+          <div class="text-vessel text-vessel--brief"><div class="text-vessel__top"><span>FIELD NOTES / JAX-FL</span><span>READING FILE 01</span></div><p>В 2024 году в результате незаконных экспериментов мутировал вирус-бактериофаг. Он научился поражать клетки человека, особенно мозг, превращая заражённых в агрессивных существ и распространяясь через укусы.</p>
 <p>Последовавшая катастрофа привела к падению правительств и распаду привычного мира. Остатки цивилизации сохранились лишь в отдельных городах под управлением местных властей.</p>
 <p>Спустя десятилетия по штатам распространились слухи о Джэксонвилле — городе во Флориде, окружённом огромной стеной, известной как Бастион. В отличие от большинства поселений, город оказался безопасным, организованным и практически свободным от заражённых.</p>
 <p>Внутри Бастиона действует компания Second Sunrise Solution (S.S.S.), ставшая основой местного управления и поддержания порядка. Попасть в город можно только через строгий карантин и длительные проверки, а вступление в ряды S.S.S. считается престижным, но доступно далеко не каждому.</p>
 <p>За стенами Бастиона по-прежнему царит хаос: заражённые, мародёры, секты и бесчисленные выжившие продолжают бороться за жизнь. Большинство жителей города почти ничего не знает о внешнем мире, поскольку за пределы стены отправляются лишь отдельные сотрудники S.S.S.</p>
-<p>История начинается спустя двадцать лет после Падения. Игрокам предстоит решить, кем стать в новом мире: жителем Бастиона, сотрудником S.S.S., кадетом интерната или одним из тех, кто всё ещё пытается выжить за стенами безопасного города.</p></div></details>
+<p>История начинается спустя двадцать лет после Падения. Игрокам предстоит решить, кем стать в новом мире: жителем Бастиона, сотрудником S.S.S., кадетом интерната или одним из тех, кто всё ещё пытается выжить за стенами безопасного города.</p><div class="text-vessel__bottom">END OF EXTRACT <span>↘</span></div></div>
+        </div>
       </div>
     </section>
 
-    <div class="film-band film-band-offset" aria-label="Фотоплёнка с архивными изображениями">
-      <div class="film-track film-track-reverse">
-        <div class="film-set">
-          <figure><img src="/static/images/horse.jpg" alt="Зачистщик на лошади"></figure>
-          <figure><img src="/static/images/medic.jpg" alt="Медицинские материалы"></figure>
-          <figure><img src="/static/images/kot1.jpg" alt="Медицинский монитор"></figure>
-          <figure><img src="/static/images/strannik.jpg" alt="Странник на дороге"></figure>
-          <figure><img src="/static/images/kot3.jpg" alt="Световые линии в темноте"></figure>
-        </div>
-        <div class="film-set" aria-hidden="true">
-          <figure><img src="/static/images/horse.jpg" alt=""></figure>
-          <figure><img src="/static/images/medic.jpg" alt=""></figure>
-          <figure><img src="/static/images/kot1.jpg" alt=""></figure>
-          <figure><img src="/static/images/strannik.jpg" alt=""></figure>
-          <figure><img src="/static/images/kot3.jpg" alt=""></figure>
-        </div>
-      </div>
-    </div>
-
-    <section class="concepts-section" id="concepts">
-      <div class="section-masthead">
-        <div><p class="section-kicker">01 / WORLD BUILDING</p><h2>Ключевые<br><em>понятия.</em></h2></div>
-        <p class="masthead-note">ЗДЕСЬ СОБРАНЫ ОСНОВНЫЕ ТЕРМИНЫ ЛОРА: S.S.S. И КАДЕТСКИЙ ИНТЕРНАТ.</p>
-      </div>
-      <div class="concepts-layout">
-        <aside class="concept-aside">
-          <div class="aside-red-line"></div>
-          <span class="aside-index">ARCHIVE / 01</span>
-          <div class="aside-type">WORLD<br>DOCUMENTS</div>
-          <img src="/static/images/kotee.jpg" alt="Абстрактный световой след" loading="lazy">
-          <a href="#sss">S.S.S. <span>↗</span></a>
-          <a href="#internat">ИНТЕРНАТ <span>↗</span></a>
+    <!-- 03 / FULL STORY -->
+    <section class="screen" id="screen-3" data-screen="3" aria-labelledby="plot-title" aria-hidden="true" inert>
+      <div class="screen-inner content-screen">
+        <aside class="side-film side-film--plot">
+          <span class="side-film__perforation"></span><span class="side-film__index">03 / HISTORICAL RECORD</span>
+          <div class="side-film__photo side-film__photo--wide"><img src="{{ url_for('static', filename='images/archive-bg-03.jpg') }}" alt="Выжившие бегут по дороге к дому"></div>
+          <div class="side-film__caption"><small>TWENTY YEARS</small><strong>AFTER<br>THE FALL</strong><span>2024—2054</span></div>
+          <div class="side-film__stamp">B / 54</div>
         </aside>
-        <div class="concept-stack">
-          <article class="concept-paper reveal" id="sss"><div class="paper-topline"><span>FIELD NOTES</span><span>JACKSONVILLE / 2054</span></div><div class="concept-paper-copy"><details class="text-disclosure"><summary class="text-disclosure__summary"><span>Открыть досье: Second Sunrise Solution</span><b aria-hidden="true">+</b></summary><div class="text-disclosure__body"><h3>Second Sunrise Solution (S.S.S.)</h3><p class="concept-lead">Что это за компания, зачем она существует и как устроена её система.</p><p>S.S.S. — это сокращённое название компании Second Sunrise Solution. Она была создана на остатках государственного бюджета США, но позже полностью вышла на самообеспечение.</p><p>Компания существует с целью сохранения человеческой расы, поэтому формально считается благотворительной. На 2054 год она принимает большую часть выпускников Кадетского Интерната, но попасть в неё можно и позже — например, если есть военный опыт, навыки обращения с оружием или другие значимые достижения.</p><hr class="content-rule"><h3>Условия работы и “зарплата”</h3><p>Вместо обычной зарплаты сотрудники получают жильё и обеспечение.</p><p>Компания владеет несколькими общежитиями, устроенными по типу малосемеек времён СССР. Каждый работник получает отдельную однокомнатную квартиру с базовой мебелью. При этом кухня, душ и туалет — общие на этаж/секции.</p><p>Также сотрудники обеспечиваются одеждой, обувью, продуктами, крупами и базовыми медикаментами — всем необходимым для выживания.</p><hr class="content-rule"><h3>Профессии в S.S.S.</h3><p class="concept-lead">Ниже перечислены должности и роли компании.</p></div></details></div></article>
-          <div class="concept-photo-row reveal"><div class="concept-photo-large"><img src="/static/images/medic.jpg" alt="Медицинские записи и инструменты" loading="lazy"><span>MEDICAL WING / S.S.S.</span></div><div class="concept-photo-caption">СИСТЕМА<br>ВНУТРИ<br>СТЕНЫ<span>—</span></div></div>
-          <article class="concept-paper reveal" id="internat"><div class="paper-topline"><span>FIELD NOTES</span><span>JACKSONVILLE / 2054</span></div><div class="concept-paper-copy"><details class="text-disclosure"><summary class="text-disclosure__summary"><span>Открыть досье: Кадетский интернат</span><b aria-hidden="true">+</b></summary><div class="text-disclosure__body"><h3>Кадетский Интернат</h3><p class="concept-lead">Учебное заведение, куда попадают в основном сироты, но есть и редкие исключения.</p><p>В Интернат попадают дети-сироты: он и задуман как место, которое даёт шанс на спокойную жизнь тем, у кого его уже нет. Это что-то вроде детского приюта, но забрать ребёнка оттуда нельзя — только если после распределения нашёлся опекун.</p><p>Чаще всего в школу попадают те, кто раньше жил за пределами Бастиона, но жители города тоже могут оказаться в Интернате. В очень редких случаях туда принимают и детей из полной семьи — для этого нужно сдать сложные экзамены и действительно показать высокий уровень знаний.</p><p>Территорию Интерната покидать запрещено. Теоретически выйти можно на выходные и каникулы, но это касается только тех, у кого нашёлся опекун, или тех, кто изначально не остался сиротой.</p><p>Раз в две недели старших учеников вывозят на практику по стрельбе за пределы Интерната и Бастиона. Из машин их не выпускают, но они отстреливают заражённых и затем возвращаются обратно.</p><p>Внутри дети живут почти обычной школьной жизнью: уроки, свободное время, дополнительные предметы — стрельба и конный спорт. Оценки есть, но по сути они нужны скорее самим детям: при трудоустройстве важнее физические навыки.</p><p>Детей селят по 2–4 человека в комнате, обычно по полу и возрасту. Общежитие практичное: двухэтажные кровати, общий стол, шкафы. В спальнях следят за порядком, но личные вещи не проверяют.</p><p>Питаются дети по расписанию во втором корпусе, где находятся библиотека, столовая, спортзал и несколько кабинетов. Иногда учеников балуют сладостями.</p><p>Старшие классы научились сбегать через северную стену, и пока администрация этого не замечает. Но при поимке наказание будет серьёзным.</p><p>Иногда устраивают дискотеки и посиделки; контроль строже для младших и средних классов, а старшеклассникам разрешено больше свободы.</p><hr class="content-rule"><h3>Возрастные категории</h3><ul>
-<li><strong>5–9 лет</strong> — подготовительные классы. Только основная школьная программа, без дополнительных предметов.</li>
-<li><strong>10–12 лет</strong> — младшие классы. Дополнительные предметы уже есть, но без углубления; каждый урок — раз в неделю.</li>
-<li><strong>13–15 лет</strong> — средние классы. Ученик выбирает один углублённый доп. предмет и ходит на него трижды в неделю, остальные — раз в неделю. Второй профиль возможен только по решению администрации.</li>
-<li><strong>16–17 лет</strong> — старшие классы. Учеников начинают вывозить за пределы Интерната и Бастиона, чтобы учить стрелять.</li>
-</ul><p>По окончании последнего класса ученики выпускаются и устраиваются на работу. Лучший путь для них — в S.S.S., но выбор всё равно остаётся за самим выпускником.</p></div></details></div></article>
-        </div>
-      </div>
-      <div class="age-band reveal"><div class="age-band-title"><span>CADET SCHOOL</span><strong>ВОЗРАСТНЫЕ<br>КАТЕГОРИИ</strong></div><p>Интернат распределяет учеников по возрасту и уровню подготовки. После выпуска выбор дальнейшего пути остаётся за самим выпускником.</p><a href="#internat">К ПОЛНОМУ ОПИСАНИЮ <span>↗</span></a></div>
-    </section>
-
-    <div class="film-band film-band-narrow" aria-label="Плёнка с кадрами ролей">
-      <div class="film-track">
-        <div class="film-set">
-          <figure><img src="/static/images/lekk.jpg" alt="Медик"></figure>
-          <figure><img src="/static/images/svo.jpg" alt="Военный"></figure>
-          <figure><img src="/static/images/cadet.jpg" alt="Кадеты"></figure>
-          <figure><img src="/static/images/forest.jpg" alt="Лес"></figure>
-        </div>
-        <div class="film-set" aria-hidden="true">
-          <figure><img src="/static/images/lekk.jpg" alt=""></figure>
-          <figure><img src="/static/images/svo.jpg" alt=""></figure>
-          <figure><img src="/static/images/cadet.jpg" alt=""></figure>
-          <figure><img src="/static/images/forest.jpg" alt=""></figure>
-        </div>
-      </div>
-    </div>
-
-    <section class="roles-section" id="roles">
-      <div class="section-masthead roles-masthead">
-        <div><p class="section-kicker">02 / PEOPLE & POSITIONS</p><h2>Роли<span class="hero-period">.</span></h2></div>
-        <div class="roles-heading-side"><p>РОЛИ И ИХ ОПИСАНИЯ</p><span>“Вы можете выбрать одну из этих ролей и начать ролить.”</span></div>
-      </div>
-      <div class="roles-grid"><article class="role-card reveal">
-      <div class="role-photo-frame"><img src="/static/images/vii.jpg" alt="Оператор по миграции" loading="lazy"><span class="photo-stamp">BASTION / S.S.S.</span></div>
-      <div class="role-card-copy"><div class="role-index">01 <span>ROLE FILE</span></div><h3>Оператор по миграции</h3><details class="text-disclosure role-text-disclosure"><summary class="text-disclosure__summary"><span>Подробнее о роли</span><b aria-hidden="true">+</b></summary><div class="text-disclosure__body"><p>Работают в паре. Напарник назначается ещё на стажировке, но позже может быть заменён.</p>
-<p>Задача: выезды за пределы Бастиона, поездки в соседние города или штаты и эвакуация людей в безопасные зоны (чаще всего — в Бастион, но бывают исключения).</p>
-<p>При длительных выездах (более суток) группа увеличивается до четырёх человек — две пары.</p>
-<p>В пути допускается относительная свобода действий (например, исследование заброшенных мест или сбор ресурсов), но главное правило — вернуться в срок.</p></div></details></div>
-    </article><article class="role-card reveal">
-      <div class="role-photo-frame"><img src="/static/images/horse.jpg" alt="Зачистщик" loading="lazy"><span class="photo-stamp">BASTION / S.S.S.</span></div>
-      <div class="role-card-copy"><div class="role-index">02 <span>ROLE FILE</span></div><h3>Зачистщик</h3><details class="text-disclosure role-text-disclosure"><summary class="text-disclosure__summary"><span>Подробнее о роли</span><b aria-hidden="true">+</b></summary><div class="text-disclosure__body"><p>Работают в одиночку. Передвигаются обычно верхом и занимаются уничтожением заражённых в окрестностях Бастиона, очищая территорию от угроз.</p></div></details></div>
-    </article><article class="role-card reveal">
-      <div class="role-photo-frame"><img src="/static/images/medic.jpg" alt="Учёный и медик" loading="lazy"><span class="photo-stamp">BASTION / S.S.S.</span></div>
-      <div class="role-card-copy"><div class="role-index">03 <span>ROLE FILE</span></div><h3>Учёный</h3><details class="text-disclosure role-text-disclosure"><summary class="text-disclosure__summary"><span>Подробнее о роли</span><b aria-hidden="true">+</b></summary><div class="text-disclosure__body"><p>Работают в лабораториях или медицинском крыле Бастиона, в зависимости от задач.</p>
-<p>Изучают вирус и его влияние, а также занимаются лечением и поддержкой выживших. Напарника как такового нет, но есть постоянное взаимодействие с коллегами.</p></div></details></div>
-    </article><article class="role-card reveal">
-      <div class="role-photo-frame"><img src="/static/images/lekk.jpg" alt="Медик" loading="lazy"><span class="photo-stamp">BASTION / S.S.S.</span></div>
-      <div class="role-card-copy"><div class="role-index">04 <span>ROLE FILE</span></div><h3>Медик / врач</h3><details class="text-disclosure role-text-disclosure"><summary class="text-disclosure__summary"><span>Подробнее о роли</span><b aria-hidden="true">+</b></summary><div class="text-disclosure__body"><p>Медики работают в том же отделе, что и учёные, но в другом крыле комплекса.</p>
-<p>Их профессии тесно связаны: учёные и медики постоянно сотрудничают, обмениваются исследованиями, помогают друг другу и нередко работают над общими проектами.</p>
-<p>Отдельных напарников у врачей нет — они взаимодействуют со всеми коллегами своего отдела в зависимости от поставленных задач.</p></div></details></div>
-    </article><article class="role-card reveal">
-      <div class="role-photo-frame"><img src="/static/images/svo.jpg" alt="Военный" loading="lazy"><span class="photo-stamp">BASTION / S.S.S.</span></div>
-      <div class="role-card-copy"><div class="role-index">05 <span>ROLE FILE</span></div><h3>Военный</h3><details class="text-disclosure role-text-disclosure"><summary class="text-disclosure__summary"><span>Подробнее о роли</span><b aria-hidden="true">+</b></summary><div class="text-disclosure__body"><p>Отвечают за безопасность Бастиона.</p>
-<p>Работают группами без закреплённого напарника. Это как внутренняя охрана и армия одновременно: часть патрулирует город, часть стоит на границах и КПП, проверяя входящих.</p></div></details></div>
-    </article><article class="role-card reveal">
-      <div class="role-photo-frame"><img src="/static/images/strannik.jpg" alt="Странник" loading="lazy"><span class="photo-stamp">BASTION / S.S.S.</span></div>
-      <div class="role-card-copy"><div class="role-index">06 <span>ROLE FILE</span></div><h3>Странник</h3><details class="text-disclosure role-text-disclosure"><summary class="text-disclosure__summary"><span>Подробнее о роли</span><b aria-hidden="true">+</b></summary><div class="text-disclosure__body"><p>Человек, который находится за пределами Бастиона, и не живет в нём. Куда держишь путь?</p></div></details></div>
-    </article><article class="role-card reveal role-card-wide">
-      <div class="role-photo-frame"><img src="/static/images/cadet.jpg" alt="Кадетский интернат и кадеты" loading="lazy"><span class="photo-stamp">BASTION / S.S.S.</span></div>
-      <div class="role-card-copy"><div class="role-index">07 <span>ROLE FILE</span></div><h3>Кадет</h3><details class="text-disclosure role-text-disclosure"><summary class="text-disclosure__summary"><span>Подробнее о роли</span><b aria-hidden="true">+</b></summary><div class="text-disclosure__body"><p>Кадетский Интернат — учебное заведение, полностью финансируемое S.S.S. Почти все его выпускники в дальнейшем попадают в компанию, хотя это не единственный путь. Стать кадетом можно ТОЛЬКО до 18.</p>
-<p>Внутри идёт обычное образование (грамота, математика и т.д.), но есть и три дополнительных дисциплины:</p>
-<ul><li>стрельба из лука</li><li>огнестрельное оружие</li><li>конная езда</li></ul>
-<p>До 12 лет дети посещают все предметы по базовому графику (раз в неделю). После 12 лет выбирают один профиль как основной и занимаются им трижды в неделю, остальные остаются в базовом формате.</p>
-<p>Чаще всего в Интернат попадают сироты — система рассчитана именно на них, как на шанс начать новую жизнь. Но теоретически попасть туда можно и из полной семьи, если есть сильная подготовка и хорошие навыки — просто это намного сложнее.</p>
-<p>Сама школа расположена в здании бывшего Университета Джексонвилла.</p>
-<ul><li>В одном корпусе живут дети (по 2–4 человека в комнате), там же питание и быт</li><li>В другом проходят занятия по основной программе</li><li>На территории двора — практические дисциплины</li></ul>
-<p>Самостоятельно покидать территорию запрещено. На каникулы и выходные детей могут забирать опекуны, но это редкость. Со временем ученики начали устраивать побеги, и хотя пока это часто сходит с рук, при поимке следует наказание.</p></div></details></div>
-    </article></div>
-      <div class="roles-footnote"><span>END OF ROLE INDEX</span><span>ВЫБИРАЙТЕ СВОЮ СТОРОНУ СТЕНЫ <b>↗</b></span></div>
-    </section>
-
-    <section class="plot-section" id="plot">
-      <div class="plot-topline"><span>03 / THE STORY</span><span>FROM THE FALL TO THE BASTION</span></div>
-      <div class="plot-title-block"><div class="plot-year">2054</div><div><p class="section-kicker">НА ДАННЫЙ МОМЕНТ В МИРЕ</p><h2>СЮЖЕТ<span class="hero-period">.</span></h2></div></div>
-      <div class="plot-image"><img src="/static/images/greenlost.jpg" alt="Мрачный светящийся лес за пределами Бастиона" loading="lazy"><div class="plot-image-caption">TWENTY YEARS<br>AFTER THE FALL</div></div>
-      <div class="plot-content"><div class="plot-lede">ИСТОРИЯ МИРА<br><span>2024—2054</span></div><details class="text-disclosure"><summary class="text-disclosure__summary"><span>Открыть полную историю мира</span><b aria-hidden="true">+</b></summary><div class="text-disclosure__body"><p>В 2024 году вирус бактериофаг мутировал под воздействием человека. Эксперименты учёных, которые, мягко говоря, не были законными, вероятно и стали причиной произошедшего.</p>
+        <div class="content-column">
+          <div class="page-heading"><div><span class="section-code">03 / THE STORY · FROM THE FALL TO THE BASTION</span><h2 id="plot-title">Полный <em>сюжет.</em></h2></div><span class="heading-side-note">JACKSONVILLE<br>FLORIDA / 2054</span></div>
+          <div class="text-vessel text-vessel--long"><div class="text-vessel__top"><span>CHRONOLOGICAL RECORD</span><span>2024—2054 / CLASSIFIED</span></div><p>В 2024 году вирус бактериофаг мутировал под воздействием человека. Эксперименты учёных, которые, мягко говоря, не были законными, вероятно и стали причиной произошедшего.</p>
 <p>Вернёмся к сути. Вирус изменился и начал действовать против людей. Он стал проникать не только в бактерии, но и в клетки человеческого организма, особенно активно поражая мозг. Мутация оказалась крайне опасной — вирус начал распространяться через нападения заражённых на здоровых людей, фактически создавая новую форму «зомби».</p>
 <p>В том же году рухнули правительства. Кто-то погиб, кого-то свергли, кто-то сам покинул пост. Где-то за границей сохранились отдельные цивилизованные государства, но это были единичные случаи. В остальном человечество осталось без единого центра управления. Этот период вошёл в историю как «Падение».</p>
 <p>Остались лишь локальные формы власти — в основном мэры отдельных городов, и то не везде. В тех местах, где удавалось сохранить порядок, жизнь была значительно стабильнее. Там существовали местные вооружённые силы, открывались учебные заведения для выживших подростков и детей, где их готовили к взрослой жизни и одновременно давали возможность завершить школьное образование.</p>
 <p>К 30-м годам по штатам начали распространяться слухи о выжившем городе во Флориде — Джэксонвилле. Говорили, что он окружён стеной и полностью очищен от заражённых, а возможно, и от части людей тоже.</p>
 <p>Слухи начали проверять — группы выживших отправлялись туда на уцелевшем транспорте. И это оказалось правдой.</p>
-<p>Джэксонвил, некогда курортный и крупнейший город Флориды, действительно уцелел. Точнее, создавалось впечатление полной сохранности: город был скрыт за огромной, высокой и массивной каменно-кирпичной стеной. Её почти сразу начали называть Бастионом — и это название быстро стало официальным.</p>
+<p>Джэксонвилл, некогда курортный и крупнейший город Флориды, действительно уцелел. Точнее, создавалось впечатление полной сохранности: город был скрыт за огромной, высокой и массивной каменно-кирпичной стеной. Её почти сразу начали называть Бастионом — и это название быстро стало официальным.</p>
 <p>Внутри находилась и действовала организованная армия. Вооружённые люди в форме носили знак: «S.S.S.».</p>
 <p>Чтобы попасть внутрь, нужно было пройти карантинную зону. Сначала — стандартный досмотр, как на границах прошлого: проверка вещей, документов и базового состояния здоровья (температура, наличие укусов и прочих признаков заражения).</p>
 <p>Те, кто проходил проверку, направлялись в карантинную зону. Прожить там несколько недель было обычным делом.</p>
@@ -238,29 +172,131 @@
 <p>И несмотря на относительную стабильность внутри Бастиона, за его стенами оставался всё тот же мир — опасный и нестабильный. Заражённые и люди. Люди, которые искали безопасное место и верили слухам о существовании стены, за которой жизнь лучше. Или те, кто потерял рассудок и ушёл в секты и собственные идеологии.</p>
 <p>Жители Бастиона почти ничего не знали о том, что происходит снаружи. За стену выходили лишь отдельные сотрудники S.S.S., и их отчёты редко становились достоянием общественности.</p>
 <p>Что выберешь ты? Доберёшься ли до Бастиона — или ты уже там? Попробуешь попасть в S.S.S. или останешься обычным работником в маленькой забегаловке на углу?</p>
-<p>Выбор всегда за тобой.</p></div></details></div>
-    </section>
-
-    <div class="film-band film-band-tilted" aria-label="Фотоплёнка с пейзажами мира">
-      <div class="film-track film-track-reverse">
-        <div class="film-set">
-          <figure><img src="/static/images/kot3.jpg" alt="Светящиеся линии"></figure>
-          <figure><img src="/static/images/phoone.jpg" alt="Абстрактный световой узор"></figure>
-          <figure><img src="/static/images/forest.jpg" alt="Лес"></figure>
-          <figure><img src="/static/images/kotee.jpg" alt="Световые кольца"></figure>
-        </div>
-        <div class="film-set" aria-hidden="true">
-          <figure><img src="/static/images/kot3.jpg" alt=""></figure>
-          <figure><img src="/static/images/phoone.jpg" alt=""></figure>
-          <figure><img src="/static/images/forest.jpg" alt=""></figure>
-          <figure><img src="/static/images/kotee.jpg" alt=""></figure>
+<p>Выбор всегда за тобой.</p><div class="text-vessel__bottom">END OF HISTORICAL RECORD <span>↘</span></div></div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <section class="rules-section" id="rules">
-      <div class="rules-header"><div><p class="section-kicker">04 / BEFORE YOU ENTER</p><h2>ПРАВИЛА<br><em>РОЛЕВОЙ.</em></h2></div><div class="rules-note"><span>📜</span><p>Коротко, по делу ;)</p><div class="rules-note-line"></div></div></div>
-      <div class="rules-grid"><article class="rule-card reveal"><details class="rule-disclosure"><summary class="rule-card-head"><span class="rule-symbol">📜</span><h3>Общие правила</h3></summary><div class="rule-card-body"><p>
+    <!-- 04 / CHARACTERS -->
+    <section class="screen" id="screen-4" data-screen="4" aria-labelledby="roles-title" aria-hidden="true" inert>
+      <div class="screen-inner roles-screen">
+        <div class="page-heading page-heading--roles"><div><span class="section-code">04 / PEOPLE & POSITIONS</span><h2 id="roles-title">Роли <em>персонажей.</em></h2></div><p>«Вы можете выбрать одну из этих ролей и начать ролить».</p></div>
+        <div class="role-gallery"><article class="role-card reveal">
+<div class="role-photo-frame"><img alt="Оператор по миграции" loading="lazy" src="/static/images/vii.jpg"/><span class="photo-stamp">BASTION / S.S.S.</span></div>
+<div class="role-card-copy"><div class="role-index">01 <span>ROLE FILE</span></div><h3>Оператор по миграции</h3><div class="role-description"><p>Работают в паре. Напарник назначается ещё на стажировке, но позже может быть заменён.</p>
+<p>Задача: выезды за пределы Бастиона, поездки в соседние города или штаты и эвакуация людей в безопасные зоны (чаще всего — в Бастион, но бывают исключения).</p>
+<p>При длительных выездах (более суток) группа увеличивается до четырёх человек — две пары.</p>
+<p>В пути допускается относительная свобода действий (например, исследование заброшенных мест или сбор ресурсов), но главное правило — вернуться в срок.</p></div></div>
+</article>
+<article class="role-card reveal">
+<div class="role-photo-frame"><img alt="Зачистщик" loading="lazy" src="/static/images/horse.jpg"/><span class="photo-stamp">BASTION / S.S.S.</span></div>
+<div class="role-card-copy"><div class="role-index">02 <span>ROLE FILE</span></div><h3>Зачистщик</h3><div class="role-description"><p>Работают в одиночку. Передвигаются обычно верхом и занимаются уничтожением заражённых в окрестностях Бастиона, очищая территорию от угроз.</p></div></div>
+</article>
+<article class="role-card reveal">
+<div class="role-photo-frame"><img alt="Учёный и медик" loading="lazy" src="/static/images/medic.jpg"/><span class="photo-stamp">BASTION / S.S.S.</span></div>
+<div class="role-card-copy"><div class="role-index">03 <span>ROLE FILE</span></div><h3>Учёный</h3><div class="role-description"><p>Работают в лабораториях или медицинском крыле Бастиона, в зависимости от задач.</p>
+<p>Изучают вирус и его влияние, а также занимаются лечением и поддержкой выживших. Напарника как такового нет, но есть постоянное взаимодействие с коллегами.</p></div></div>
+</article>
+<article class="role-card reveal">
+<div class="role-photo-frame"><img alt="Медик" loading="lazy" src="/static/images/lekk.jpg"/><span class="photo-stamp">BASTION / S.S.S.</span></div>
+<div class="role-card-copy"><div class="role-index">04 <span>ROLE FILE</span></div><h3>Медик / врач</h3><div class="role-description"><p>Медики работают в том же отделе, что и учёные, но в другом крыле комплекса.</p>
+<p>Их профессии тесно связаны: учёные и медики постоянно сотрудничают, обмениваются исследованиями, помогают друг другу и нередко работают над общими проектами.</p>
+<p>Отдельных напарников у врачей нет — они взаимодействуют со всеми коллегами своего отдела в зависимости от поставленных задач.</p></div></div>
+</article>
+<article class="role-card reveal">
+<div class="role-photo-frame"><img alt="Военный" loading="lazy" src="/static/images/svo.jpg"/><span class="photo-stamp">BASTION / S.S.S.</span></div>
+<div class="role-card-copy"><div class="role-index">05 <span>ROLE FILE</span></div><h3>Военный</h3><div class="role-description"><p>Отвечают за безопасность Бастиона.</p>
+<p>Работают группами без закреплённого напарника. Это как внутренняя охрана и армия одновременно: часть патрулирует город, часть стоит на границах и КПП, проверяя входящих.</p></div></div>
+</article>
+<article class="role-card reveal">
+<div class="role-photo-frame"><img alt="Странник" loading="lazy" src="/static/images/strannik.jpg"/><span class="photo-stamp">BASTION / S.S.S.</span></div>
+<div class="role-card-copy"><div class="role-index">06 <span>ROLE FILE</span></div><h3>Странник</h3><div class="role-description"><p>Человек, который находится за пределами Бастиона, и не живет в нём. Куда держишь путь?</p></div></div>
+</article>
+<article class="role-card reveal role-card-wide">
+<div class="role-photo-frame"><img alt="Кадетский интернат и кадеты" loading="lazy" src="/static/images/cadet.jpg"/><span class="photo-stamp">BASTION / S.S.S.</span></div>
+<div class="role-card-copy"><div class="role-index">07 <span>ROLE FILE</span></div><h3>Кадет</h3><div class="role-description"><p>Кадетский Интернат — учебное заведение, полностью финансируемое S.S.S. Почти все его выпускники в дальнейшем попадают в компанию, хотя это не единственный путь. Стать кадетом можно ТОЛЬКО до 18.</p>
+<p>Внутри идёт обычное образование (грамота, математика и т.д.), но есть и три дополнительных дисциплины:</p>
+<ul><li>стрельба из лука</li><li>огнестрельное оружие</li><li>конная езда</li></ul>
+<p>До 12 лет дети посещают все предметы по базовому графику (раз в неделю). После 12 лет выбирают один профиль как основной и занимаются им трижды в неделю, остальные остаются в базовом формате.</p>
+<p>Чаще всего в Интернат попадают сироты — система рассчитана именно на них, как на шанс начать новую жизнь. Но теоретически попасть туда можно и из полной семьи, если есть сильная подготовка и хорошие навыки — просто это намного сложнее.</p>
+<p>Сама школа расположена в здании бывшего Университета Джэксонвилла.</p>
+<ul><li>В одном корпусе живут дети (по 2–4 человека в комнате), там же питание и быт</li><li>В другом проходят занятия по основной программе</li><li>На территории двора — практические дисциплины</li></ul>
+<p>Самостоятельно покидать территорию запрещено. На каникулы и выходные детей могут забирать опекуны, но это редкость. Со временем ученики начали устраивать побеги, и хотя пока это часто сходит с рук, при поимке следует наказание.</p></div></div>
+</article></div>
+        <div class="roles-screen-foot"><span>END OF ROLE INDEX</span><span>ВЫБИРАЙТЕ СВОЮ СТОРОНУ СТЕНЫ ↗</span></div>
+      </div>
+    </section>
+
+    <!-- 05 / CONCEPTS INDEX -->
+    <section class="screen" id="screen-5" data-screen="5" aria-labelledby="concepts-title" aria-hidden="true" inert>
+      <div class="screen-inner concept-index-screen">
+        <aside class="side-film side-film--concepts">
+          <span class="side-film__perforation"></span><span class="side-film__index">05 / WORLD BUILDING</span>
+          <div class="side-film__photo"><img src="{{ url_for('static', filename='images/medic.jpg') }}" alt="Досье и записи на столе"></div>
+          <div class="side-film__caption"><small>FIELD ARCHIVE</small><strong>КЛЮЧЕВЫЕ<br>ПОНЯТИЯ</strong><span>WORLD DOCUMENTS</span></div>
+        </aside>
+        <div class="concept-index-content">
+          <div class="page-heading"><div><span class="section-code">05 / WORLD FILES</span><h2 id="concepts-title">Ключевые <em>понятия.</em></h2></div><span class="heading-side-note">WORLD<br>BUILDING</span></div>
+          <p class="concept-index-lead">ЗДЕСЬ СОБРАНЫ ОСНОВНЫЕ ТЕРМИНЫ ЛОРА: S.S.S. И КАДЕТСКИЙ ИНТЕРНАТ.</p>
+          <div class="concept-door-grid">
+            <button class="concept-door" type="button" data-go-slide="6"><span class="concept-door__no">FILE 01 / COMPANY</span><strong>SECOND<br>SUNRISE<br>SOLUTION</strong><span class="concept-door__desc">Компания, система, обеспечение и должности.</span><b>ОТКРЫТЬ ДОСЬЕ ↗</b><i class="door-watermark">S.S.S.</i></button>
+            <button class="concept-door concept-door--cadet" type="button" data-go-slide="7"><span class="concept-door__no">FILE 02 / EDUCATION</span><strong>КАДЕТСКИЙ<br>ИНТЕРНАТ</strong><span class="concept-door__desc">Устройство школы, жизнь кадетов и возрастные категории.</span><b>ОТКРЫТЬ ДОСЬЕ ↗</b><i class="door-watermark">CADET</i></button>
+          </div>
+          <div class="concept-index-note"><span>ARCHIVE / 2054</span><span>ВНУТРЕННИЕ ДОКУМЕНТЫ БАСТИОНА</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 / SSS -->
+    <section class="screen" id="screen-6" data-screen="6" aria-labelledby="sss-title" aria-hidden="true" inert>
+      <div class="screen-inner content-screen">
+        <aside class="side-film side-film--sss">
+          <span class="side-film__perforation"></span><span class="side-film__index">06 / COMPANY FILE</span>
+          <div class="side-film__photo"><img src="{{ url_for('static', filename='images/svo.jpg') }}" alt="Вооружённый боец в дыму"></div>
+          <div class="side-film__caption"><small>FIELD NOTES</small><strong>SECOND<br>SUNRISE<br>SOLUTION</strong><span>S.S.S. / 2054</span></div>
+          <div class="side-film__stamp">CLASS / A</div>
+        </aside>
+        <div class="content-column">
+          <div class="page-heading"><div><span class="section-code">06 / SYSTEM INSIDE THE WALL</span><h2 id="sss-title">Second Sunrise <em>Solution.</em></h2></div><span class="heading-side-note">JACKSONVILLE<br>FLORIDA / 2054</span></div>
+          <div class="text-vessel text-vessel--long"><div class="text-vessel__top"><span>FIELD NOTES / S.S.S.</span><span>COMPANY DOSSIER</span></div><h3>Second Sunrise Solution (S.S.S.)</h3><p class="concept-lead">Что это за компания, зачем она существует и как устроена её система.</p><p>S.S.S. — это сокращённое название компании Second Sunrise Solution. Она была создана на остатках государственного бюджета США, но позже полностью вышла на самообеспечение.</p><p>Компания существует с целью сохранения человеческой расы, поэтому формально считается благотворительной. На 2054 год она принимает большую часть выпускников Кадетского Интерната, но попасть в неё можно и позже — например, если есть военный опыт, навыки обращения с оружием или другие значимые достижения.</p><hr class="content-rule"/><h3>Условия работы и “зарплата”</h3><p>Вместо обычной зарплаты сотрудники получают жильё и обеспечение.</p><p>Компания владеет несколькими общежитиями, устроенными по типу малосемеек времён СССР. Каждый работник получает отдельную однокомнатную квартиру с базовой мебелью. При этом кухня, душ и туалет — общие на этаж/секции.</p><p>Также сотрудники обеспечиваются одеждой, обувью, продуктами, крупами и базовыми медикаментами — всем необходимым для выживания.</p><hr class="content-rule"/><h3>Профессии в S.S.S.</h3><p class="concept-lead">Ниже перечислены должности и роли компании.</p><a class="inline-archive-link" href="#screen-4" data-go-slide="4">ПЕРЕЙТИ К РОЛЯМ КОМПАНИИ ↗</a><div class="text-vessel__bottom">END OF COMPANY FILE <span>↘</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 07 / CADET SCHOOL -->
+    <section class="screen" id="screen-7" data-screen="7" aria-labelledby="internat-title" aria-hidden="true" inert>
+      <div class="screen-inner content-screen">
+        <aside class="side-film side-film--internat">
+          <span class="side-film__perforation"></span><span class="side-film__index">07 / EDUCATION FILE</span>
+          <div class="side-film__photo"><img src="{{ url_for('static', filename='images/archive-bg-06.jpg') }}" alt="Старое здание интерната"></div>
+          <div class="side-film__caption"><small>CADET SCHOOL</small><strong>КАДЕТСКИЙ<br>ИНТЕРНАТ</strong><span>STUDENT RECORDS</span></div>
+          <div class="side-film__stamp">5—17 / AGE</div>
+        </aside>
+        <div class="content-column">
+          <div class="page-heading"><div><span class="section-code">07 / CADET SCHOOL</span><h2 id="internat-title">Кадетский <em>интернат.</em></h2></div><span class="heading-side-note">EDUCATION<br>AND TRAINING</span></div>
+          <div class="text-vessel text-vessel--long"><div class="text-vessel__top"><span>FIELD NOTES / CADET SCHOOL</span><span>STUDENT DOSSIER</span></div><h3>Кадетский Интернат</h3><p class="concept-lead">Учебное заведение, куда попадают в основном сироты, но есть и редкие исключения.</p><p>В Интернат попадают дети-сироты: он и задуман как место, которое даёт шанс на спокойную жизнь тем, у кого его уже нет. Это что-то вроде детского приюта, но забрать ребёнка оттуда нельзя — только если после распределения нашёлся опекун.</p><p>Чаще всего в школу попадают те, кто раньше жил за пределами Бастиона, но жители города тоже могут оказаться в Интернате. В очень редких случаях туда принимают и детей из полной семьи — для этого нужно сдать сложные экзамены и действительно показать высокий уровень знаний.</p><p>Территорию Интерната покидать запрещено. Теоретически выйти можно на выходные и каникулы, но это касается только тех, у кого нашёлся опекун, или тех, кто изначально не остался сиротой.</p><p>Раз в две недели старших учеников вывозят на практику по стрельбе за пределы Интерната и Бастиона. Из машин их не выпускают, но они отстреливают заражённых и затем возвращаются обратно.</p><p>Внутри дети живут почти обычной школьной жизнью: уроки, свободное время, дополнительные предметы — стрельба и конный спорт. Оценки есть, но по сути они нужны скорее самим детям: при трудоустройстве важнее физические навыки.</p><p>Детей селят по 2–4 человека в комнате, обычно по полу и возрасту. Общежитие практичное: двухэтажные кровати, общий стол, шкафы. В спальнях следят за порядком, но личные вещи не проверяют.</p><p>Питаются дети по расписанию во втором корпусе, где находятся библиотека, столовая, спортзал и несколько кабинетов. Иногда учеников балуют сладостями.</p><p>Старшие классы научились сбегать через северную стену, и пока администрация этого не замечает. Но при поимке наказание будет серьёзным.</p><p>Иногда устраивают дискотеки и посиделки; контроль строже для младших и средних классов, а старшеклассникам разрешено больше свободы.</p><hr class="content-rule"/><h3>Возрастные категории</h3><ul>
+<li><strong>5–9 лет</strong> — подготовительные классы. Только основная школьная программа, без дополнительных предметов.</li>
+<li><strong>10–12 лет</strong> — младшие классы. Дополнительные предметы уже есть, но без углубления; каждый урок — раз в неделю.</li>
+<li><strong>13–15 лет</strong> — средние классы. Ученик выбирает один углублённый доп. предмет и ходит на него трижды в неделю, остальные — раз в неделю. Второй профиль возможен только по решению администрации.</li>
+<li><strong>16–17 лет</strong> — старшие классы. Учеников начинают вывозить за пределы Интерната и Бастиона, чтобы учить стрелять.</li>
+</ul><p>По окончании последнего класса ученики выпускаются и устраиваются на работу. Лучший путь для них — в S.S.S., но выбор всё равно остаётся за самим выпускником.</p><div class="cadet-age-summary"><span>CADET SCHOOL / AGE INDEX</span><strong>5—17</strong><small>Возрастные категории и распределение по уровню подготовки описаны выше.</small></div><div class="text-vessel__bottom">END OF EDUCATION FILE <span>↘</span></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 / RULES -->
+    <section class="screen" id="screen-8" data-screen="8" aria-labelledby="rules-title" aria-hidden="true" inert>
+      <div class="screen-inner rules-screen">
+        <aside class="side-film side-film--rules">
+          <span class="side-film__perforation"></span><span class="side-film__index">08 / COMMUNITY GUIDE</span>
+          <div class="side-film__photo"><img src="{{ url_for('static', filename='images/archive-bg-01.jpg') }}" alt="Комиссия с документами"></div>
+          <div class="side-film__caption"><small>BEFORE YOU ENTER</small><strong>ПРАВИЛА<br>РОЛЕВОЙ</strong><span>STAY HUMAN / STAY SAFE</span></div>
+        </aside>
+        <div class="rules-content-column">
+          <div class="page-heading"><div><span class="section-code">08 / BEFORE YOU ENTER</span><h2 id="rules-title">Правила <em>ролевой.</em></h2></div><span class="heading-side-note">КОРОТКО,<br>ПО ДЕЛУ ;)</span></div>
+          <div class="rules-scroll"><div class="rules-accordion"><details class="rule-entry" open>
+      <summary><span class="rule-entry__icon">📜</span><span>Общие правила</span><b>＋</b></summary>
+      <div class="rule-entry__body"><p>
                 Мы принимаем в проект как людей с опытом, так и тех, кто не особо любит расписывать много в постах. Но если вы совсем малострочник, и не можете написать более чем 10–15 предложений — мимо.
               </p><p>
                 Разрешены любые сюжетные линии, однако сцены с неприятным или чувствительным содержанием должны сопровождаться TW (триггер-предупреждением) и помещаться под спойлер.
@@ -268,7 +304,10 @@
                 Просим соблюдать адекватность: не допускается бред, абсурд или полная потеря характера персонажа. За подобное поведение последует исключение из ролевой.
               </p><p>
                 Администрация вправе сначала выдать словесное предупреждение, прежде чем переходить к санкциям. В зависимости от ситуации может быть вынесен варн, мут или другая мера.
-              </p></div></details></article><article class="rule-card reveal" id="dni"><details class="rule-disclosure"><summary class="rule-card-head"><span class="rule-symbol">⛔</span><h3>DNI</h3></summary><div class="rule-card-body"><p>
+              </p></div>
+    </details><details class="rule-entry" >
+      <summary><span class="rule-entry__icon">⛔</span><span>DNI</span><b>＋</b></summary>
+      <div class="rule-entry__body"><p>
 <strong>ДНИ (запрещённые темы и ограничения)</strong>
 </p><p>
                 1. Полностью запрещены:
@@ -282,33 +321,42 @@
 <li>романтизация селфхарма, РПП и суицида;</li>
 <li>пропаганда нацизма, терроризма и экстремистских идей;</li>
 <li>разжигание ненависти по полу, национальности, ориентации и другим признакам.</li>
-</ul><hr class="content-rule"><p>
+</ul><hr class="content-rule"/><p>
                 2. Упоминание тяжёлых тем допускается только:
               </p><ul>
 <li>если это сюжетно оправдано;</li>
 <li>без романтизации и оправдания;</li>
 <li>без детализированного смакования;</li>
 <li>со скрытием под спойлер и TW/CW.</li>
-</ul><hr class="content-rule"><p>
+</ul><hr class="content-rule"/><p>
                 3. Насилие, жестокость, смерть, кровь и хоррор как элементы мира допустимы, поскольку являются частью сеттинга (зомби-апокалипсис), но не должны превращаться в самоцель.
               </p><p>
                 4. Спорные случаи рассматриваются индивидуально администрацией.
               </p><p>
                 5. Если есть ощущение, что игрок использует правило как лазейку ради шока, провокации или реализации сомнительных фантазий, администрация оставляет за собой право ограничить или запретить такой отыгрыш.
-              </p></div></details></article><article class="rule-card reveal"><details class="rule-disclosure"><summary class="rule-card-head"><span class="rule-symbol">🧩</span><h3>Про ветки</h3></summary><div class="rule-card-body"><p>Что это? Какие хештеги необходимо ставить в пост?</p><p>
+              </p></div>
+    </details><details class="rule-entry" >
+      <summary><span class="rule-entry__icon">🧩</span><span>Про ветки</span><b>＋</b></summary>
+      <div class="rule-entry__body"><p>Что это? Какие хештеги необходимо ставить в пост?</p><p>
                 Каждый пост должен быть оформлен с хештегами: название ветки и имя персонажа.
               </p><div class="mini-note">
-                Пример:<br></br>
+                Пример:<br/>
 <strong>#Александр #название_ветки</strong>
 </div><p>
                 Хотите узнать подробнее? Напишите во флуде “заметка ветки”.
               </p><p>
                 Параллельные ветки вести запрещено. Если персонаж участвует в одном событии/локации, он не может одновременно находиться в другой — это ломает логику сюжета и таймлайн ролевой.
-              </p></div></details></article><article class="rule-card reveal"><details class="rule-disclosure"><summary class="rule-card-head"><span class="rule-symbol">💬</span><h3>Флуд и ролевой чат</h3></summary><div class="rule-card-body"><p>
+              </p></div>
+    </details><details class="rule-entry" >
+      <summary><span class="rule-entry__icon">💬</span><span>Флуд и ролевой чат</span><b>＋</b></summary>
+      <div class="rule-entry__body"><p>
                 В основном ролевом чате флудить нежелательно. Не запрещено, никто вас за мем не расстреляет, но из-за лишнего флуда игровые посты теряются, а потом начинается «ой, я не видел».
               </p><p>
                 Поэтому болтовня — во флуд, рп — в ролевой чат.
-              </p></div></details></article><article class="rule-card reveal"><details class="rule-disclosure"><summary class="rule-card-head"><span class="rule-symbol">🧠</span><h3>Сюжет и участие в событиях</h3></summary><div class="rule-card-body"><p>
+              </p></div>
+    </details><details class="rule-entry" >
+      <summary><span class="rule-entry__icon">🧠</span><span>Сюжет и участие в событиях</span><b>＋</b></summary>
+      <div class="rule-entry__body"><p>
                 Игнорить игровые события, действия ГМа, ивенты запрещено.
               </p><p>
                 Если вы не хотите участвовать в глобальном сюжете — отыгрывайте в личке. Но в общем пространстве сюжет обязателен.
@@ -320,32 +368,59 @@
                 Спойлеры и раскрытие тайн в общий чат запрещено.
               </p><p>
                 Норма ролевой считается на каждого активного персонажа отдельно.
-              </p></div></details></article><article class="rule-card reveal"><details class="rule-disclosure"><summary class="rule-card-head"><span class="rule-symbol">👤</span><h3>Про вступление</h3></summary><div class="rule-card-body"><p>
+              </p></div>
+    </details><details class="rule-entry" >
+      <summary><span class="rule-entry__icon">👤</span><span>Про вступление</span><b>＋</b></summary>
+      <div class="rule-entry__body"><p>
                 Заходить можно только за людей. За фандомных персонажей вступать запрещено: необходимо придумать своего.
-              </p></div></details></article><article class="rule-card reveal"><details class="rule-disclosure"><summary class="rule-card-head"><span class="rule-symbol">🤖</span><h3>Про ИИ</h3></summary><div class="rule-card-body"><p>
+              </p></div>
+    </details><details class="rule-entry" >
+      <summary><span class="rule-entry__icon">🤖</span><span>Про ИИ</span><b>＋</b></summary>
+      <div class="rule-entry__body"><p>
                 В ролевую вы заходите, чтобы отыгрывать роль самостоятельно и получать удовольствие от самого процесса. Поэтому использование нейросетей для написания постов, реплик, описаний персонажей запрещено.
-              </p></div></details></article><article class="rule-card reveal"><details class="rule-disclosure"><summary class="rule-card-head"><span class="rule-symbol">✨</span><h3>Правила написания постов</h3></summary><div class="rule-card-body"><p>
+              </p></div>
+    </details><details class="rule-entry" >
+      <summary><span class="rule-entry__icon">✨</span><span>Правила написания постов</span><b>＋</b></summary>
+      <div class="rule-entry__body"><p>
                 Обязательным условием написания постов является соблюдение грамматических правил и литературного стиля. Под литературным стилем подразумевается запрет на написание постов с подобными обозначениями: ~- стоны
 ** действие
 ^^ счастливый
 {} плачет    - и так далее.
-              </p></div></details></article><article class="rule-card reveal" id="role-etiquette"><details class="rule-disclosure"><summary class="rule-card-head"><span class="rule-symbol">📎</span><h3>Ролевой этикет</h3></summary><div class="rule-card-body"><p>
+              </p></div>
+    </details><details class="rule-entry" >
+      <summary><span class="rule-entry__icon">📎</span><span>Ролевой этикет</span><b>＋</b></summary>
+      <div class="rule-entry__body"><p>
                 Подробный разбор по ролевому этикету можете посмотреть здесь:
-              </p><a href="https://teletype.in/@pj_file/bvcGK0avWmA" target="_blank" rel="noopener noreferrer">
+              </p><a href="https://teletype.in/@pj_file/bvcGK0avWmA" rel="noopener noreferrer" target="_blank">
                 Открыть ролевой этикет
-              </a></div></details></article><article class="rule-card reveal"><details class="rule-disclosure"><summary class="rule-card-head"><span class="rule-symbol">⚠️</span><h3>Что такое tw/cw и как их ставить в пост?</h3></summary><div class="rule-card-body"><p>
+              </a></div>
+    </details><details class="rule-entry" >
+      <summary><span class="rule-entry__icon">⚠️</span><span>Что такое tw/cw и как их ставить в пост?</span><b>＋</b></summary>
+      <div class="rule-entry__body"><p>
                 Для удобства и безопасности проекта используйте предупреждения на чувствительный контент.
               </p><p>
                 Подробная памятка по оформлению:
-              </p><a href="https://basictwcw.carrd.co/" target="_blank" rel="noopener noreferrer">
+              </p><a href="https://basictwcw.carrd.co/" rel="noopener noreferrer" target="_blank">
                 Открыть памятку TW/CW
-              </a></div></details></article></div>
-      <div class="rules-bottom"><span>BASTION COMMUNITY</span><a href="#top">ВЕРНУТЬСЯ НАВЕРХ ↑</a><span>STAY HUMAN / STAY SAFE</span></div>
+              </a></div>
+    </details></div><div class="rules-final-note"><span>BASTION COMMUNITY</span><span>STAY HUMAN / STAY SAFE</span></div></div>
+        </div>
+      </div>
     </section>
   </main>
 
-  <div class="floating-actions" aria-label="Быстрая навигация"><a href="#brief-plot" class="float-action float-action--story">ИСТОРИЯ <span>↘</span></a><a href="#top" class="float-action float-action--top" aria-label="Наверх">↑</a></div>
-  <footer class="site-footer"><a class="footer-mark" href="#top">BASTION<span>.</span></a><div>SECOND SUNRISE SOLUTION<br>JACKSONVILLE / FLORIDA / 2054</div><a href="#top" class="footer-up">BACK TO TOP ↗</a></footer>
+  <div class="runner-layer" aria-hidden="true"><span class="runner-caption">ЗА СТЕНОЙ КТО-ТО ЕСТЬ</span><img src="{{ url_for('static', filename='images/zombie-runner.gif') }}" alt=""></div>
+
+  <nav class="slide-controls" aria-label="Переключение страниц">
+    <button type="button" class="control-arrow control-prev" data-step="-1" aria-label="Предыдущая страница">← <span>НАЗАД</span></button>
+    <div class="slide-pagination" aria-label="Страницы">
+      <button type="button" class="page-dot is-current" data-go-slide="1" aria-label="Страница 1" aria-current="page"><span>01</span></button><button type="button" class="page-dot " data-go-slide="2" aria-label="Страница 2" aria-current="false"><span>02</span></button><button type="button" class="page-dot " data-go-slide="3" aria-label="Страница 3" aria-current="false"><span>03</span></button><button type="button" class="page-dot " data-go-slide="4" aria-label="Страница 4" aria-current="false"><span>04</span></button><button type="button" class="page-dot " data-go-slide="5" aria-label="Страница 5" aria-current="false"><span>05</span></button><button type="button" class="page-dot " data-go-slide="6" aria-label="Страница 6" aria-current="false"><span>06</span></button><button type="button" class="page-dot " data-go-slide="7" aria-label="Страница 7" aria-current="false"><span>07</span></button><button type="button" class="page-dot " data-go-slide="8" aria-label="Страница 8" aria-current="false"><span>08</span></button>
+    </div>
+    <div class="control-progress"><span id="progress-label">01 / 08</span><div class="progress-track"><i id="progress-fill"></i></div></div>
+    <button type="button" class="control-arrow control-next" data-step="1" aria-label="Следующая страница"><span>ДАЛЕЕ</span> →</button>
+  </nav>
+
   <script src="{{ url_for('static', filename='js/site.js') }}" defer></script>
+  <script src="{{ url_for('static', filename='js/hang.js') }}" defer></script>
 </body>
 </html>

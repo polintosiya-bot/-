@@ -1,114 +1,301 @@
 (() => {
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const screens = [...document.querySelectorAll('[data-screen]')];
+  const dots = [...document.querySelectorAll('.page-dot')];
+  const progressLabel = document.getElementById('progress-label');
+  const progressFill = document.getElementById('progress-fill');
+  const prev = document.querySelector('.control-prev');
+  const next = document.querySelector('.control-next');
+  const navFilms = [...document.querySelectorAll('[data-nav-film]')];
+  const photoCards = [...document.querySelectorAll('[data-photo-card]')];
+  let current = 1;
+  let isTransitioning = false;
+  let pending = null;
+  const names = ['', 'Краткий сюжет', 'Полный сюжет', 'Роли', 'Понятия', 'S.S.S.', 'Интернат', 'Правила'];
+  const sectionName = document.getElementById('section-name');
+  const homeName = sectionName?.textContent;
+  dots.forEach((dot, i) => { const n = names[i] || 'Главная'; dot.title = n; dot.setAttribute('aria-label', n); });
+  if (prev) prev.disabled = true;
 
-  // Scroll reveals for cinematic cards.
-  const revealItems = document.querySelectorAll('.reveal');
-  if (!reducedMotion && 'IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries, obs) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          obs.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.1, rootMargin: '0px 0px -35px 0px' });
-    revealItems.forEach(item => observer.observe(item));
-  } else {
-    revealItems.forEach(item => item.classList.add('is-visible'));
+  // Look for the user's custom wordmark when it is added to static/images.
+  const logoUrl = document.body.dataset.logo;
+  const imageCandidates = logoUrl ? [logoUrl] : [];
+  document.querySelectorAll('[data-brand-image]').forEach((img) => {
+    let candidate = 0;
+    const tryNext = () => {
+      if (candidate >= imageCandidates.length) {
+        img.classList.add('is-missing');
+        if (img.closest('.topbar-brand')) img.closest('.topbar-brand').classList.remove('has-image');
+        if (img.closest('.home-brand-art')) document.getElementById('home-logo-fallback')?.classList.remove('is-hidden');
+        return;
+      }
+      img.src = imageCandidates[candidate++];
+    };
+    img.addEventListener('load', () => {
+      img.classList.add('is-loaded');
+      if (img.closest('.topbar-brand')) img.closest('.topbar-brand').classList.add('has-image');
+      if (img.closest('.home-brand-art')) document.getElementById('home-logo-fallback')?.classList.add('is-hidden');
+    });
+    img.addEventListener('error', tryNext);
+    tryNext();
+  });
+
+  function closeFilms(except = null) {
+    navFilms.forEach((film) => {
+      if (film === except) return;
+      film.classList.remove('is-open');
+      const button = film.querySelector('.nav-film__trigger');
+      const menu = film.querySelector('.nav-film__menu');
+      button?.setAttribute('aria-expanded', 'false');
+      menu?.setAttribute('aria-hidden', 'true');
+      if (menu) menu.inert = true;
+    });
   }
 
-  // Film navigation: hover/focus on desktop, tap on phones and tablets.
-  const archiveFilms = [...document.querySelectorAll('[data-archive-film]')];
-  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const closeFilm = film => {
-    const button = film.querySelector('.archive-film__trigger');
-    const panel = film.querySelector('.archive-film__links');
-    film.classList.remove('is-open');
-    button.setAttribute('aria-expanded', 'false');
-    panel.setAttribute('aria-hidden', 'true');
-    panel.setAttribute('inert', '');
-  };
-  const openFilm = film => {
-    archiveFilms.forEach(item => { if (item !== film) closeFilm(item); });
-    const button = film.querySelector('.archive-film__trigger');
-    const panel = film.querySelector('.archive-film__links');
-    film.classList.add('is-open');
-    button.setAttribute('aria-expanded', 'true');
-    panel.setAttribute('aria-hidden', 'false');
-    panel.removeAttribute('inert');
-  };
-  archiveFilms.forEach(film => {
-    const button = film.querySelector('.archive-film__trigger');
-    if (canHover) {
-      film.addEventListener('pointerenter', () => openFilm(film));
-      film.addEventListener('pointerleave', () => {
-        if (!film.contains(document.activeElement)) closeFilm(film);
-      });
-      film.addEventListener('focusin', () => openFilm(film));
-      film.addEventListener('focusout', event => {
-        if (!film.contains(event.relatedTarget)) closeFilm(film);
-      });
+  function setPhotoCardOpen(card, open) {
+    if (!card) return;
+    card.classList.toggle('is-open', open);
+    const trigger = card.querySelector('[data-photo-trigger]');
+    const sheet = card.querySelector('.photo-card__sheet');
+    trigger?.setAttribute('aria-expanded', String(open));
+    if (sheet) {
+      sheet.setAttribute('aria-hidden', String(!open));
+      sheet.inert = !open;
     }
-    button.addEventListener('click', () => {
-      if (canHover) {
-        openFilm(film);
-      } else if (film.classList.contains('is-open')) {
-        closeFilm(film);
-      } else {
-        openFilm(film);
+    const row = card.closest('.photo-card-row');
+    if (row) row.classList.toggle('has-open-card', Boolean(row.querySelector('.photo-card-shell.is-open')));
+  }
+  function closePhotoCards(except = null) {
+    photoCards.forEach(card => {
+      const fine = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+      if (card !== except && !(fine && (card.matches(':hover') || card.contains(document.activeElement)))) {
+        setPhotoCardOpen(card, false);
       }
     });
-    film.querySelectorAll('.archive-film__links a').forEach(link => {
-      link.addEventListener('click', () => closeFilm(film));
+  }
+  photoCards.forEach((shell, index) => {
+    const trigger = shell.querySelector('[data-photo-trigger]');
+    const imageCard = shell.querySelector('.photo-card');
+    const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    shell.style.setProperty('--rest-rotation', `${[-3.4, 2.2, -1.7][index % 3]}deg`);
+
+    trigger?.addEventListener('click', () => {
+      if (finePointer) {
+        // On desktop, hovering reveals the paper menu; click pins it open.
+        setPhotoCardOpen(shell, true);
+      } else {
+        const opening = !shell.classList.contains('is-open');
+        closePhotoCards(shell);
+        setPhotoCardOpen(shell, opening);
+        if (!opening) trigger.blur();
+      }
+    });
+
+    shell.addEventListener('mouseenter', () => {
+      if (finePointer) {
+        closePhotoCards(shell);
+        setPhotoCardOpen(shell, true);
+      }
+    });
+    shell.addEventListener('mouseleave', () => {
+      if (finePointer && !shell.contains(document.activeElement)) setPhotoCardOpen(shell, false);
+    });
+    shell.addEventListener('focusin', (event) => {
+      // Касание открывает меню через click; focusin нужен только для клавиатуры.
+      if (!event.target.matches(':focus-visible')) return;
+      closePhotoCards(shell);
+      setPhotoCardOpen(shell, true);
+    });
+    shell.addEventListener('focusout', (event) => {
+      if (!shell.contains(event.relatedTarget) && !shell.matches(':hover')) setPhotoCardOpen(shell, false);
+    });
+
+    if (imageCard && finePointer) {
+      imageCard.addEventListener('pointermove', (event) => {
+        const rect = imageCard.getBoundingClientRect();
+        const x = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+        const y = Math.max(0, Math.min(1, (event.clientY - rect.top) / rect.height));
+        imageCard.style.setProperty('--tilt-x', `${(0.5 - y) * 9}deg`);
+        imageCard.style.setProperty('--tilt-y', `${(x - 0.5) * 11}deg`);
+        imageCard.style.setProperty('--shine-x', `${x * 100}%`);
+        imageCard.style.setProperty('--shine-y', `${y * 100}%`);
+      });
+      imageCard.addEventListener('pointerleave', () => {
+        imageCard.style.setProperty('--tilt-x', '0deg');
+        imageCard.style.setProperty('--tilt-y', '0deg');
+        imageCard.style.setProperty('--shine-x', '50%');
+        imageCard.style.setProperty('--shine-y', '40%');
+      });
+    }
+  });
+  document.addEventListener('click', (event) => {
+    if (!event.target.closest('[data-photo-card]')) closePhotoCards();
+  });
+  navFilms.forEach((film) => {
+    const button = film.querySelector('.nav-film__trigger');
+    const menu = film.querySelector('.nav-film__menu');
+    button.addEventListener('click', () => {
+      const opening = !film.classList.contains('is-open');
+      closeFilms(film);
+      film.classList.toggle('is-open', opening);
+      button.setAttribute('aria-expanded', String(opening));
+      menu.setAttribute('aria-hidden', String(!opening));
+      menu.inert = !opening;
+    });
+    film.addEventListener('mouseenter', () => {
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        closeFilms(film);
+        film.classList.add('is-open');
+        button.setAttribute('aria-expanded', 'true');
+        menu.setAttribute('aria-hidden', 'false');
+        menu.inert = false;
+      }
+    });
+    film.addEventListener('mouseleave', () => {
+      if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+        film.classList.remove('is-open');
+        button.setAttribute('aria-expanded', 'false');
+        menu.setAttribute('aria-hidden', 'true');
+        menu.inert = true;
+      }
+    });
+    film.addEventListener('focusin', () => {
+      film.classList.add('is-open');
+      button.setAttribute('aria-expanded', 'true');
+      menu.setAttribute('aria-hidden', 'false');
+      menu.inert = false;
+    });
+    film.addEventListener('focusout', (event) => {
+      if (!film.contains(event.relatedTarget)) {
+        film.classList.remove('is-open');
+        button.setAttribute('aria-expanded', 'false');
+        menu.setAttribute('aria-hidden', 'true');
+        menu.inert = true;
+      }
     });
   });
-  document.addEventListener('click', event => {
-    if (!event.target.closest('.archive-film-navigation')) archiveFilms.forEach(closeFilm);
-  });
-  document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') archiveFilms.forEach(closeFilm);
-  });
 
-  // If a section link targets a collapsed document, open it after navigation.
-  document.querySelectorAll('a[href^="#"]').forEach(link => {
-    link.addEventListener('click', () => {
-      const selector = link.getAttribute('href');
-      if (!selector || selector === '#') return;
-      const target = document.querySelector(selector);
-      const disclosure = target?.querySelector('details.text-disclosure, details.rule-disclosure');
-      if (disclosure) disclosure.open = true;
+  function setScreen(number, updateHash = true) {
+    const target = Math.min(8, Math.max(1, Number(number) || 1));
+    if (target === current && document.querySelector(`#screen-${target}`)?.classList.contains('is-active')) {
+      closeFilms();
+      return;
+    }
+    if (isTransitioning) { pending = [target, updateHash]; return; }
+    isTransitioning = true;
+    closeFilms();
+    photoCards.forEach(card => setPhotoCardOpen(card, false));
+    const old = screens.find(s => Number(s.dataset.screen) === current);
+    const nextScreen = screens.find(s => Number(s.dataset.screen) === target);
+    if (!nextScreen) { isTransitioning = false; return; }
+    if (old) {
+      old.classList.remove('is-active');
+      old.classList.add('is-leaving');
+      old.setAttribute('aria-hidden', 'true');
+      old.inert = true;
+      window.setTimeout(() => old.classList.remove('is-leaving'), 650);
+    }
+    nextScreen.inert = false;
+    nextScreen.setAttribute('aria-hidden', 'false');
+    // Reset each page's internal scroll so it opens at the top.
+    nextScreen.querySelectorAll('.text-vessel, .role-gallery, .rules-scroll').forEach(el => { el.scrollTop = 0; });
+    requestAnimationFrame(() => nextScreen.classList.add('is-active'));
+    current = target;
+    dots.forEach(dot => {
+      const active = Number(dot.dataset.goSlide) === current;
+      dot.classList.toggle('is-current', active);
+      if (active) dot.setAttribute('aria-current', 'page');
+      else dot.removeAttribute('aria-current');
     });
+    if (progressLabel) progressLabel.textContent = `${String(current).padStart(2,'0')} / 08`;
+    if (progressFill) progressFill.style.width = `${current / 8 * 100}%`;
+    if (prev) prev.disabled = current === 1;
+    if (next) next.disabled = current === 8;
+    document.body.dataset.currentScreen = String(current);
+    if (sectionName) sectionName.textContent = names[current - 1] || homeName;
+    if (nextScreen) nextScreen.scrollTop = 0;
+    if (updateHash && location.hash !== `#screen-${current}`) history.pushState({ screen: current }, '', `#screen-${current}`);
+    window.setTimeout(() => {
+      isTransitioning = false;
+      if (pending) { const [n, h] = pending; pending = null; setScreen(n, h); }
+    }, 660);
+  }
+
+  document.addEventListener('click', (event) => {
+    const go = event.target.closest('[data-go-slide]');
+    if (go) {
+      event.preventDefault();
+      setScreen(go.dataset.goSlide);
+    }
+    const step = event.target.closest('[data-step]');
+    if (step) setScreen(current + Number(step.dataset.step));
+  });
+  dots.forEach(dot => dot.addEventListener('click', () => setScreen(dot.dataset.goSlide)));
+  window.addEventListener('popstate', () => {
+    const match = location.hash.match(/screen-(\d+)/);
+    setScreen(match ? Number(match[1]) : 1, false);
+  });
+  const initial = location.hash.match(/screen-(\d+)/);
+  if (initial) setScreen(Number(initial[1]), false);
+
+  document.addEventListener('keydown', (event) => {
+    if (event.altKey || event.ctrlKey || event.metaKey) return;
+    const tag = event.target?.tagName?.toLowerCase();
+    if (['input','textarea','select'].includes(tag) || event.target?.isContentEditable) return;
+    if (event.key === 'ArrowRight') { event.preventDefault(); setScreen(current + 1); }
+    if (event.key === 'ArrowLeft') { event.preventDefault(); setScreen(current - 1); }
+    if (!['PageDown', 'PageUp', 'Home'].includes(event.key)) return;
+    // Сначала прокручиваем текст и только потом меняем экран.
+    event.preventDefault();
+    const active = document.querySelector('.screen.is-active');
+    const box = [active, ...active.querySelectorAll('.text-vessel, .role-gallery, .rules-scroll')]
+      .find(el => el.scrollHeight > el.clientHeight + 2 && getComputedStyle(el).overflowY !== 'visible' && getComputedStyle(el).overflowY !== 'hidden');
+    if (event.key === 'Home') {
+      if (box && box.scrollTop > 0) box.scrollTop = 0; else setScreen(1);
+      return;
+    }
+    const dir = event.key === 'PageDown' ? 1 : -1;
+    const canScroll = box && (dir > 0 ? box.scrollTop + box.clientHeight < box.scrollHeight - 2 : box.scrollTop > 0);
+    if (canScroll) box.scrollBy({ top: dir * box.clientHeight * 0.85 });
+    else setScreen(current + dir);
   });
 
-  // Small, slow drifting snow. It is decorative and does not intercept clicks.
-  const snowLayer = document.querySelector('.snow-layer');
-  if (snowLayer && !reducedMotion) {
-    const count = window.matchMedia('(max-width: 650px)').matches ? 16 : 28;
-    for (let i = 0; i < count; i += 1) {
-      const flake = document.createElement('span');
+  // Horizontal swipe changes page; vertical reading remains inside each text panel.
+  let touchStartX = 0, touchStartY = 0;
+  document.addEventListener('touchstart', event => {
+    if (!event.touches.length) return;
+    touchStartX = event.touches[0].clientX;
+    touchStartY = event.touches[0].clientY;
+  }, { passive: true });
+  document.addEventListener('touchend', event => {
+    if (!event.changedTouches.length) return;
+    const dx = event.changedTouches[0].clientX - touchStartX;
+    const dy = event.changedTouches[0].clientY - touchStartY;
+    if (Math.abs(dx) > 85 && Math.abs(dx) > Math.abs(dy) * 1.35) setScreen(current + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  // A subtle snowfall layer; no external image or library required.
+  const snowfield = document.getElementById('snowfield');
+  if (snowfield) {
+    const count = window.matchMedia('(max-width: 700px)').matches ? 24 : 42;
+    for (let i = 0; i < count; i++) {
+      const flake = document.createElement('i');
       flake.className = 'snowflake';
-      flake.style.setProperty('--x', `${Math.random() * 100}%`);
-      flake.style.setProperty('--size', `${2 + Math.random() * 3}px`);
-      flake.style.setProperty('--duration', `${11 + Math.random() * 14}s`);
+      flake.style.left = `${Math.random() * 100}%`;
+      flake.style.setProperty('--duration', `${10 + Math.random() * 16}s`);
       flake.style.setProperty('--delay', `${-Math.random() * 24}s`);
-      flake.style.setProperty('--drift', `${-40 + Math.random() * 80}px`);
-      snowLayer.appendChild(flake);
+      flake.style.setProperty('--sway', `${-35 + Math.random() * 70}px`);
+      flake.style.setProperty('--opacity', `${.18 + Math.random() * .52}`);
+      flake.style.width = `${1 + Math.random() * 2.3}px`;
+      flake.style.height = flake.style.width;
+      snowfield.appendChild(flake);
     }
   }
 
-  // Subtle pointer parallax for the main visual, disabled on touch/reduced-motion.
-  const heroVisual = document.querySelector('.hero-visual');
-  if (heroVisual && canHover && !reducedMotion) {
-    heroVisual.addEventListener('pointermove', event => {
-      const rect = heroVisual.getBoundingClientRect();
-      const x = (event.clientX - rect.left) / rect.width - 0.5;
-      const y = (event.clientY - rect.top) / rect.height - 0.5;
-      heroVisual.style.setProperty('--tilt-x', `${-y * 2.2}deg`);
-      heroVisual.style.setProperty('--tilt-y', `${x * 2.8}deg`);
-    });
-    heroVisual.addEventListener('pointerleave', () => {
-      heroVisual.style.setProperty('--tilt-x', '0deg');
-      heroVisual.style.setProperty('--tilt-y', '0deg');
-    });
+  // Touch fallback: the first tap opens the film's sub-navigation; another tap selects a destination.
+  if (window.matchMedia('(hover: none), (pointer: coarse)').matches) {
+    document.querySelectorAll('.nav-film__trigger').forEach(btn => btn.setAttribute('aria-label', `${btn.querySelector('strong')?.textContent || 'Раздел'} — открыть подразделы`));
   }
+  document.querySelectorAll('.rule-entry').forEach(entry => {
+    entry.addEventListener('toggle', () => entry.classList.toggle('is-open', entry.open));
+  });
 })();
