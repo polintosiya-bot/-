@@ -10,6 +10,19 @@
   space.appendChild(field);
   space.classList.add('hang-on');
 
+  // Телефон: лёгкая гирлянда из снимков над карточками, без физики и размытия.
+  if (compact.matches) {
+    field.classList.add('hang-field--phone');
+    [[10,26,66],[30,48,70],[50,22,64],[70,52,70],[90,30,66]].forEach(([x, y, w], i) => {
+      const el = document.createElement('div');
+      el.className = 'hang hang--phone';
+      el.style.cssText = `left:${x}%;top:${y}px;--w:${w}px;--t:${y + 8}px;animation-delay:${-i * 1.3}s`;
+      el.innerHTML = `<div class="hang__thread"></div><div class="hang__card"><img src="${sources[i % sources.length]}" alt="" loading="lazy"></div>`;
+      field.appendChild(el);
+    });
+    return;
+  }
+
   // x %, y %, ширина px, глубина px, стиль
   const layout = [
     [5,20,150,0,'blur'], [95,16,145,0,'a'],

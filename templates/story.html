@@ -9,10 +9,14 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23080708'/%3E%3Ctext x='7' y='25' font-size='26' font-family='serif' fill='%23e9e2dc'%3EB%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
   <link rel="stylesheet" href="{{ url_for('static', filename='css/hang.css') }}">
+<<<<<<< HEAD
   <link rel="stylesheet" href="{{ url_for('static', filename='css/editorial-studio.css') }}">
+=======
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/poster.css') }}">
+>>>>>>> 362547b (sdpofgdspfds)
 </head>
 <body{% if logo %} data-logo="{{ url_for('static', filename='images/' ~ logo) }}"{% endif %}>
   <div class="atmosphere" aria-hidden="true">
@@ -127,6 +131,7 @@
     <!-- 02 / BRIEF STORY -->
     <section class="screen" id="screen-2" data-screen="2" aria-labelledby="brief-title" aria-hidden="true" inert>
       <div class="screen-inner content-screen">
+<<<<<<< HEAD
         <aside class="editorial-hero editorial-hero--brief" aria-label="ЗАРАЖЁННЫЙ / ВНЕШНЯЯ ЗОНА">
           <div class="editorial-hero__orbit" aria-hidden="true"></div>
           <div class="editorial-hero__halo" aria-hidden="true"></div>
@@ -135,6 +140,13 @@
           <div class="editorial-hero__vertical">BASTION / FIELD ARCHIVE / 2054</div>
           <div class="editorial-hero__caption"><span>VISUAL FILE / 54</span><strong>THE OUTBREAK</strong><i></i></div>
           <span class="editorial-hero__crosshair" aria-hidden="true">＋</span>
+=======
+        <aside class="poster">
+          <span class="poster__vertical" aria-hidden="true">СЮЖЕТ</span>
+          <div class="poster__disc" aria-hidden="true"></div>
+          <img class="poster__model" src="{{ url_for('static', filename='images/model3.webp') }}" alt="Заражённый" decoding="async">
+          <div class="poster__text"><strong><span>Вирус</span><span>вышел</span><span>наружу</span></strong><p>2024 год. Эксперименты, которых не должно было быть.</p></div>
+>>>>>>> 362547b (sdpofgdspfds)
         </aside>
         <div class="content-column">
           <div class="page-heading"><div><span class="section-code">02 / OVERVIEW</span><h2 id="brief-title">Краткий <em>сюжет.</em></h2></div><span class="heading-side-note">ДЛЯ ТЕХ, КТО<br>ТОЛЬКО ВХОДИТ</span></div>
@@ -151,6 +163,7 @@
     <!-- 03 / FULL STORY -->
     <section class="screen" id="screen-3" data-screen="3" aria-labelledby="plot-title" aria-hidden="true" inert>
       <div class="screen-inner content-screen">
+<<<<<<< HEAD
         <aside class="editorial-hero editorial-hero--plot" aria-label="ЗАРАЖЁННЫЙ / ИСТОРИЧЕСКИЙ АРХИВ">
           <div class="editorial-hero__orbit" aria-hidden="true"></div>
           <div class="editorial-hero__halo" aria-hidden="true"></div>
@@ -159,6 +172,13 @@
           <div class="editorial-hero__vertical">BASTION / FIELD ARCHIVE / 2054</div>
           <div class="editorial-hero__caption"><span>VISUAL FILE / 54</span><strong>AFTER THE FALL</strong><i></i></div>
           <span class="editorial-hero__crosshair" aria-hidden="true">＋</span>
+=======
+        <aside class="poster">
+          <span class="poster__vertical" aria-hidden="true">ХРОНИКА</span>
+          <div class="poster__disc" aria-hidden="true"></div>
+          <img class="poster__model" src="{{ url_for('static', filename='images/model4.webp') }}" alt="Заражённый-мутант" decoding="async">
+          <div class="poster__text"><strong><span>Двадцать</span><span>лет после</span><span>Падения</span></strong><p>Правительства рухнули. Заражённые остались.</p></div>
+>>>>>>> 362547b (sdpofgdspfds)
         </aside>
         <div class="content-column">
           <div class="page-heading"><div><span class="section-code">03 / THE STORY · FROM THE FALL TO THE BASTION</span><h2 id="plot-title">Полный <em>сюжет.</em></h2></div><span class="heading-side-note">JACKSONVILLE<br>FLORIDA / 2054</span></div>
@@ -187,7 +207,14 @@
 
     <!-- 04 / CHARACTERS -->
     <section class="screen" id="screen-4" data-screen="4" aria-labelledby="roles-title" aria-hidden="true" inert>
-      <div class="screen-inner roles-screen">
+      <div class="screen-inner content-screen roles-screen">
+        <aside class="poster">
+          <span class="poster__vertical" aria-hidden="true">РОЛИ</span>
+          <div class="poster__disc" aria-hidden="true"></div>
+          <img class="poster__model" src="{{ url_for('static', filename='images/modelsoldier.webp') }}" alt="Военный S.S.S." decoding="async">
+          <div class="poster__text"><strong><span>Выбери</span><span>свою</span><span>сторону</span></strong><p>По эту сторону стены или по ту.</p></div>
+        </aside>
+        <div class="content-column">
         <div class="page-heading page-heading--roles"><div><span class="section-code">04 / PEOPLE & POSITIONS</span><h2 id="roles-title">Роли <em>персонажей.</em></h2></div><p>«Вы можете выбрать одну из этих ролей и начать ролить».</p></div>
         <div class="roles-editorial-lead">
           <div class="roles-editorial-lead__model"><span class="roles-editorial-lead__orb"></span><img src="{{ url_for('static', filename='images/modelsoldier.jpg') }}" alt="Сотрудник S.S.S." loading="eager"></div>
@@ -239,11 +266,13 @@
 </article></div>
         <div class="roles-screen-foot"><span>END OF ROLE INDEX</span><span>ВЫБИРАЙТЕ СВОЮ СТОРОНУ СТЕНЫ ↗</span></div>
       </div>
+      </div>
     </section>
 
     <!-- 05 / CONCEPTS INDEX -->
     <section class="screen" id="screen-5" data-screen="5" aria-labelledby="concepts-title" aria-hidden="true" inert>
       <div class="screen-inner concept-index-screen">
+<<<<<<< HEAD
         <aside class="editorial-hero editorial-hero--concepts" aria-label="ЗАРАЖЁННЫЙ / МИРОВОЕ УСТРОЙСТВО">
           <div class="editorial-hero__orbit" aria-hidden="true"></div>
           <div class="editorial-hero__halo" aria-hidden="true"></div>
@@ -252,6 +281,13 @@
           <div class="editorial-hero__vertical">BASTION / FIELD ARCHIVE / 2054</div>
           <div class="editorial-hero__caption"><span>VISUAL FILE / 54</span><strong>WORLD FILES</strong><i></i></div>
           <span class="editorial-hero__crosshair" aria-hidden="true">＋</span>
+=======
+        <aside class="poster poster--bust">
+          <span class="poster__vertical" aria-hidden="true">АРХИВ</span>
+          <div class="poster__disc" aria-hidden="true"></div>
+          <img class="poster__model" src="{{ url_for('static', filename='images/model.webp') }}" alt="Заражённый" decoding="async">
+          <div class="poster__text"><strong><span>Знай,</span><span>с чем</span><span>имеешь дело</span></strong><p>Термины мира, где мёртвые не лежат на месте.</p></div>
+>>>>>>> 362547b (sdpofgdspfds)
         </aside>
         <div class="concept-index-content">
           <div class="page-heading"><div><span class="section-code">05 / WORLD FILES</span><h2 id="concepts-title">Ключевые <em>понятия.</em></h2></div><span class="heading-side-note">WORLD<br>BUILDING</span></div>
@@ -268,6 +304,7 @@
     <!-- 06 / SSS -->
     <section class="screen" id="screen-6" data-screen="6" aria-labelledby="sss-title" aria-hidden="true" inert>
       <div class="screen-inner content-screen">
+<<<<<<< HEAD
         <aside class="editorial-hero editorial-hero--sss" aria-label="СОТРУДНИК S.S.S. / СИСТЕМА БАСТИОНА">
           <div class="editorial-hero__orbit" aria-hidden="true"></div>
           <div class="editorial-hero__halo" aria-hidden="true"></div>
@@ -276,6 +313,13 @@
           <div class="editorial-hero__vertical">BASTION / FIELD ARCHIVE / 2054</div>
           <div class="editorial-hero__caption"><span>VISUAL FILE / 54</span><strong>SECOND SUNRISE</strong><i></i></div>
           <span class="editorial-hero__crosshair" aria-hidden="true">＋</span>
+=======
+        <aside class="poster">
+          <span class="poster__vertical" aria-hidden="true">S.S.S.</span>
+          <div class="poster__disc" aria-hidden="true"></div>
+          <img class="poster__model" src="{{ url_for('static', filename='images/modelsoldier.webp') }}" alt="Военный S.S.S." decoding="async">
+          <div class="poster__text"><strong><span>Они</span><span>держат</span><span>стену</span></strong><p>Second Sunrise Solution. Сохранить человечество.</p></div>
+>>>>>>> 362547b (sdpofgdspfds)
         </aside>
         <div class="content-column">
           <div class="page-heading"><div><span class="section-code">06 / SYSTEM INSIDE THE WALL</span><h2 id="sss-title">Second Sunrise <em>Solution.</em></h2></div><span class="heading-side-note">JACKSONVILLE<br>FLORIDA / 2054</span></div>
@@ -287,6 +331,7 @@
     <!-- 07 / CADET SCHOOL -->
     <section class="screen" id="screen-7" data-screen="7" aria-labelledby="internat-title" aria-hidden="true" inert>
       <div class="screen-inner content-screen">
+<<<<<<< HEAD
         <aside class="editorial-hero editorial-hero--internat" aria-label="ЗАРАЖЁННЫЙ / КАДЕТСКИЙ ИНТЕРНАТ">
           <div class="editorial-hero__orbit" aria-hidden="true"></div>
           <div class="editorial-hero__halo" aria-hidden="true"></div>
@@ -295,6 +340,13 @@
           <div class="editorial-hero__vertical">BASTION / FIELD ARCHIVE / 2054</div>
           <div class="editorial-hero__caption"><span>VISUAL FILE / 54</span><strong>CADET RECORD</strong><i></i></div>
           <span class="editorial-hero__crosshair" aria-hidden="true">＋</span>
+=======
+        <aside class="poster">
+          <span class="poster__vertical" aria-hidden="true">КАДЕТЫ</span>
+          <div class="poster__disc" aria-hidden="true"></div>
+          <img class="poster__model" src="{{ url_for('static', filename='images/model1.webp') }}" alt="Заражённый" decoding="async">
+          <div class="poster__text"><strong><span>Учись,</span><span>пока они</span><span>не пришли</span></strong><p>Стрельба, верховая езда и обычные уроки.</p></div>
+>>>>>>> 362547b (sdpofgdspfds)
         </aside>
         <div class="content-column">
           <div class="page-heading"><div><span class="section-code">07 / CADET SCHOOL</span><h2 id="internat-title">Кадетский <em>интернат.</em></h2></div><span class="heading-side-note">EDUCATION<br>AND TRAINING</span></div>
@@ -311,6 +363,7 @@
     <!-- 08 / RULES -->
     <section class="screen" id="screen-8" data-screen="8" aria-labelledby="rules-title" aria-hidden="true" inert>
       <div class="screen-inner rules-screen">
+<<<<<<< HEAD
         <aside class="editorial-hero editorial-hero--rules" aria-label="ЗАРАЖЁННЫЙ / ПАМЯТКА УЧАСТНИКУ">
           <div class="editorial-hero__orbit" aria-hidden="true"></div>
           <div class="editorial-hero__halo" aria-hidden="true"></div>
@@ -319,6 +372,13 @@
           <div class="editorial-hero__vertical">BASTION / FIELD ARCHIVE / 2054</div>
           <div class="editorial-hero__caption"><span>VISUAL FILE / 54</span><strong>SURVIVAL CODE</strong><i></i></div>
           <span class="editorial-hero__crosshair" aria-hidden="true">＋</span>
+=======
+        <aside class="poster poster--bust">
+          <span class="poster__vertical" aria-hidden="true">ПРАВИЛА</span>
+          <div class="poster__disc" aria-hidden="true"></div>
+          <img class="poster__model" src="{{ url_for('static', filename='images/model2.webp') }}" alt="Заражённый" decoding="async">
+          <div class="poster__text"><strong><span>Останься</span><span>человеком</span></strong><p>Прочитай до того, как войдёшь в игру.</p></div>
+>>>>>>> 362547b (sdpofgdspfds)
         </aside>
         <div class="rules-content-column">
           <div class="page-heading"><div><span class="section-code">08 / BEFORE YOU ENTER</span><h2 id="rules-title">Правила <em>ролевой.</em></h2></div><span class="heading-side-note">КОРОТКО,<br>ПО ДЕЛУ ;)</span></div>

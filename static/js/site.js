@@ -201,7 +201,7 @@
     nextScreen.inert = false;
     nextScreen.setAttribute('aria-hidden', 'false');
     // Reset each page's internal scroll so it opens at the top.
-    nextScreen.querySelectorAll('.text-vessel, .role-gallery, .rules-scroll').forEach(el => { el.scrollTop = 0; });
+    nextScreen.querySelectorAll('.screen-inner, .text-vessel, .role-gallery, .rules-scroll').forEach(el => { el.scrollTop = 0; });
     requestAnimationFrame(() => nextScreen.classList.add('is-active'));
     current = target;
     dots.forEach(dot => {
@@ -279,7 +279,7 @@
 
   // A subtle snowfall layer; no external image or library required.
   const snowfield = document.getElementById('snowfield');
-  if (snowfield) {
+  if (snowfield && !window.matchMedia('(max-width: 900px), (pointer: coarse)').matches) {
     const count = window.matchMedia('(max-width: 700px)').matches ? 24 : 42;
     for (let i = 0; i < count; i++) {
       const flake = document.createElement('i');
